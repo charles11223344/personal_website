@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "articleCount": 46,
-  "latestArticleDate": "2026-11-25",
+  "articleCount": 47,
+  "latestArticleDate": "2026-11-29",
   "topics": [
     {
       "id": "ai",
@@ -46,7 +46,7 @@
     {
       "symbol": "NVDA",
       "name": "NVIDIA",
-      "articleCount": 43,
+      "articleCount": 44,
       "aliases": [
         "英伟达",
         "英偉達"
@@ -56,7 +56,7 @@
     {
       "symbol": "MU",
       "name": "Micron Technology",
-      "articleCount": 42,
+      "articleCount": 43,
       "aliases": [
         "美光",
         "Micron"
@@ -91,14 +91,14 @@
     {
       "symbol": "MRVL",
       "name": "Marvell",
-      "articleCount": 17,
+      "articleCount": 18,
       "aliases": [],
       "kind": "stock"
     },
     {
       "symbol": "COHR",
       "name": "Coherent",
-      "articleCount": 12,
+      "articleCount": 13,
       "aliases": [],
       "kind": "stock"
     },
@@ -119,7 +119,7 @@
     {
       "symbol": "SOXL",
       "name": "Direxion Daily Semiconductor Bull 3X ETF",
-      "articleCount": 12,
+      "articleCount": 13,
       "aliases": [],
       "kind": "etf"
     },
@@ -155,7 +155,7 @@
     {
       "symbol": "AMZN",
       "name": "Amazon",
-      "articleCount": 8,
+      "articleCount": 9,
       "aliases": [
         "亚马逊",
         "亞馬遜"
@@ -172,7 +172,7 @@
     {
       "symbol": "TSLA",
       "name": "Tesla",
-      "articleCount": 8,
+      "articleCount": 9,
       "aliases": [
         "特斯拉"
       ],
@@ -212,7 +212,7 @@
     {
       "symbol": "QQQ",
       "name": "Invesco QQQ ETF",
-      "articleCount": 25,
+      "articleCount": 26,
       "aliases": [],
       "kind": "etf"
     },
@@ -240,7 +240,7 @@
     {
       "symbol": "SNDK",
       "name": "Sandisk",
-      "articleCount": 8,
+      "articleCount": 9,
       "aliases": [],
       "kind": "stock"
     },
@@ -359,7 +359,7 @@
     {
       "symbol": "CRDO",
       "name": "Credo",
-      "articleCount": 2,
+      "articleCount": 3,
       "aliases": [],
       "kind": "stock"
     },
@@ -478,6 +478,20 @@
     {
       "symbol": "CRM",
       "name": "Salesforce",
+      "articleCount": 2,
+      "aliases": [],
+      "kind": "stock"
+    },
+    {
+      "symbol": "SNOW",
+      "name": "Snowflake",
+      "articleCount": 1,
+      "aliases": [],
+      "kind": "stock"
+    },
+    {
+      "symbol": "GTLB",
+      "name": "GitLab",
       "articleCount": 1,
       "aliases": [],
       "kind": "stock"
@@ -625,7 +639,7 @@
     {
       "symbol": "WMT",
       "name": "Walmart",
-      "articleCount": 2,
+      "articleCount": 3,
       "aliases": [],
       "kind": "stock"
     },
@@ -750,6 +764,79 @@
     }
   ],
   "articles": [
+    {
+      "url": "articles/2026-11-29-rebound-or-bull-trap-week.html",
+      "date": "2026-11-29",
+      "title": "美股下周指南：抄底的机会VS诱多？",
+      "category": "下周展望",
+      "kind": "周度剧本",
+      "description": "清濛的2026年11月29日美股下周指南：反弹验真还是诱多、NVDA出口管制听证与硬件/软件财报、11月非农，附七只股票夜盘指示价与支撑压力、黄金、标普500、QQQ、SOXL关键位及11月30日至12月4日大事记。",
+      "tags": [
+        "反弹验真",
+        "NVDA 国会听证",
+        "非农与财报"
+      ],
+      "topics": [
+        "macro",
+        "ai",
+        "earnings"
+      ],
+      "symbols": [
+        "AMZN",
+        "COHR",
+        "CRDO",
+        "CRM",
+        "GTLB",
+        "MRVL",
+        "MU",
+        "NVDA",
+        "QQQ",
+        "SNDK",
+        "SNOW",
+        "SOXL",
+        "TSLA",
+        "WMT"
+      ],
+      "readingMinutes": 5,
+      "searchText": "本文按 2026-11-29 公众号原文归档。行情、夜盘指示价、技术位及市场预测均保留作者当时观点，不代表实时数据或确定结果。 大家好，我是 Lemon 清濛。上周终于让大家喘了一口气：标普 500 全周上涨 5.60%，纳指上涨 6.68%，费城半导体指数上涨约 9.3%。周五闪迪 SNDK 大涨 15.96%，COHR 上涨 14.07%，MU 上涨 7.60%，SOXL 更是反弹 14.21%。 反弹背后：广度与量能仍未修复 Overnight 市场标普期货上涨约 0.57%，纳指期货上涨 0.73%—1.15%，韩国存储股继续反弹，COMEX 黄金期货来到 3689.70 美元附近。 想提醒大家，追踪的 800 只股票当中，虽然周五全部上涨，却仍有 700 多只处于 20 日及 50 日均线下方。感恩节半日市的成交量也相对偏低。 你要明白只是涨回来了一点点而已。 NVDA 出口监管风险与板块判断 黄教主已经正式重返英伟达担任 CEO，但事情远没有结束。12 月 1 日众议院闭门问询、12 月 3 日参议院出口管制听证会，这是本周 NVDA 最大的风险。 值得注意的是，周五费半上涨 4.69%，NVDA 却只涨 0.80%，周日晚指示价甚至下跌 0.78%。与此同时，媒体报道英伟达暂停向东南亚部分国家发运服务器，出口监管风险正在影响市场定价。 我依然看好 HBM、ASIC、CPO 的长期需求，所以我看好存储啊。COHR 这类盈利增长、估值倍数却被压缩的公司值得研究；然而，WMT 即使具备防御属性，40 倍左右的估值也不一定能买。 真正的熊市距离我们还有多远？ 目前 10 年期美债收益率约 4.94%，投资级信用利差 99bp，高收益债信用利差 377bp。 未来真正危险的窗口仍然在 2026 年 12 月至 2027 年第一季度 ，尤其是明年 1 月底至 2 月的科技巨头财报季。 下周大事记（11 月 30 日—12 月 4 日） 11 月 30 日（周一）｜反弹验真： 英伟达 GTC 华盛顿大会、AWS re:Invent 大会开幕，网络星期一消费数据陆续出炉。预计高开后出现分歧，重点看半导体能否放量延续。 12 月 1 日（周二）｜硬件财报大考： 美东 10:00 公布 ISM 制造业 PMI 及 JOLTS 职位空缺；黄仁勋接受众议院问询，盘后 MRVL、CRDO、GTLB 财报。重点关注毛利率及 2027 年指引。 12 月 2 日（周三）｜AI 软件验货： 美东 08:15 公布 ADP 就业数据，英伟达总法律顾问接受国会问询，盘后 CRM、SNOW 财报。预计软件股明显分化。 12 月 3 日（周四）｜本周最大个股风险： 美东 08:30 公布初请失业金，10:00 公布 ISM 服务业 PMI，同时黄仁勋出席参议院听证会；16:00 特斯拉召开股东大会。警惕科技股波动扩大。 12 月 4 日（周五）｜非农决定利率方向： 美东 08:30 公布 11 月非农就业报告，市场预计新增 9 万人、失业率 4.1%。就业过热可能推升加息预期，过冷则可能引发衰退交易。 下周重点观察的七只股票 以下夜盘指示价、支撑位与压力位按原文整理，单位为美元；技术位用于观察承接与资金反应，不是确定买卖点。 股票 夜盘指示价 支撑位 压力位 NVDA 149.32 148.80 / 145.71 151.98 / 155.38 MU 665.68 654.44 / 646.95 666.88 / 672.07 MRVL 143.08 142.62 / 140.54 149.98 / 152.39 COHR 229.08 224.19 / 219.17 234.83 / 240.77 AMZN 257.13 255.56 / 254.12 257.59 / 261.12 SNOW 279.84 278.28 / 271.79 282.43 / 287.89 TSLA 404.58 401.18 / 394.52 410.85 / 424.69 本周重点看 MRVL 财报、MU 存储需求、COHR 光通信，以及 AMZN 的 AWS 大会。NVDA 和 TSLA 属于事件驱动型交易，不建议赌。 黄金、指数与 SOXL 关键位 黄金 XAU/USD： 支撑 3630 / 3585 / 3515 美元；压力 3700—3720 / 3750 美元。 大盘与科技指数： 标普 500 关注 7325 压力，突破后看 7400，下方支撑 7237、7200；QQQ 关注 657.53 及 662.80 压力，下方关注 653.05 及 650.99。 杠杆风控： 如果周一高开低走，半导体无法守住关键支撑，我会优先考虑降低杠杆风险。特别是 SOXL，支撑 36.57、32.67，压力 37.93、40.59、42.57。 最后一句，小心为妙。 11 月 30 日—12 月 4 日发布日程 以下日程按原文及公开日历整理，时间均为美东时间（ET）；企业大会、国会问询、财报及宏观数据可能随官方公告微调。 11/30 周一： 美股恢复正常常规交易（09:30—16:00 ET）；英伟达 GTC 华盛顿大会、AWS re:Invent 2026 开幕；网络星期一消费数据陆续公布。 12/01 周二，10:00 ET： 11 月 ISM 制造业 PMI、10 月 JOLTS 职位空缺；同日黄仁勋接受众议院闭门问询。 12/01 周二，盘后： MRVL（FY2027 Q3）、CRDO（FY2027 Q2）、GTLB（FY2027 Q3）财报。 12/02 周三，08:15 ET： ADP 就业数据；同日英伟达总法律顾问接受国会问询。 12/02 周三，盘后： CRM（FY2027 Q3）、SNOW（FY2027 Q3）财报。 12/03 周四，08:30 / 10:00 ET： 初请失业金、11 月 ISM 服务业 PMI；同日黄仁勋出席参议院出口管制听证会。 12/03 周四，16:00 ET： 特斯拉年度股东大会。 12/04 周五，08:30 ET： 美国劳工统计局 11 月非农就业报告（市场预期新增 9 万人、失业率 4.1%）。 回看 11 月 25 日：感恩节前深V，机构的资金是在抄底还是又在诱多呢？你猜猜？ 本文仅记录个人研究与市场观察，不构成投资建议。国会听证、财报、宏观就业数据与高倍杠杆 ETF 均可能带来剧烈波动；支撑压力与预测情景不保证发生，请独立判断并控制仓位。",
+      "levels": [
+        {
+          "symbol": "NVDA",
+          "support": "148.80 / 145.71",
+          "resistance": "151.98 / 155.38"
+        },
+        {
+          "symbol": "MU",
+          "support": "654.44 / 646.95",
+          "resistance": "666.88 / 672.07"
+        },
+        {
+          "symbol": "MRVL",
+          "support": "142.62 / 140.54",
+          "resistance": "149.98 / 152.39"
+        },
+        {
+          "symbol": "COHR",
+          "support": "224.19 / 219.17",
+          "resistance": "234.83 / 240.77"
+        },
+        {
+          "symbol": "AMZN",
+          "support": "255.56 / 254.12",
+          "resistance": "257.59 / 261.12"
+        },
+        {
+          "symbol": "SNOW",
+          "support": "278.28 / 271.79",
+          "resistance": "282.43 / 287.89"
+        },
+        {
+          "symbol": "TSLA",
+          "support": "401.18 / 394.52",
+          "resistance": "410.85 / 424.69"
+        }
+      ]
+    },
     {
       "url": "articles/2026-11-25-thanksgiving-deep-v-ai-risk.html",
       "date": "2026-11-25",

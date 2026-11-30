@@ -27,7 +27,7 @@ SYMBOL_NAMES = {
     "RKLB": "Rocket Lab", "ASTS": "AST SpaceMobile", "BWXT": "BWX Technologies", "CCJ": "Cameco",
     "SMR": "NuScale Power", "NNE": "NANO Nuclear Energy", "INTC": "Intel", "ARM": "Arm",
     "CSCO": "Cisco", "NOW": "ServiceNow", "NET": "Cloudflare", "PANW": "Palo Alto Networks",
-    "CRM": "Salesforce", "CRWD": "CrowdStrike", "ORCL": "Oracle", "IBM": "IBM",
+    "CRM": "Salesforce", "SNOW": "Snowflake", "GTLB": "GitLab", "CRWD": "CrowdStrike", "ORCL": "Oracle", "IBM": "IBM",
     "TXN": "Texas Instruments", "MPWR": "Monolithic Power Systems", "HPE": "Hewlett Packard Enterprise",
     "DELL": "Dell Technologies", "SHOP": "Shopify", "APLD": "Applied Digital",
     "MSTR": "Strategy", "RGTI": "Rigetti Computing",
