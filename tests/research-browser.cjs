@@ -190,7 +190,7 @@ const server = http.createServer((req, res) => {
       if (width === 375) assert.ok(await p.locator(".table-wrap").evaluate((element) => element.scrollWidth > element.clientWidth));
       assert.equal(await p.locator(".qr-card img").evaluate((image) => image.complete && image.naturalWidth > 0), true);
       assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/ZbmJAs3JdpwYtLU6ox3bHg"]').count(), 1);
-      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://ccccccharles.dpdns.org/articles/2026-11-29-rebound-or-bull-trap-week.html");
+      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/articles/2026-11-29-rebound-or-bull-trap-week.html");
       await p.screenshot({ path: path.join(artifacts, "article-1129-" + width + ".png"), fullPage: true });
     }
     console.log("PASS new article, original link, seven stock levels, QR image and canonical metadata");

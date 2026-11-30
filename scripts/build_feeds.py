@@ -15,7 +15,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE_URL = "https://ccccccharles.dpdns.org"
+SITE_URL = "https://lemonhouse.app"
 SITE_NAME = "Lemon 美股手记"
 SITE_DESC = "每周美股预测、AI 科技股复盘、支撑压力位与市场数据看板。公众号「东左耳清濛」网页归档。"
 OG_IMAGE = f"{SITE_URL}/market-vlog-hero.png"
