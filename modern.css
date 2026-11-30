@@ -134,6 +134,44 @@ body {
   background: #ffd75e;
 }
 
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nav-toggle[hidden] {
+  display: none;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible,
+.nav-toggle[aria-expanded="true"] {
+  border-color: rgba(245, 197, 66, 0.55);
+  background: var(--accent-soft);
+}
+
+.nav-close-icon {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-menu-icon {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-close-icon {
+  display: block;
+}
+
 /* ---- Buttons ---- */
 .button {
   min-height: 46px;
@@ -1079,31 +1117,86 @@ body {
 
 @media (max-width: 680px) {
   .nav-wrap {
+    position: relative;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     padding: 10px 0;
   }
 
+  .brand {
+    min-width: 0;
+  }
+
+  .nav-toggle:not([hidden]) {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
   .nav-links {
-    width: auto;
+    order: 3;
+    width: 100%;
     margin: 0;
-    padding: 0;
+    padding: 2px 0 0;
     overflow: visible;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
   }
 
   .brand-text small {
     display: none;
   }
 
-  .nav-links a:not(.nav-cta) {
-    display: none;
+  .nav-wrap .nav-links a:not(.nav-cta) {
+    display: inline-flex;
   }
 
   .nav-links a.nav-cta {
     margin-left: 0;
     padding: 8px 14px;
+  }
+
+  html.nav-enhanced .nav-wrap {
+    flex-wrap: nowrap;
+  }
+
+  html.nav-enhanced .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: rgba(10, 16, 25, 0.98);
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  html.nav-enhanced .nav-links.is-open {
+    display: flex;
+  }
+
+  html.nav-enhanced .nav-links a {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 11px 14px;
+    border-radius: 10px;
+  }
+
+  html.nav-enhanced .nav-links a.nav-cta {
+    justify-content: center;
+    margin-top: 4px;
   }
 
   .hero-inner.hero-grid {

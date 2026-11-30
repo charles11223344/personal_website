@@ -10,8 +10,8 @@
   <meta name="color-scheme" content="dark" />
   <title>Lemon 美股手记 | 每周美股预测、AI 科技股复盘与数据看板</title>
   <link rel="canonical" href="https://lemonhouse.app/" />
-  <link rel="icon" type="image/png" href="lemon.png" />
-  <link rel="apple-touch-icon" href="lemon.png" />
+  <link rel="icon" type="image/png" href="lemon-icon.png" />
+  <link rel="apple-touch-icon" href="lemon-icon.png" />
   <link rel="alternate" type="application/rss+xml" title="Lemon 美股手记 RSS" href="https://lemonhouse.app/feed.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lemon 美股手记" />
@@ -43,10 +43,11 @@
   </script>
   <link rel="alternate" type="application/rss+xml" title="Lemon 美股手记 RSS" href="feed.xml" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="preload" href="market-vlog-hero.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="modern.css?v=20261124c" />
+  <link rel="stylesheet" href="style.css?v=20261130b" />
+  <link rel="stylesheet" href="modern.css?v=20261130b" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -58,13 +59,20 @@
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="#home" aria-label="Lemon 美股手记首页">
-        <img class="brand-logo" src="lemon.png" alt="Lemon logo" />
+        <img class="brand-logo" src="lemon-logo.webp" alt="Lemon logo" width="40" height="40" />
         <span class="brand-text">
           <strong>Lemon 美股手记</strong>
           <small>Market Vlog</small>
         </span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
+        <span class="sr-only" id="nav-toggle-label">打开主导航</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="nav-menu-icon" d="M4 7h16M4 12h16M4 17h16" />
+          <path class="nav-close-icon" d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="主导航">
         <a href="#articles">最新文章</a>
         <a href="archive.html">文章归档</a>
         <a href="stock.html?symbol=NVDA">股票专题</a>
@@ -1185,8 +1193,8 @@
 
   <script src="site-config.js?v=20261130a"></script>
   <script src="market-calendar.js"></script>
-  <script src="app.js?v=20261130a"></script>
-  <script src="home.js?v=20261124c" defer></script>
+  <script src="app.js?v=20261130b"></script>
+  <script src="home.js?v=20261130b" defer></script>
   <script src="market-clock.js?v=20261124c" defer></script>
 </body>
 </html>

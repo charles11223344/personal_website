@@ -14,6 +14,50 @@
     }, 2400);
   }
 
+  (function initMobileNavigation() {
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.getElementById("primary-navigation");
+    const label = document.getElementById("nav-toggle-label");
+    if (!toggle || !nav) return;
+
+    document.documentElement.classList.add("nav-enhanced");
+    toggle.hidden = false;
+
+    function setOpen(open, restoreFocus) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      if (label) label.textContent = open ? "关闭主导航" : "打开主导航";
+      if (!open && restoreFocus) toggle.focus();
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true", false);
+    });
+
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false, false);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (toggle.contains(event.target) || nav.contains(event.target)) return;
+      setOpen(false, false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false, true);
+      }
+    });
+
+    const desktopQuery = window.matchMedia("(min-width: 681px)");
+    const closeAtDesktop = function (event) {
+      if (event.matches) setOpen(false, false);
+    };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", closeAtDesktop);
+    else desktopQuery.addListener(closeAtDesktop);
+  })();
+
   const shareButton = document.getElementById("share-site");
   if (shareButton) {
     shareButton.addEventListener("click", async function () {

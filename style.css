@@ -162,7 +162,7 @@ img {
   align-items: end;
   background-image:
     linear-gradient(90deg, rgba(8, 12, 18, 0.9) 0%, rgba(8, 12, 18, 0.74) 38%, rgba(8, 12, 18, 0.18) 78%),
-    url("market-vlog-hero.png");
+    url("market-vlog-hero.webp");
   background-size: cover;
   background-position: center;
   color: var(--ink);
@@ -2113,7 +2113,7 @@ main {
 
 @media (max-width: 768px) {
   #bg-fx {
-    opacity: 0.35;
+    display: none;
   }
 }
 
@@ -2428,7 +2428,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("market-vlog-hero.png") center / cover no-repeat;
+  background: url("market-vlog-hero.webp") center / cover no-repeat;
   animation: hero-zoom 40s ease-in-out infinite alternate;
 }
 

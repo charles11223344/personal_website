@@ -1,2 +1,7 @@
 __pycache__/
 *.py[cod]
+
+# Local source notes and draft material must never be published.
+/.local-drafts/
+/20260907ideas/
+/20260909/

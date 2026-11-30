@@ -1903,13 +1903,20 @@ recordVisit();
 // ===== Background FX: glowing particle field with gentle mouse follow =====
 (function initBgFx() {
   const canvas = document.getElementById("bg-fx");
-  if (!canvas || REDUCED_MOTION) return;
+  if (!canvas) return;
+
+  const lowPowerDevice = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+  if (REDUCED_MOTION || lowPowerDevice) {
+    canvas.hidden = true;
+    return;
+  }
 
   const ctx = canvas.getContext("2d");
   const COLORS = ["#00f3ff", "#39ff14", "#ffb000", "#bc9cff"];
   const CONNECT_DIST = 150;
   const MOUSE_RADIUS = 210;
   const MAX_SPEED = 1.1;
+  const TARGET_FRAME_MS = 1000 / 30;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const mouse = { x: -9999, y: -9999, active: false };
   const sprites = {};
@@ -1917,6 +1924,7 @@ recordVisit();
   let h = 0;
   let particles = [];
   let frameId = 0;
+  let lastFrameTime = 0;
   let running = false;
 
   function hexToRgba(hex, alpha) {
@@ -1973,7 +1981,7 @@ recordVisit();
   }
 
   function initParticles() {
-    const count = Math.min(110, Math.max(34, Math.floor((w * h) / 15000)));
+    const count = Math.min(48, Math.max(24, Math.floor((w * h) / 30000)));
     particles = [];
     for (let i = 0; i < count; i++) particles.push(createParticle());
   }
@@ -2056,16 +2064,19 @@ recordVisit();
     ctx.globalAlpha = 1;
   }
 
-  function loop() {
+  function loop(now) {
     if (!running) return;
+    frameId = window.requestAnimationFrame(loop);
+    if (now - lastFrameTime < TARGET_FRAME_MS) return;
+    lastFrameTime = now;
     update();
     draw();
-    frameId = window.requestAnimationFrame(loop);
   }
 
   function start() {
     if (running) return;
     running = true;
+    lastFrameTime = 0;
     frameId = window.requestAnimationFrame(loop);
   }
 
