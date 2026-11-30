@@ -168,30 +168,30 @@ const server = http.createServer((req, res) => {
       await p.setViewportSize({ width, height: 1000 });
       await p.locator("#event-calendar").scrollIntoViewIfNeeded();
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await p.locator(".calendar-board").screenshot({ path: path.join(artifacts, "calendar-1125-" + width + ".png") });
+      await p.locator(".calendar-board").screenshot({ path: path.join(artifacts, "calendar-1129-" + width + ".png") });
     }
     for (const [time, state, count] of [
-      ["2026-11-26T15:00:00Z", "节假日休市", 3],
-      ["2026-11-27T17:59:00Z", "交易中 · 提前收盘日", 2],
-      ["2026-11-27T18:01:00Z", "盘后交易", 2],
-      ["2026-11-30T15:00:00Z", "交易中", 1],
+      ["2026-11-30T15:00:00Z", "交易中", 11],
+      ["2026-12-01T15:00:00Z", "交易中", 10],
+      ["2026-12-03T21:30:00Z", "盘后交易", 4],
+      ["2026-12-04T15:00:00Z", "交易中", 1],
     ]) {
       await p.clock.setFixedTime(new Date(time));
       await p.reload();
       await p.waitForFunction((expected) => document.getElementById("market-status-text").textContent === expected, state);
       assert.equal(await p.locator("#calendar-grid .event-card").count(), count);
     }
-    console.log("PASS Thanksgiving closure, Black Friday early close, Monday reopening and expired-event filtering");
+    console.log("PASS Nov 30 - Dec 4 market status, weekly calendar rendering and expired-event filtering");
     for (const width of [375, 1440]) {
       await p.setViewportSize({ width, height: 1000 });
-      await p.goto(origin + "/articles/2026-11-25-thanksgiving-deep-v-ai-risk.html");
+      await p.goto(origin + "/articles/2026-11-29-rebound-or-bull-trap-week.html");
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.equal(await p.locator(".data-table tbody tr").count(), 7);
-      if (width === 375) assert.ok(await p.locator(".table-wrap").evaluate((element) => element.scrollWidth <= element.clientWidth));
+      if (width === 375) assert.ok(await p.locator(".table-wrap").evaluate((element) => element.scrollWidth > element.clientWidth));
       assert.equal(await p.locator(".qr-card img").evaluate((image) => image.complete && image.naturalWidth > 0), true);
-      assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/Y-kNIJ1E_JL_vu1rNl6NRQ"]').count(), 1);
-      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://ccccccharles.dpdns.org/articles/2026-11-25-thanksgiving-deep-v-ai-risk.html");
-      await p.screenshot({ path: path.join(artifacts, "article-1125-" + width + ".png"), fullPage: true });
+      assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/ZbmJAs3JdpwYtLU6ox3bHg"]').count(), 1);
+      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://ccccccharles.dpdns.org/articles/2026-11-29-rebound-or-bull-trap-week.html");
+      await p.screenshot({ path: path.join(artifacts, "article-1129-" + width + ".png"), fullPage: true });
     }
     console.log("PASS new article, original link, seven stock levels, QR image and canonical metadata");
     assert.deepEqual(errors, []);

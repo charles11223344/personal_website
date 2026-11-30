@@ -85,6 +85,22 @@ class ContentIndexTests(unittest.TestCase):
         self.assertIn("COMEX", article["searchText"])
         self.assertIn("3,589 / 3,562", article["searchText"])
 
+    def test_nov29_weekly_outlook_stock_levels_and_symbols(self):
+        article = parse_article(ROOT / "articles" / "2026-11-29-rebound-or-bull-trap-week.html")
+        self.assertEqual(article["date"], "2026-11-29")
+        self.assertEqual(article["kind"], "周度剧本")
+        self.assertEqual(article["title"], "美股下周指南：抄底的机会VS诱多？")
+        levels = {level["symbol"]: level for level in article["levels"]}
+        self.assertEqual(set(levels), {"NVDA", "MU", "MRVL", "COHR", "AMZN", "SNOW", "TSLA"})
+        self.assertEqual(levels["NVDA"]["support"], "148.80 / 145.71")
+        self.assertEqual(levels["NVDA"]["resistance"], "151.98 / 155.38")
+        self.assertEqual(levels["SNOW"]["support"], "278.28 / 271.79")
+        self.assertEqual(levels["TSLA"]["resistance"], "410.85 / 424.69")
+        self.assertIn("GTLB", article["symbols"])
+        self.assertIn("SNOW", article["symbols"])
+        self.assertIn("SOXL", article["symbols"])
+        self.assertIn("3630 / 3585 / 3515", article["searchText"])
+
 
 if __name__ == "__main__":
     unittest.main()
