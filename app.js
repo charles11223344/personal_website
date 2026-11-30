@@ -126,7 +126,7 @@ const STOCK_REFRESH_INTERVAL_MS = 30000;
 // Fill this with your deployed Cloudflare Worker URL to enable 30-second live quote refresh.
 const LIVE_QUOTES_ENDPOINT = LEMON_CONFIG.quoteEndpoint;
 // Fill this with your deployed visitor counter Worker URL to show page views and visitors.
-const VISITOR_COUNTER_ENDPOINT = "https://lemon-visitor-counter.charlesdataaws.workers.dev/";
+const VISITOR_COUNTER_ENDPOINT = "https://stats.lemonhouse.app/";
 const OPTIONS_FLOW_DATA_URL = "data/options-flow.json";
 const stockSymbols = fallbackStockData.symbols.map(function (item) {
   return item.symbol;

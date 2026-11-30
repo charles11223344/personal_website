@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
           if (url.pathname === "/data/stocks.json" && options.failSnapshot) return route.fulfill({ status: 503, body: "Unavailable" });
           return route.continue();
         }
-        if (url.hostname === "lemon-quota-proxy.charlesdataaws.workers.dev") {
+        if (url.hostname === "api.lemonhouse.app") {
           if (options.failQuote) return route.fulfill({ status: 503, body: "Unavailable" });
           const symbol = url.searchParams.get("symbols");
           if (options.quoteDelay) await new Promise((resolve) => setTimeout(resolve, options.quoteDelay(symbol)));
