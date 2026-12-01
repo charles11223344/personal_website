@@ -781,12 +781,15 @@
             <strong>扫码关注公众号：东左耳清濛</strong>
             <img src="qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.wechat-qr-block').classList.add('missing')" />
           </div>
-          <h3>订阅与留言</h3>
+          <h3>留言与联系</h3>
           <p>想看某家公司、财报或行业线，可以直接留言。我会优先整理成文章或复盘。</p>
-          <form action="https://formspree.io/f/xwpbgzna" method="POST">
-            <input type="email" name="email" placeholder="你的邮箱" aria-label="你的邮箱" required />
-            <textarea name="message" placeholder="想看什么主题，例如 NVDA 财报、软件股估值、周末复盘" aria-label="留言" required></textarea>
-            <button class="button primary" type="submit">发送</button>
+          <form id="contact-form" action="https://formspree.io/f/xwpbgzna" method="POST" aria-describedby="contact-status">
+            <label for="contact-email">你的邮箱</label>
+            <input id="contact-email" type="email" name="email" placeholder="name@example.com" autocomplete="email" maxlength="254" required />
+            <label for="contact-message">留言内容</label>
+            <textarea id="contact-message" name="message" placeholder="例如 NVDA 财报、软件股估值、周末复盘" minlength="10" maxlength="2000" required></textarea>
+            <button class="button primary" type="submit">发送留言</button>
+            <p id="contact-status" class="contact-status" data-contact-status role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </aside>
       </div>
@@ -1210,7 +1213,8 @@
   <script src="site-config.js?v=20261130a"></script>
   <script src="market-calendar.js"></script>
   <script src="app.js?v=20261130b"></script>
-  <script src="home.js?v=20261130c" defer></script>
+  <script src="contact-form.js?v=20261130d" defer></script>
+  <script src="home.js?v=20261130d" defer></script>
   <script src="market-clock.js?v=20261124c" defer></script>
 </body>
 </html>

@@ -685,6 +685,13 @@
   border-radius: 10px;
 }
 
+.home-page .newsletter form label {
+  margin-bottom: -5px;
+  color: var(--lm-text-soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
 .home-page .newsletter input,
 .home-page .newsletter textarea {
   border-color: var(--lm-line-strong);
@@ -696,6 +703,31 @@
 .home-page .newsletter textarea:focus {
   border-color: rgba(246, 211, 74, 0.58);
   box-shadow: 0 0 0 4px var(--lm-lemon-soft);
+}
+
+.home-page .newsletter button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
+.home-page .contact-status {
+  min-height: 1.6em;
+  margin: 0;
+  color: var(--lm-muted);
+  font-size: 0.8rem;
+}
+
+.home-page .contact-status[data-state="pending"] {
+  color: var(--lm-cyan);
+}
+
+.home-page .contact-status[data-state="success"] {
+  color: var(--lm-green);
+}
+
+.home-page .contact-status[data-state="error"] {
+  color: var(--lm-red);
 }
 
 /* Dashboard navigator */

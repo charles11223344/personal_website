@@ -14,6 +14,16 @@
     }, 2400);
   }
 
+  if (window.LemonContactForm) {
+    window.LemonContactForm.initContactForm({
+      root: document,
+      fetchImpl: window.fetch.bind(window),
+      createFormData: function (form) {
+        return new FormData(form);
+      },
+    });
+  }
+
   (function initMobileNavigation() {
     const toggle = document.querySelector(".nav-toggle");
     const nav = document.getElementById("primary-navigation");

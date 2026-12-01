@@ -5,8 +5,15 @@ on:
     branches: [main]
     paths:
       - "articles/**"
+      - "index.html"
+      - "contact-form.js"
+      - "home.js"
       - "scripts/build_content_index.py"
-      - "tests/test_content_index.py"
+      - "tests/test_*.py"
+      - "tests/contact-form.unit.test.cjs"
+      - "tests/research-browser.cjs"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/update-content-index.yml"
   workflow_dispatch:
 
@@ -20,7 +27,7 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,8 +35,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Test article parser
-        run: python -m unittest discover -s tests -p test_content_index.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install browser test dependency
+        run: npm ci --ignore-scripts
+      - name: Install Playwright Chromium
+        run: npx playwright-core install --with-deps chromium
+      - name: Test content and form contracts
+        run: python -m unittest discover -s tests -p "test_*.py"
+      - name: Test contact form logic and coverage
+        run: npm run test:contact
+      - name: Test critical browser flows
+        run: npm run test:e2e
       - name: Build article index
         run: python scripts/build_content_index.py
       - name: Commit index changes

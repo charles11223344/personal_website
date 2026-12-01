@@ -1,0 +1,13 @@
+{
+  "name": "lemon-market-notes",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:contact": "node --experimental-test-coverage --test-coverage-include=contact-form.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 --test tests/contact-form.unit.test.cjs",
+    "setup:e2e": "playwright-core install chromium",
+    "test:e2e": "node tests/research-browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

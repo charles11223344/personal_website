@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const os = require("node:os");
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright-core");
 
 const root = path.resolve(__dirname, "..");
 const content = JSON.parse(fs.readFileSync(path.join(root, "data/research.json"), "utf8"));
@@ -27,9 +27,12 @@ const server = http.createServer((req, res) => {
   fs.mkdirSync(artifacts, { recursive: true });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = "http://127.0.0.1:" + server.address().port;
-  const browser = await chromium.launch({ headless: true });
+  const launchOptions = { headless: true };
+  if (process.env.PLAYWRIGHT_EXECUTABLE_PATH) launchOptions.executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
+  const browser = await chromium.launch(launchOptions);
   try {
     async function newPage(options = {}) {
+      options.formRequests = [];
       const context = await browser.newContext({ viewport: options.viewport || { width: 1440, height: 1000 }, reducedMotion: "reduce" });
       const page = await context.newPage();
       page.on("pageerror", (error) => { errors.push(error.message); console.error("PAGE ERROR: " + error.message); });
@@ -46,6 +49,12 @@ const server = http.createServer((req, res) => {
           const symbol = url.searchParams.get("symbols");
           if (options.quoteDelay) await new Promise((resolve) => setTimeout(resolve, options.quoteDelay(symbol)));
           return route.fulfill({ json: { updatedAt: "2026-11-16T15:31:00Z", symbols: symbol.split(",").map((symbol) => ({ symbol, currency: "USD", close: options.nullQuote ? null : symbol === "MU" ? 755 : 160.25, change: options.nullQuote ? null : 1.25, changePercent: options.nullQuote ? null : .79, quoteTime: "2026-11-16T15:29:00Z", session: "regular" })) } });
+        }
+        if (url.hostname === "formspree.io") {
+          options.formRequests.push(route.request());
+          if (options.formDelay) await new Promise((resolve) => setTimeout(resolve, options.formDelay));
+          const status = options.formStatus || 200;
+          return route.fulfill({ status, contentType: "application/json", body: status < 400 ? '{"ok":true}' : '{"error":"unavailable"}' });
         }
         return route.abort();
       });
@@ -151,6 +160,57 @@ const server = http.createServer((req, res) => {
       }
       await mobile.context.close();
     }
+
+    const invalidContact = await newPage({ formStatus: 200, viewport: { width: 390, height: 844 } });
+    await invalidContact.page.goto(origin + "/index.html#contact");
+    const invalidEmail = invalidContact.page.getByLabel("你的邮箱");
+    const invalidMessage = invalidContact.page.getByLabel("留言内容");
+    assert.equal(await invalidEmail.getAttribute("maxlength"), "254");
+    assert.equal(await invalidMessage.getAttribute("minlength"), "10");
+    assert.equal(await invalidMessage.getAttribute("maxlength"), "2000");
+    await invalidEmail.fill("reader@example.com");
+    await invalidMessage.fill("123456789");
+    await invalidContact.page.getByRole("button", { name: "发送留言" }).click();
+    await invalidContact.page.waitForTimeout(150);
+    assert.equal(invalidContact.options.formRequests.length, 0);
+    assert.equal(await invalidMessage.evaluate((element) => element.checkValidity()), false);
+    await invalidContact.context.close();
+
+    const successfulContact = await newPage({ formStatus: 200, formDelay: 300 });
+    await successfulContact.page.goto(origin + "/index.html#contact");
+    const successUrl = successfulContact.page.url();
+    await successfulContact.page.getByLabel("你的邮箱").fill("reader@example.com");
+    await successfulContact.page.getByLabel("留言内容").fill("请分析下一期 NVDA 财报，谢谢。");
+    await successfulContact.page.getByRole("button", { name: "发送留言" }).click();
+    await successfulContact.page.getByRole("button", { name: "发送中…" }).waitFor();
+    assert.equal(await successfulContact.page.getByRole("button", { name: "发送中…" }).isDisabled(), true);
+    assert.equal(await successfulContact.page.getByLabel("你的邮箱").isDisabled(), true);
+    assert.equal(await successfulContact.page.getByLabel("留言内容").isDisabled(), true);
+    await successfulContact.page.locator("#contact-form").evaluate((form) => form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+    await successfulContact.page.waitForFunction(() => document.querySelector("[data-contact-status]").textContent.includes("留言已发送"));
+    assert.equal(successfulContact.options.formRequests.length, 1);
+    assert.equal(successfulContact.options.formRequests[0].method(), "POST");
+    assert.equal(successfulContact.options.formRequests[0].headers().accept, "application/json");
+    assert.match(successfulContact.options.formRequests[0].postData(), /name="email"/);
+    assert.match(successfulContact.options.formRequests[0].postData(), /name="message"/);
+    assert.equal(await successfulContact.page.getByLabel("你的邮箱").inputValue(), "");
+    assert.equal(await successfulContact.page.getByLabel("留言内容").inputValue(), "");
+    assert.equal(successfulContact.page.url(), successUrl);
+    await successfulContact.context.close();
+
+    const failedContact = await newPage({ formStatus: 500 });
+    await failedContact.page.goto(origin + "/index.html#contact");
+    await failedContact.page.getByLabel("你的邮箱").fill("reader@example.com");
+    await failedContact.page.getByLabel("留言内容").fill("这是一条应该保留的失败测试留言。");
+    await failedContact.page.getByRole("button", { name: "发送留言" }).click();
+    await failedContact.page.waitForFunction(() => document.querySelector("[data-contact-status]").textContent.includes("暂时无法发送"));
+    assert.equal(await failedContact.page.getByLabel("你的邮箱").inputValue(), "reader@example.com");
+    assert.equal(await failedContact.page.getByLabel("留言内容").inputValue(), "这是一条应该保留的失败测试留言。");
+    assert.equal(await failedContact.page.getByRole("button", { name: "发送留言" }).isEnabled(), true);
+    assert.equal(failedContact.options.formRequests.length, 1);
+    await failedContact.context.close();
+    console.log("PASS contact form validation, pending state, duplicate prevention, success and failure flows");
+
     await p.goto(origin + "/index.html");
     await p.locator("#articles .article-card").first().waitFor();
     assert.equal(await p.locator("#articles .article-card:visible").count(), 7);
@@ -202,7 +262,10 @@ const server = http.createServer((req, res) => {
       assert.equal(await p.locator(".data-table tbody tr").count(), 7);
       if (width === 375) assert.ok(await p.locator(".table-wrap").evaluate((element) => element.scrollWidth > element.clientWidth));
       await p.locator(".qr-card").scrollIntoViewIfNeeded();
-      assert.equal(await p.locator(".qr-card img").evaluate((image) => image.complete && image.naturalWidth > 0), true);
+      await p.waitForFunction(() => {
+        const image = document.querySelector(".qr-card img");
+        return image && image.complete && image.naturalWidth > 0;
+      });
       assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/ZbmJAs3JdpwYtLU6ox3bHg"]').count(), 1);
       assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/articles/2026-11-29-rebound-or-bull-trap-week.html");
       await p.screenshot({ path: path.join(artifacts, "article-1129-" + width + ".png"), fullPage: true });
