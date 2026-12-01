@@ -309,8 +309,13 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -320,7 +325,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -336,7 +341,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">下周会迎来七月第一周，我觉得美股最重要的不是一句“科技股反弹”或者“AI要崩了”，而是市场终于开始问一个更现实更重要的问题：AI数据中心到底靠什么跑起来？</p>
@@ -421,7 +426,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
 
         <section class="toc-card">

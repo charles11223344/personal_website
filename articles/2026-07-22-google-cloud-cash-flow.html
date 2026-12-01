@@ -231,8 +231,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -242,7 +247,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -258,7 +263,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">周三盘后，美股没有奖励“财报超预期”这种结果，反而开始审计这些公司到底烧了多少钱。</p>
@@ -268,7 +273,7 @@
         <h2 id="googl">GOOGL：基本面强，现金流报警</h2>
         <p>Alphabet 营收 1198 亿美元，Google Cloud 收入同比增长 82% 至 247.7 亿美元，云业务营业利润升至 88.1 亿美元。</p>
 
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>项目</th>
@@ -303,14 +308,14 @@
               <td>不能简单当成搜索和云业务利润。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="tsla">TSLA：销量回来了，利润没有回来</h2>
         <p>TSLA 营收 282.4 亿美元，但非 GAAP EPS 只有 0.33 美元；营业利润率降至 1.4%，资本开支同比增加 142% 至 57.9 亿美元，自由现金流为负 10.9 亿美元。</p>
         <p>Robotaxi、Cybercab 和 Optimus 仍是远期故事，短线市场会先交易利润率。</p>
 
         <h2 id="next">接下来的剧本</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>标的</th>
@@ -339,7 +344,7 @@
               <td>周四盘后财报是下一场考试。Q2 指引为营收 138 亿至 148 亿美元、非 GAAP EPS 0.20 美元；只有毛利率守住 39% 左右并控制代工现金消耗，股价才能继续重估。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="two-days">未来两天的灵感</h2>
         <p>周四基准情景是 QQQ 低开约 0.8% 至 1.5%，随后进入“谷歌、特斯拉弱，芯片相对抗跌”的分化。</p>
@@ -354,7 +359,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

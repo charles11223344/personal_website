@@ -238,8 +238,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -249,7 +254,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -265,7 +270,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">大家好呀，又是我清濛出来指手画脚了。今天美股表面反弹了一点，真的只有一点，明显我之前说的下跌风险还没有解除。</p>
@@ -278,7 +283,7 @@
         <div class="warning-card">黄金现在下方看 4300—4600 支撑区，上方看 4800—5000 压力区。只要油价和美国、伊朗的冲突风险还在，黄金的价值就还是会在；但利率太高时，黄金也会反复波动。</div>
 
         <h2 id="levels">未来两天重点股票</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -325,10 +330,10 @@
               <td>收 492.20，财报很好，但涨太猛容易震。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="calendar">未来两天大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -348,7 +353,7 @@
               <td>最重要的是新增就业、失业率和薪资。如果薪资偏热，科技股很容易高开低走。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="script">清濛的剧本</h2>
         <p>我还是那句话，未来两天会继续波动，不要无脑追高。如果非农没有太多意外、10Y 国债回落，AI 硬件股还能慢慢修复；如果薪资偏热、10Y 冲 4.8% 以上，再加油价继续涨，半导体会首先被杀估值。</p>
@@ -361,7 +366,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

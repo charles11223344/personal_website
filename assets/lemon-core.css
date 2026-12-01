@@ -1,0 +1,194 @@
+/* Lemon design system: editorial calm with restrained market-terminal accents. */
+:root {
+  color-scheme: dark;
+  --lm-bg: #06080d;
+  --lm-bg-deep: #030508;
+  --lm-surface: rgba(15, 21, 30, 0.82);
+  --lm-surface-solid: #0f151e;
+  --lm-surface-raised: #141c27;
+  --lm-surface-soft: rgba(255, 255, 255, 0.035);
+  --lm-text: #f4f5f2;
+  --lm-text-soft: #c8cdd3;
+  --lm-muted: #919ba8;
+  --lm-faint: #727e8f;
+  --lm-line: rgba(255, 255, 255, 0.09);
+  --lm-line-strong: rgba(255, 255, 255, 0.16);
+  --lm-lemon: #f6d34a;
+  --lm-lemon-bright: #ffe169;
+  --lm-lemon-ink: #191506;
+  --lm-lemon-soft: rgba(246, 211, 74, 0.11);
+  --lm-cyan: #6bdcff;
+  --lm-cyan-soft: rgba(107, 220, 255, 0.11);
+  --lm-green: #58dfa4;
+  --lm-green-soft: rgba(88, 223, 164, 0.11);
+  --lm-red: #ff8298;
+  --lm-red-soft: rgba(255, 130, 152, 0.11);
+  --lm-amber: #f1b866;
+  --lm-radius-sm: 10px;
+  --lm-radius: 18px;
+  --lm-radius-lg: 26px;
+  --lm-shadow: 0 24px 70px -34px rgba(0, 0, 0, 0.88);
+  --lm-shadow-raised: 0 32px 90px -38px rgba(0, 0, 0, 0.92);
+  --lm-font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --lm-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --ink: var(--lm-text);
+  --muted: var(--lm-muted);
+  --paper: var(--lm-bg);
+  --surface: var(--lm-surface-solid);
+  --line: var(--lm-line);
+  --line-strong: var(--lm-line-strong);
+  --accent: var(--lm-lemon);
+  --accent-ink: var(--lm-lemon-ink);
+  --accent-soft: var(--lm-lemon-soft);
+  --gold: var(--lm-lemon);
+  --lemon: var(--lm-lemon);
+  --blue: var(--lm-cyan);
+  --neon-cyan: var(--lm-cyan);
+  --neon-amber: var(--lm-lemon);
+  --green: var(--lm-green);
+  --green-dark: var(--lm-green);
+  --neon-green: var(--lm-green);
+  --red: var(--lm-red);
+  --neon-red: var(--lm-red);
+  --font-sans: var(--lm-font-sans);
+  --font-display: var(--lm-font-sans);
+  --font-mono: var(--lm-font-mono);
+}
+
+html {
+  background: var(--lm-bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  min-width: 0;
+  margin: 0;
+  background:
+    radial-gradient(900px 540px at 12% -12%, rgba(246, 211, 74, 0.08), transparent 68%),
+    radial-gradient(760px 520px at 102% 18%, rgba(107, 220, 255, 0.055), transparent 70%),
+    var(--lm-bg);
+  color: var(--lm-text);
+  font-family: var(--lm-font-sans);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(rgba(107, 220, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107, 220, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--lm-lemon);
+  color: var(--lm-lemon-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lm-lemon);
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 1000;
+  transform: translateY(-160%);
+  padding: 10px 14px;
+  border: 1px solid var(--lm-line-strong);
+  border-radius: 999px;
+  background: var(--lm-lemon);
+  color: var(--lm-lemon-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--lm-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--lm-bg-deep);
+  border-radius: 999px;
+  background: #303846;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #465162;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

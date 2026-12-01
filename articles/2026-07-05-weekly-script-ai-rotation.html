@@ -306,8 +306,13 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -317,7 +322,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -333,7 +338,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">长周末后，美股期货目前偏强，市场先做科技股修复：道指期货小涨约 0.1%–0.2%，标普 500 期货涨约 0.5%，纳指 100 期货涨约 1.5%。这说明周一开盘前，资金暂时不是继续砸 AI，而是在赌上周半导体杀跌后会有技术性反弹。</p>
@@ -385,7 +390,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
 
         <section class="toc-card">

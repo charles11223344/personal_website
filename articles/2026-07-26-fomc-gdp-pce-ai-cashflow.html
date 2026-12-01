@@ -231,8 +231,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -242,7 +247,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -258,7 +263,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">下周 7月27日至31日不是普通财报周，而是利率、油价与 AI 资本开支的三重审计。</p>
@@ -266,7 +271,7 @@
         <p>上周五，QQQ 下跌 1.1%，美光 MU 重挫 6.9%，苹果 AAPL 却上涨 3.57%；纳指全周下跌约 2.1%。周日晚间，随着美伊谈判预期重新升温，原油下跌近 5%，美股期货反弹。盘面已经说明，市场不是全面看空 AI，而是在从“谁最稀缺”切换到“谁能真正兑现现金流”。</p>
 
         <h2 id="calendar">下周大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -301,10 +306,10 @@
               <td>看原油、日元和能源股走势。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="scenarios">我的概率剧本</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>概率</th>
@@ -325,10 +330,10 @@
               <td>美伊谈判继续降温，科技巨头同时证明 AI 收入增长快于资本开支，资金可能重新回补 NVDA、AMD、AVGO 等硬件核心。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="stocks">个股方面</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -361,7 +366,7 @@
               <td>观察暴跌后是否出现机构承接。若好消息出来仍然下跌，就说明存储利润率已被市场视为不可永久维持。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="summary">最后判断</h2>
         <div class="quote-card">AI 剧本没有结束，但入场券已经从“讲故事”变成现金流。下周多看机构怎么走，看看买空率，也看看资金到底流向哪里。少追即时利润率，我们要看永久化。</div>
@@ -372,7 +377,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

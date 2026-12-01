@@ -238,8 +238,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -249,7 +254,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -265,7 +270,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">今晚最大的事情还是英伟达的财报。Q2 营收 962 亿美元、同比增长 106%，Q3 指引约 1080 亿美元，都说明 AI 算力需求远没有见顶。</p>
@@ -275,7 +280,7 @@
         <div class="warning-card">AI 需求是真的，但金融杠杆也越来越重。接下来这个大环境会从“有没有订单”，慢慢转向“谁来给这些订单买单”。钱最重要，比很多东西都重要。</div>
 
         <h2 id="watchlist">未来两天重点看的股票</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -315,10 +320,10 @@
               <td>弹性最大，风险也最大。NVDA 已经确认 Nebius 的 Rubin 机架在运行，但市场更担心 CapEx、债务和融资成本。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="scenarios">未来两个交易日剧本</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>概率</th>
@@ -343,7 +348,7 @@
               <td>如果长债收益率继续上冲，或者市场开始质疑 5000 亿美元融资链条，NBIS、LITE、COHR 会先被砸。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="summary">简单总结</h2>
         <div class="quote-card">NVDA 救了市场情绪，但下一阶段市场不只会问 AI 需求强不强，而是会问谁能把订单变成利润，谁能承担融资成本，谁最后能赚到更多的钱。</div>
@@ -356,7 +361,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

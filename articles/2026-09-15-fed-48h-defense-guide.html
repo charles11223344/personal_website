@@ -240,15 +240,20 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html">
         <img src="../lemon-logo.webp" alt="Lemon 清濛头像" width="48" height="48" />
         <span>Lemon 美股手记<small>Market Notes</small></span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -266,7 +271,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">未来 48 小时是这周美股最重要的部分。加息不加息，真的会影响很多资产的定价。</p>
@@ -276,7 +281,7 @@
         <p>周三下午 2:00 PM 的利率决议和 2:30 PM Warsh 记者会才是真正关键。加息本身市场已经有心理准备，真正要看的是 12 月是不是还会继续加息。</p>
 
         <h2 id="fed-script">Fed 两种剧本</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>情景</th>
@@ -296,12 +301,12 @@
               <td>科技股继续被压估值，高融资需求和高 beta 会先承压。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="warning-card">决议公布前不要乱操作。宁愿慢一点，也不要激进。</div>
 
         <h2 id="levels">重点股票支撑压力</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -348,10 +353,10 @@
               <td>黄金参考。对应现货黄金支撑 4280–4300，压力 4350 / 4400。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="calendar">未来48小时大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>时间</th>
@@ -376,7 +381,7 @@
               <td>看 10Y 是回落到 4.95% 下方，还是冲向 5.10%—5.20%。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="quote-card">清濛操作策略：决议公布前不要操作。稳妥策略是等到下周再进场。</div>
 
@@ -392,7 +397,7 @@
         </section>
         <section class="qr-card">
           <h2>公众号</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
           <p class="qr-placeholder">二维码图片未找到，请确认 qrcode.jpg 已放在网站根目录。</p>
         </section>
       </aside>

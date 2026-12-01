@@ -238,8 +238,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -249,7 +254,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -265,7 +270,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">先说一句，有人问我为什么不带大家买。明明已经有模型，我觉得其实与其给你鱼，还不如教你打鱼。如果有疑问，我是会马上回答的。</p>
@@ -278,7 +283,7 @@
         <p>这周大概率还是 50% 忽上忽下。如果核心 CPI ≤ 0.2%、Brent 不破 100，QQQ 和半导体继续往上跑；如果 CPI ≥ 0.3%、Brent 到了 100，而且 10Y 站稳 4.8%，科技股一定会跌。</p>
 
         <h2 id="calendar">大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -303,12 +308,12 @@
               <td>本周最重要事件，想都不用想。CPI 决定 10Y、QQQ 和半导体能不能继续修复。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="gold">黄金和支撑压力</h2>
         <p>黄金还是要看一下：现货黄金 4421.96，压力 4430.33，支撑 4406.3。黄金短线不宜盲追，但如果油价和地缘风险继续压着通胀预期，它依然是重要的风险对冲。</p>
 
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -349,7 +354,7 @@
               <td>AI 电力链继续看，但涨多以后更要看承接。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="quote-card">总结一句：前半周可以看科技偏强，但后半周 CPI 才是真正考官。油价不破 100、10Y 不站稳 4.8%，AI 还能跑；反过来就别硬冲。</div>
 
@@ -359,7 +364,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

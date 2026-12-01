@@ -230,8 +230,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -241,7 +246,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -257,7 +262,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">其实我觉得今天美股剧本挺有意思。两件事需要关注。</p>
@@ -267,7 +272,7 @@
         <p>但第二件事更重要。英伟达真正的大新闻，不是股价跌了多少，而是它开始和 Apollo、BlackRock、Blackstone、Brookfield、Goldman、KKR 这些大资金一起，把“算力”包装成一种可以长期融资的资产。</p>
 
         <h2 id="levels">支撑位和压力位</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -314,7 +319,7 @@
               <td>本周财报前走势非常犹豫，今日跌 3.16%。半导体设备股正面临“长期扩产利好”和“短期客户资本回报率担忧”的双重拉扯。短线看 511-522 区间承接力度，财报前不适合重仓赌单边方向。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="next">接下来 48 小时</h2>
         <p>简单来说，接下来的 48 小时，市场将迎来 CPI 终极审判与 AI 云厂财报。如果 CPI 高于预期且油价居高不下，指数可能面临进一步回撤；如果通胀如期降温，资金有望迅速回补超跌的 AI 硬件与半导体设备股。</p>
@@ -327,7 +332,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

@@ -238,8 +238,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -249,7 +254,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -265,7 +270,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">有时候很疑惑，明明很多很好的数据，也是正确的分析，但是很多人只想知道今天要买什么股票，能不能跟，什么时候买，什么时候卖。</p>
@@ -279,7 +284,7 @@
         <h2 id="levels">支撑压力</h2>
         <p>我们来看看几个值得看的股票，什么时候应该买，什么时候应该不追。</p>
 
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>标的</th>
@@ -326,7 +331,7 @@
               <td>10Y 这么高，黄金还能在 4400 附近撑住，说明机构确实有避险和通胀对冲需求。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="gold">黄金这条线</h2>
         <p>重头戏黄金也很有意思。按理说 10 年期收益率这么高，黄金应该被压。但现货金还在 4400 附近撑住，说明市场不是完全相信风险已经解除。</p>
@@ -334,7 +339,7 @@
         <div class="warning-card">黄金如果想买，还是要看有没有连续两天站稳 4500。站不稳就不要乱追，因为利率一旦继续上冲，黄金短线也会反复。</div>
 
         <h2 id="calendar">未来两天大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -354,7 +359,7 @@
               <td>本周真正大考。CPI 会决定 10Y、QQQ、半导体和黄金下一步方向。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="script">未来两天预测</h2>
         <p>接下来关键就是 PPI 和 CPI。如果通胀没有爆，AI 硬件、CPO、黄金都有修复机会，股票也有机会重新反弹；如果 CPI 偏热、10 年期冲 4.9%—5%，那么一半以上的股票都会跌。</p>
@@ -367,7 +372,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

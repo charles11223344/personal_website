@@ -332,8 +332,13 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -343,7 +348,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -359,7 +364,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">大家好呀，又是我 Lemon清濛出来妖言惑众了，哈哈哈。</p>
@@ -370,7 +375,7 @@
 
         <h2 id="calendar">下周大事记</h2>
 
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -405,11 +410,11 @@
               <td>看经济韧性、利率敏感板块和消费信用质量。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="six-scripts">我会重点关注的 6 个剧本</h2>
 
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -442,7 +447,7 @@
               <td>工业与汽车芯片温度计，指引改善才代表行情真正扩散。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="summary">最重要的总结</h2>
 
@@ -454,7 +459,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
 
         <section class="toc-card">

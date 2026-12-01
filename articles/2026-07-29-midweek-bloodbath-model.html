@@ -230,8 +230,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -241,7 +246,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -257,7 +262,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">一句话总结今天的剧本行情：标普跌 1.5%、道指跌 2.2%、纳指跌 1.7%。</p>
@@ -267,7 +272,7 @@
         <p>其实有人问，为什么不推荐大家买什么股票，放出压力点，大家可以跟着买。或许清濛比较保守，不喜欢喊票。同时清濛是一个相信数据的人。</p>
 
         <h2 id="model">清濛的小模型分析</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>事件</th>
@@ -338,12 +343,12 @@
               <td>20%：保证金卖盘再扩散</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>GDP、PCE 将于 7月30日 8:30 美东时间发布；苹果确认在当天下午召开财报电话会。苹果期权市场隐含波动约 3.5%–4.3%，亚马逊市场预期营收约 1967 亿美元、AWS 增速约 33%。</p>
 
         <h2 id="stocks">明天重点股票</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -372,7 +377,7 @@
               <td>55% 等待财报确认。AWS 若超过约 33% 增长、利润率稳定且不再上调 CapEx，置信度可升至 70%；反之降至 40%。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="summary">最后总结</h2>
         <div class="quote-card">未来两天最可能的不是直接 V 形反转。你们要小心了。</div>
@@ -383,7 +388,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

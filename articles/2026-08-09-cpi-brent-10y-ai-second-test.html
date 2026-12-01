@@ -248,8 +248,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -259,7 +264,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -275,7 +280,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">大家好啊，又是我清濛出来骗神骗鬼了，哈哈，开始预测下周的行情了。</p>
@@ -285,7 +290,7 @@
         <p>上周7月非农意外减少 2.3 万人，把9月加息概率压到约 44%，10年期美债也回落至 4.64%。所以现在市场逻辑很简单：就业给了科技股喘息，但油价和通胀随时可能把估值顺风收回。</p>
 
         <h2 id="scenarios">下周剧本</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>情景</th>
@@ -310,12 +315,12 @@
               <td>CPI、PPI 同时偏热，布油重新冲向 86—88 美元，高 Beta 科技最先吐回上周涨幅。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>根据我模型得到的数据，目前预期7月 CPI 同比约 3.4%、核心约 2.5%。的确很难捉摸，没有办法，warsh 不愿意给提示，我只能自己去猜、去分析。</p>
 
         <h2 id="stocks">重点股票跟踪</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -360,14 +365,14 @@
               <td>最新约 877.57 美元，依然是存储周期的情绪温度计；AMAT 指引以及中国存储供应竞争都会影响市场对 2027 年供需的判断。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="calendar">下周大事记</h2>
         <figure class="article-figure">
           <img src="2026-08-09-calendar.png" alt="2026年8月10日至8月14日下周大事记图" />
           <figcaption>Lemon清濛下周核心日历：CPI、PPI、Brent、10Y 与 AI 硬件第二轮验货。</figcaption>
         </figure>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -402,7 +407,7 @@
               <td>看消费数据是否重新推高利率和通胀担忧。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="summary">一句话结论</h2>
         <div class="quote-card">下周不要只问 AI 还能不能涨，要盯三个总闸门：CPI、Brent、10Y。只要通胀不反扑、10Y 不重新突破 4.7%，AI 主线仍有继续修复的条件；一旦出现“油价涨＋收益率涨”，先降高 Beta，比猜哪只股票最强更重要。</div>
@@ -417,7 +422,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

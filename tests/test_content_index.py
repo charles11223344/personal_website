@@ -101,6 +101,30 @@ class ContentIndexTests(unittest.TestCase):
         self.assertIn("SOXL", article["symbols"])
         self.assertIn("3630 / 3585 / 3515", article["searchText"])
 
+    def test_all_articles_use_shared_ui_shell(self):
+        paths = sorted((ROOT / "articles").glob("????-??-??-*.html"))
+        self.assertTrue(paths)
+        for path in paths:
+            html = path.read_text(encoding="utf-8")
+            with self.subTest(article=path.name):
+                self.assertIn('class="article-page"', html)
+                self.assertIn('id="article-content"', html)
+                self.assertIn('class="skip-link"', html)
+                self.assertEqual(html.count("lemon-core.css"), 1)
+                self.assertEqual(html.count("article-dark.css"), 1)
+                self.assertEqual(html.count("article-ui.js"), 1)
+                self.assertEqual(html.count('class="data-table"'), html.count('class="table-wrap"'))
+
+    def test_home_dashboard_has_accessible_tab_structure(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="home-page"', html)
+        self.assertIn('href="#main"', html)
+        self.assertEqual(html.count('class="dashboard-tab"'), 5)
+        self.assertEqual(html.count("data-dashboard-panel"), 5)
+        for panel in ("risk-radar", "event-calendar", "stocks", "options-flow", "bitcoin"):
+            self.assertIn(f'aria-controls="{panel}"', html)
+            self.assertIn(f'id="{panel}" data-dashboard-panel', html)
+
 
 if __name__ == "__main__":
     unittest.main()

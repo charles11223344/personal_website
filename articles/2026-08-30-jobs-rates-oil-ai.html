@@ -238,8 +238,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -249,7 +254,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -265,7 +270,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">又是我清濛出来指手画脚啦。上周五 Warsh 在 Jackson Hole 重申 2% 通胀目标，9 月加息概率升至约 56%，10 年期美债收在 4.728%。</p>
@@ -273,7 +278,7 @@
         <p>S&amp;P 500 跌 0.25%、纳指跌 0.52%。更麻烦的是，周日晚美军再袭伊朗拉腊克岛，Brent 重新逼近 89 美元，油价→通胀→利率这条链又回来了。对的，又打起来了。</p>
 
         <h2 id="watchlist">清濛重点关注的个股</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -318,12 +323,12 @@
               <td>近期结构相对稳定，但融资成本上升仍会压估值。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="warning-card">黄金也要看。上周五重挫至约 4455 美元，短线受强美元和利率压制，中线仍有财政与地缘对冲价值，不宜追涨杀跌。</div>
 
         <h2 id="calendar">下周大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -353,7 +358,7 @@
               <td>Reuters 调查预期新增约 5.8 万人、失业率 4.1%，这是全周最关键的利率定价窗口。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="script">下周剧本</h2>
         <p>清濛觉得下周继续波动。总结一下就是：就业温和、10Y 回落，AI 反弹还能延续；若薪资偏热、10Y 站上 4.8% 并叠加油价再冲，半导体会再次成为第一批被杀估值的板块。</p>
@@ -366,7 +371,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

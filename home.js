@@ -58,6 +58,72 @@
     else desktopQuery.addListener(closeAtDesktop);
   })();
 
+  (function initDashboardTabs() {
+    const tabs = [...document.querySelectorAll(".dashboard-tab")];
+    const panels = [...document.querySelectorAll("[data-dashboard-panel]")];
+    if (!tabs.length || !panels.length) return;
+
+    const panelIds = new Set(panels.map((panel) => panel.id));
+    document.documentElement.classList.add("dashboard-enhanced");
+
+    function activate(panelId, options) {
+      const settings = options || {};
+      const nextId = panelIds.has(panelId) ? panelId : panels[0].id;
+      for (const panel of panels) panel.hidden = panel.id !== nextId;
+      for (const tab of tabs) {
+        const selected = tab.dataset.panel === nextId;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && settings.focus) tab.focus();
+      }
+      if (settings.updateHash) history.replaceState(null, "", "#" + nextId);
+      if (settings.scroll) {
+        document.querySelector(".dashboard-tabs-wrap").scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", function () {
+        activate(tab.dataset.panel, { updateHash: true, scroll: true });
+      });
+      tab.addEventListener("keydown", function (event) {
+        const current = tabs.indexOf(tab);
+        let next = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % tabs.length;
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = tabs.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        activate(tabs[next].dataset.panel, { focus: true, updateHash: true });
+      });
+    }
+
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest && event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const panelId = decodeURIComponent(link.hash.slice(1));
+      if (panelIds.has(panelId)) activate(panelId);
+    }, true);
+
+    window.addEventListener("hashchange", function () {
+      const panelId = decodeURIComponent(location.hash.slice(1));
+      if (panelIds.has(panelId)) activate(panelId);
+    });
+
+    const initialPanel = decodeURIComponent(location.hash.slice(1));
+    const hasInitialPanel = panelIds.has(initialPanel);
+    activate(hasInitialPanel ? initialPanel : panels[0].id);
+    if (hasInitialPanel) {
+      window.requestAnimationFrame(function () {
+        document.querySelector(".dashboard-tabs-wrap").scrollIntoView({ block: "start" });
+      });
+    }
+  })();
+
   const shareButton = document.getElementById("share-site");
   if (shareButton) {
     shareButton.addEventListener("click", async function () {

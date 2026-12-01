@@ -230,8 +230,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -241,7 +246,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -257,7 +262,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">大家好，又是我清濛出来妖言惑众了。</p>
@@ -267,7 +272,7 @@
         <p>周日晚间，美伊谈判预期令 WTI 回落至约 80.8 美元、布油降至约 83.9 美元，但谈判尚未变成正式协议。所以，下周不是简单的“AI反弹周”，而是就业、利率与企业现金流共同验货的一周。</p>
 
         <h2 id="scenarios">下周剧本概率</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>概率</th>
@@ -292,12 +297,12 @@
               <td>长债收益率和油价重新上行，会继续压制高估值成长股。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>市场目前预计7月新增就业约 8.3 万人，失业率约 4.3%。这组数据会决定市场到底是交易“经济降温带来估值修复”，还是继续交易“通胀和利率压力”。</p>
 
         <h2 id="watchlist">重点观察股</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -337,10 +342,10 @@
               <td>相比高估值芯片股，电力需求和自由现金流更容易获得资金认可，但油气价格与套期保值结果仍会制造波动。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="calendar">下周大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -375,7 +380,7 @@
               <td>市场预期新增就业约 8.3 万人、失业率约 4.3%；VST 和 OKLO 验证电力与核电线现金流。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="summary">小小结论</h2>
         <div class="quote-card">油价下跌给科技股喘息，但 4.7% 以上的长债收益率决定了市场不会重新回到 AI 高收入时代。下周真正获胜的，不是故事最响的公司，而是能把增长变成利润和现金流的公司。</div>
@@ -386,7 +391,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

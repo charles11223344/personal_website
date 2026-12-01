@@ -238,8 +238,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -249,7 +254,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -265,7 +270,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">又到清濛来预测下周走势啦。上周五美股虽然反弹，但我不会因为一根阳线就说调整结束了。</p>
@@ -275,7 +280,7 @@
         <p>所以我觉得下周真正有意思的地方，不是猜 NVDA 财报涨还是跌，而是有几件事情要一起看。</p>
 
         <h2 id="calendar">下周大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -310,7 +315,7 @@
               <td>这一天可能比很多人想象得更重要，BLS 基准修订会重新影响就业叙事。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="base">我的基准剧本</h2>
         <p>我的基准判断是：下周前半周还是震荡，真正方向周三以后才出来。</p>
@@ -322,7 +327,7 @@
         <p>所以我下周不会急着追。有钱可以保留一下。先让 PCE 和 NVDA 把牌翻出来，再决定这次是洗仓，还是下一段调整的开始。</p>
 
         <h2 id="levels">下周重点股票技术位</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -390,7 +395,7 @@
               <td>283</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>MU、MRVL、GOOGL、PLTR、VST 和 CEG 的区间均按 8 月 21 日最新日线重新核过；例如 MU 当前主要支撑在 953/940 附近、MRVL 在 229/222，VST 在 135 附近，而 CEG 短线真正需要突破的是 276—280。</p>
 
@@ -407,7 +412,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

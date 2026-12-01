@@ -238,8 +238,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -249,7 +254,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -265,7 +270,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">哈哈哈，又到周末，是我清濛出来妖言惑众了。</p>
@@ -275,7 +280,7 @@
         <p>更麻烦的是，霍尔木兹海峡周六仅 5 艘商品船通过、周日甚至为零，美伊谈判继续卡住。所以我对下周的剧本猜想是：多数为震荡波动偏多，但科技股上涨空间受油价和长债压制。</p>
 
         <h2 id="scenario">下周基准剧本</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>情景</th>
@@ -296,10 +301,10 @@
               <td>如果收益率突破 4.75%、Brent 站上 90 美元，优先防高估值科技去杠杆。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="watchlist">下周重点观察</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -360,10 +365,10 @@
               <td>高 Beta，只适合看突破确认。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="calendar">下周大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -398,12 +403,12 @@
               <td>看服务业和制造业是否重新推高利率预期。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="bear-risk">熊市风险补充</h2>
         <p>现在 10 年期美债已经逼近 4.7%，但信用利差仍低、很多科技巨头也没有真正削减 AI 资本开支，所以我觉得系统性熊市的传导链还没有闭环。</p>
 
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>时间窗口</th>
@@ -428,7 +433,7 @@
               <td>如果 CapEx 增速明显下降、企业融资成本继续升、AI 收入又不能追上折旧和利息，这是最值得防范的系统熊市窗口。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="warning-card">
           <strong>真正的警报：</strong>10Y 持续 4.8%–5.0% 以上 + IG 信用利差从约 79bp 扩到 110–130bp 以上 + HY 利差突破 350–400bp + 两家以上 Hyperscaler 削减/延期 CapEx + 半导体盈利预期开始下修。
@@ -443,7 +448,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

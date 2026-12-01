@@ -71,18 +71,23 @@
     .site-footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); background:#fff; }
     @media (max-width:820px) { .content-layout{grid-template-columns:1fr}.side-panel{position:static}h1{font-size:32px}article{padding:24px}.brand{font-size:.9rem} }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header"><div class="nav-wrap">
     <a class="brand" href="../index.html"><img src="../lemon-logo.webp" alt="Lemon 清濛头像" width="48" height="48" /><span>Lemon 美股手记<small>Market Notes</small></span></a>
-    <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+    <a class="nav-link" href="../archive.html">返回文章归档</a>
   </div></header>
   <section class="article-hero"><div class="article-wrap">
     <p>2026-10-07 · 周中总结</p>
     <h1>周中总结和预测</h1>
     <div class="meta"><span>10Y 5.3%</span><span>长债拍卖</span><span>通胀预期</span><a href="https://mp.weixin.qq.com/s/wSYAl6Vi7Ofn_hKv-8jOHA" target="_blank" rel="noopener">微信公众号原文</a></div>
   </div></section>
-  <main><div class="article-wrap content-layout">
+  <main id="article-content"><div class="article-wrap content-layout">
     <article>
       <p class="lead">其实周日清濛已经和大家说了会波动，会涨，然后就是跌一点，但是不多啊。为什么这样？因为 5.3% 美债利率压住 AI 发展啊，之后的两天不是看美联储怎么说，而是看大家给不给科技股面子。</p>
       <h2 id="market">纪要偏鹰，真正的压力仍在长债</h2>
@@ -128,7 +133,7 @@
     </article>
     <aside class="side-panel">
       <section class="toc-card"><h2>本文导航</h2><a href="#market">纪要与长债</a><a href="#funding">AI 融资</a><a href="#outlook">未来两天</a><a href="#watchlist">股票技术位</a><a href="#gold">黄金区间</a><a href="#calendar">大事记</a></section>
-      <section class="qr-card"><h2>关注公众号</h2><img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" /><p class="qr-placeholder">二维码图片暂未加载，请通过首页进入公众号。</p></section>
+      <section class="qr-card"><h2>关注公众号</h2><img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" /><p class="qr-placeholder">二维码图片暂未加载，请通过首页进入公众号。</p></section>
     </aside>
   </div></main>
   <footer class="site-footer"><div class="footer-inner">© 2026 Lemon 美股手记 · 东左耳清濛</div></footer>

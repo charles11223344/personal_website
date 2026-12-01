@@ -240,15 +240,20 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html">
         <img src="../lemon-logo.webp" alt="Lemon 清濛头像" width="48" height="48" />
         <span>Lemon 美股手记<small>Market Notes</small></span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -266,7 +271,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">必须警告一下：下周要谨慎、谨慎，再谨慎。大盘可能会先压估值，再看 FOMC 能不能救场。</p>
@@ -278,7 +283,7 @@
         <div class="warning-card">现在最核心的矛盾不是 AI 有没有需求，而是油价、长债和加息预期会不会先把高估值压下去。</div>
 
         <h2 id="watchlist">下周重点关注</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -311,10 +316,10 @@
               <td>相对最稳，广告、搜索和 Cloud 现金流能够缓冲 AI 情绪波动。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="calendar">下周大事记</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -344,7 +349,7 @@
               <td>如果油价还在 100 美元以上、10Y 继续强，周线收盘会决定下跌是不是扩散。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="script">FOMC 剧本</h2>
         <p>最重要的还是周三 FOMC。如果只加 0.25%，而且 Warsh 把它讲成一次性保险式加息，科技股很可能出现反弹；但如果他继续偏鹰，油价守在 100 美元以上、10Y 站稳 5%，那 AI 很可能继续跌。</p>
@@ -365,7 +370,7 @@
         </section>
         <section class="qr-card">
           <h2>公众号</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
           <p class="qr-placeholder">二维码图片未找到，请确认 qrcode.jpg 已放在网站根目录。</p>
         </section>
       </aside>

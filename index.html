@@ -48,8 +48,11 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css?v=20261130b" />
   <link rel="stylesheet" href="modern.css?v=20261130b" />
+  <link rel="stylesheet" href="assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="lemon-home.css?v=20261130c" />
 </head>
-<body>
+<body class="home-page">
+  <a class="skip-link" href="#main">跳到正文</a>
   <div class="ambient" aria-hidden="true">
     <span class="orb orb-cyan"></span>
     <span class="orb orb-violet"></span>
@@ -83,7 +86,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" id="home">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-inner hero-grid">
@@ -92,7 +95,8 @@
             <span class="pulse-dot" aria-hidden="true"></span>
             <span id="hero-pill-text">每周两更 · 下周展望 + 周中总结</span>
           </a>
-          <p class="eyebrow" aria-label="US Equities · Earnings · Vlog Notes">
+          <p class="eyebrow">
+            <span class="sr-only">US Equities · Earnings · Vlog Notes</span>
             <span id="typed-eyebrow" aria-hidden="true">US Equities · Earnings · Vlog Notes</span><span class="caret" aria-hidden="true"></span>
           </p>
           <p class="brand-line">Lemon 美股手记 · 公众号「东左耳清濛」主理人 <strong>Lemon 清濛</strong> 的美股交易笔记</p>
@@ -775,7 +779,7 @@
         <aside class="newsletter" id="contact">
           <div class="wechat-qr-block">
             <strong>扫码关注公众号：东左耳清濛</strong>
-            <img src="qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.wechat-qr-block').classList.add('missing')" />
+            <img src="qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.wechat-qr-block').classList.add('missing')" />
           </div>
           <h3>订阅与留言</h3>
           <p>想看某家公司、财报或行业线，可以直接留言。我会优先整理成文章或复盘。</p>
@@ -790,13 +794,25 @@
 
     <div class="data-divider" id="dashboard">
       <div class="section-inner">
-        <span class="kicker">Market Dashboard</span>
-        <h2>数据看板</h2>
-        <p>写文章前我会先看的几块屏：宏观风险、事件日历、观察列表和期权活动，全部公开。</p>
+        <div>
+          <span class="kicker">Market Dashboard</span>
+          <h2>数据看板</h2>
+        </div>
+        <p>写文章前我会先看的几块屏：宏观风险、事件日历、观察列表、期权活动和跨资产价格。选择一块屏，专注看清当前变量。</p>
       </div>
     </div>
 
-    <section class="section" id="risk-radar">
+    <div class="dashboard-tabs-wrap">
+      <div class="dashboard-tabs" role="tablist" aria-label="选择数据看板">
+        <button class="dashboard-tab" id="tab-risk-radar" type="button" role="tab" aria-selected="true" aria-controls="risk-radar" data-panel="risk-radar">风险雷达</button>
+        <button class="dashboard-tab" id="tab-event-calendar" type="button" role="tab" aria-selected="false" aria-controls="event-calendar" data-panel="event-calendar" tabindex="-1">事件日历</button>
+        <button class="dashboard-tab" id="tab-stocks" type="button" role="tab" aria-selected="false" aria-controls="stocks" data-panel="stocks" tabindex="-1">股票数据</button>
+        <button class="dashboard-tab" id="tab-options-flow" type="button" role="tab" aria-selected="false" aria-controls="options-flow" data-panel="options-flow" tabindex="-1">期权活动</button>
+        <button class="dashboard-tab" id="tab-bitcoin" type="button" role="tab" aria-selected="false" aria-controls="bitcoin" data-panel="bitcoin" tabindex="-1">跨资产</button>
+      </div>
+    </div>
+
+    <section class="section" id="risk-radar" data-dashboard-panel role="tabpanel" aria-labelledby="tab-risk-radar">
       <div class="section-inner">
         <div class="section-head">
           <h2>风险雷达</h2>
@@ -919,7 +935,7 @@
       </div>
     </section>
 
-    <section class="section alt" id="event-calendar">
+    <section class="section alt" id="event-calendar" data-dashboard-panel role="tabpanel" aria-labelledby="tab-event-calendar">
       <div class="section-inner">
         <div class="section-head">
           <h2>财报与宏观日历</h2>
@@ -995,7 +1011,7 @@
       </div>
     </section>
 
-    <section class="section alt" id="stocks">
+    <section class="section alt" id="stocks" data-dashboard-panel role="tabpanel" aria-labelledby="tab-stocks">
       <div class="section-inner">
         <div class="section-head">
           <h2>每日美股数据</h2>
@@ -1028,7 +1044,7 @@
       </div>
     </section>
 
-    <section class="section" id="options-flow">
+    <section class="section" id="options-flow" data-dashboard-panel role="tabpanel" aria-labelledby="tab-options-flow">
       <div class="section-inner">
         <div class="section-head">
           <h2>关注股票期权活动雷达</h2>
@@ -1134,7 +1150,7 @@
     </section> -->
 
 
-    <section class="section" id="bitcoin">
+    <section class="section" id="bitcoin" data-dashboard-panel role="tabpanel" aria-labelledby="tab-bitcoin">
       <div class="section-inner crypto-wrap">
         <div class="crypto-copy">
           <p class="eyebrow" style="color: var(--gold);">Crypto Data</p>
@@ -1194,7 +1210,7 @@
   <script src="site-config.js?v=20261130a"></script>
   <script src="market-calendar.js"></script>
   <script src="app.js?v=20261130b"></script>
-  <script src="home.js?v=20261130b" defer></script>
+  <script src="home.js?v=20261130c" defer></script>
   <script src="market-clock.js?v=20261124c" defer></script>
 </body>
 </html>

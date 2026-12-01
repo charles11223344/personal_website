@@ -71,12 +71,17 @@
     .site-footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); background:#fff; }
     @media (max-width:820px) { .content-layout{grid-template-columns:1fr}.side-panel{position:static}.data-table{display:block;overflow-x:auto;white-space:nowrap}.event-list li{grid-template-columns:1fr;gap:3px}.qr-card img{max-width:240px} }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html"><img src="../lemon-logo.webp" alt="Lemon 清濛头像" width="48" height="48" /><span>Lemon 美股手记<small>Market Notes</small></span></a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -91,7 +96,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">上周指数涨了不少，更重要的是资金越来越集中到同一个关键词：AI。很久以前，只要公司说未来要做和 AI 有关的东西，股价就可能大涨；现在市场又出现了类似的抱团结构。</p>
@@ -113,7 +118,7 @@
         <p>AI 和黄金现在分别代表增长抱团与防守需求。两者能够同时偏强，也提醒我们市场并没有真正放弃宏观风险，只是风险资金更集中。</p>
 
         <h2 id="watchlist">下周重点股票</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead><tr><th>股票</th><th>最新价</th><th>第一支撑</th><th>第二支撑</th><th>强支撑</th><th>第一压力</th><th>第二压力</th></tr></thead>
           <tbody>
             <tr><td><strong>NVDA</strong></td><td>$233.95</td><td>$232</td><td>$228</td><td>$223-$221</td><td>$235</td><td>$240-$245</td></tr>
@@ -124,7 +129,7 @@
             <tr><td><strong>COHR</strong></td><td>$337.04</td><td>$303-$300</td><td>$282</td><td>$276</td><td>$340</td><td>$350 附近</td></tr>
             <tr><td><strong>TSLA</strong></td><td>$370.59</td><td>$355</td><td>$347-$346</td><td>$330 附近</td><td>$387</td><td>$400 附近</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="calendar">10 月 5 日至 9 日大事记</h2>
         <ul class="event-list">
@@ -148,7 +153,7 @@
         </section>
         <section class="qr-card">
           <h2>关注公众号</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
           <p class="qr-placeholder">二维码图片暂未加载，请通过首页进入公众号。</p>
         </section>
       </aside>

@@ -238,8 +238,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -249,7 +254,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -265,7 +270,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">哈哈哈，今天是七夕，大家七夕快乐啊。清濛继续在家看模型，写总结。</p>
@@ -280,7 +285,7 @@
         <p>AI 股方面，NVDA 收 217.56，MU 937.11，LRCX 甚至跌 6.3% 到 307.17。Lam 财报本身其实非常漂亮：NAND、DRAM、先进封装、CSBG 一起增长，利润率也创多年高位；问题还是价格。基本面很好，不代表市场愿意继续无限加倍数。</p>
 
         <h2 id="watchlist">重点观察股票</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -334,12 +339,12 @@
               <td>趋势强，但一天涨 11% 以后我不会追。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="next">接下来两个交易日</h2>
         <p>清濛的基准剧本是 55% 继续震荡。周四初请失业金和费城联储、周五美国 PMI 都会重新影响利率预期。如果你不是很能抓住这个波动，我还是劝大家买大盘，QQQ 或者 VFV 等等。</p>
 
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>日期</th>
@@ -359,7 +364,7 @@
               <td>如果服务业或制造业偏强，利率压力可能重新回来；如果温和，科技修复更容易延续。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="summary">一句话总结</h2>
         <div class="quote-card">财政部回购可以缓解债市流动性，但不能直接解决财政赤字、债务供给和长期利率压力。现在更像治标，不是治本。</div>
@@ -370,7 +375,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>

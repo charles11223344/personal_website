@@ -230,8 +230,13 @@
       .qr-card img { max-width: 240px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/lemon-core.css?v=20261130c" />
+  <link rel="stylesheet" href="article-dark.css?v=20261130c" />
+  <script src="article-ui.js?v=20261130c" defer></script>
 </head>
-<body>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">跳到正文</a>
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="../index.html" aria-label="Lemon 美股手记首页">
@@ -241,7 +246,7 @@
           <small>Market Vlog</small>
         </span>
       </a>
-      <a class="nav-link" href="../index.html#articles">返回文章归档</a>
+      <a class="nav-link" href="../archive.html">返回文章归档</a>
     </div>
   </header>
 
@@ -257,7 +262,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="article-content">
     <div class="article-wrap content-layout">
       <article>
         <p class="lead">这几天大盘都很有意思，重点不是纳指涨了多少，而是市场开始明显往“AI 瓶颈”上靠拢。</p>
@@ -271,7 +276,7 @@
         <p>问题来了：Burry 刚加空 NBIS，NBIS 今天反而暴涨 34% 到 259.20 美元。这正好说明现在 AI 行情最危险也最刺激的地方：基本面增长是真的，泡沫风险也是真的，两件事可以同时成立。</p>
 
         <h2 id="risk-version">版本一：继续赌博版</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票</th>
@@ -318,10 +323,10 @@
               <td>趋势还没有坏，但 146 倍左右 PE 摆在那里，180 突破前我不会追。</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="defensive-version">版本二：防御版本</h2>
-        <table class="data-table">
+        <div class="table-wrap" role="region" aria-label="文章数据表，可横向滚动" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th>股票/ETF</th>
@@ -375,7 +380,7 @@
               <td>10.5 / 11.5</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h2 id="summary">简单总结</h2>
         <div class="quote-card">AI 现在还是很有机会，GPU、HBM、InP 激光器、CPO、电力都在抢定价权。但涨到某种位置以后，我们不能把供不应求自动翻译成股价永远涨。</div>
@@ -386,7 +391,7 @@
       <aside class="side-panel">
         <section class="qr-card">
           <h2>公众号二维码</h2>
-          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" onerror="this.closest('.qr-card').classList.add('missing')" />
+          <img src="../qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.qr-card').classList.add('missing')" />
         </section>
         <section class="toc-card">
           <h2>文章目录</h2>
