@@ -17,6 +17,24 @@
   const money = (value) => new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
   const monthLabel = (value) => value.slice(0, 4) + " 年 " + Number(value.slice(5, 7)) + " 月";
   const etToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const SITE_ORIGIN = "https://lemonhouse.app";
+
+  function updateSeoMeta({ canonical, title, description }) {
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl && canonical) canonicalEl.setAttribute("href", canonical);
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl && description) descEl.setAttribute("content", description);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl && canonical) ogUrl.setAttribute("content", canonical);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && title) ogTitle.setAttribute("content", title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && description) ogDesc.setAttribute("content", description);
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle && title) twTitle.setAttribute("content", title);
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc && description) twDesc.setAttribute("content", description);
+  }
 
   async function fetchJson(url, signal) {
     const response = await fetch(url, { cache: "no-store", signal });
@@ -196,6 +214,11 @@
     if (!stock) {
       $("page-status").textContent = `暂未收录标的 ${requested.slice(0, 30)}，请选择已有股票。`;
       document.title = "股票专题 | Lemon 美股手记";
+      updateSeoMeta({
+        canonical: `${SITE_ORIGIN}/stock.html`,
+        title: document.title,
+        description: "Lemon 美股手记个股研究专题：汇总核心美股标的的历史文章、原文支撑压力技术位、最新行情与事件日历。",
+      });
       return;
     }
     activeSymbol = stock.symbol;
@@ -206,6 +229,16 @@
     $("all-articles-link").href = "archive.html?symbol=" + encodeURIComponent(stock.symbol);
     $("featured-symbols").innerHTML = index.featuredSymbols.map((symbol) => `<a href="stock.html?symbol=${symbol}" ${symbol === stock.symbol ? 'aria-current="page"' : ""}>${symbol}</a>`).join("");
     const articles = index.articles.filter((article) => article.symbols.includes(stock.symbol));
+    const latestWithLevels = articles.find((entry) => entry.levels.some((level) => level.symbol === stock.symbol));
+    const latestLevel = latestWithLevels?.levels.find((entry) => entry.symbol === stock.symbol);
+    const levelNote = latestLevel
+      ? `，最近记录（${latestWithLevels.date}）支撑 ${latestLevel.support || "—"}、压力 ${latestLevel.resistance || "—"}`
+      : "";
+    updateSeoMeta({
+      canonical: `${SITE_ORIGIN}/stock.html?symbol=${encodeURIComponent(stock.symbol)}`,
+      title: document.title,
+      description: `${stock.symbol}（${stock.name}）股票研究专题：收录 ${articles.length} 篇 Lemon 清濛市场观察${levelNote}，附行情与事件日历。`,
+    });
     $("timeline-count").textContent = articles.length + " 篇文章";
     $("stock-timeline").innerHTML = articles.length ? articleRows(articles) : '<p class="empty-state">暂无相关文章。</p>';
     renderLevels(articles, stock.symbol);

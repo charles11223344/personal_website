@@ -145,8 +145,9 @@ def table_levels(article: Node) -> list[dict]:
 
 
 def clean_title(title: str) -> str:
-    """Drop the yyyymmdd prefix copied from WeChat titles; the date is shown separately."""
-    return re.sub(r"^\d{8}\s*", "", title).replace("--", "：").strip()
+    """Drop the yyyymmdd prefix copied from WeChat titles and optional trailing (YYYY-MM-DD)."""
+    cleaned = re.sub(r"^\d{8}\s*", "", title).replace("--", "：").strip()
+    return re.sub(r"\s*[（(]\d{4}-\d{2}-\d{2}[）)]\s*$", "", cleaned).strip()
 
 
 def parse_article(path: Path) -> dict:

@@ -1,5 +1,7 @@
 # Lemon 美股手记
 
+在线站点：[https://lemonhouse.app](https://lemonhouse.app) · [文章归档](https://lemonhouse.app/archive.html) · [股票专题](https://lemonhouse.app/stock.html?symbol=NVDA) · [关于与免责声明](https://lemonhouse.app/about.html) · [RSS](https://lemonhouse.app/feed.xml)
+
 这是一个静态个人网站，用来归档美股研究、微信公众号文章、视频脚本和市场复盘。站点保留原来的 Lemon 品牌视觉，并把它延展成美股内容站的识别系统。
 
 ## 内容结构

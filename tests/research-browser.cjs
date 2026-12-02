@@ -101,6 +101,8 @@ const server = http.createServer((req, res) => {
     await p.goto(origin + "/stock.html?symbol=NVDA");
     await p.waitForFunction(() => document.getElementById("quote-status").textContent.includes("Worker"));
     assert.equal(await p.locator("#stock-title").innerText(), "NVDA");
+    assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/stock.html?symbol=NVDA");
+    assert.match(await p.locator('meta[name="description"]').getAttribute("content"), /NVDA/);
     assert.equal(await p.locator("#quote-price").innerText(), "$160.25");
     assert.match(await p.locator("#quote-time").innerText(), /10:29 ET/);
     const latestLevels = content.articles.find((article) => article.levels.some((level) => level.symbol === "NVDA"));
@@ -267,8 +269,15 @@ const server = http.createServer((req, res) => {
         return image && image.complete && image.naturalWidth > 0;
       });
       assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/ZbmJAs3JdpwYtLU6ox3bHg"]').count(), 1);
+      assert.equal(await p.locator('a.symbol-link[href="../stock.html?symbol=NVDA"]').count(), 1);
       assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/articles/2026-11-29-rebound-or-bull-trap-week.html");
       await p.screenshot({ path: path.join(artifacts, "article-1129-" + width + ".png"), fullPage: true });
+    }
+    for (const width of [375, 1440]) {
+      await p.setViewportSize({ width, height: 1000 });
+      await p.goto(origin + "/about.html");
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/about.html");
     }
     console.log("PASS new article, original link, seven stock levels, QR image and canonical metadata");
     assert.deepEqual(errors, []);

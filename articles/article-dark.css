@@ -531,6 +531,16 @@
   color: var(--lm-green);
 }
 
+.article-page .data-table a.symbol-link {
+  text-decoration: none;
+}
+
+.article-page .data-table a.symbol-link:hover strong,
+.article-page .data-table a.symbol-link:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
 /* Sidebar */
 .article-page .side-panel {
   position: sticky;

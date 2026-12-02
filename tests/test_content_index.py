@@ -125,6 +125,28 @@ class ContentIndexTests(unittest.TestCase):
             self.assertIn(f'aria-controls="{panel}"', html)
             self.assertIn(f'id="{panel}" data-dashboard-panel', html)
 
+    def test_seo_pages_sitemap_and_article_symbol_links(self):
+        for page, expected_canonical in [
+            ("index.html", "https://lemonhouse.app/"),
+            ("archive.html", "https://lemonhouse.app/archive.html"),
+            ("stock.html", "https://lemonhouse.app/stock.html"),
+            ("about.html", "https://lemonhouse.app/about.html"),
+        ]:
+            html = (ROOT / page).read_text(encoding="utf-8")
+            with self.subTest(page=page):
+                self.assertIn(f'<link rel="canonical" href="{expected_canonical}" />', html)
+                self.assertIn('property="og:title"', html)
+                self.assertIn("application/ld+json", html)
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://lemonhouse.app/about.html", sitemap)
+        self.assertIn("https://lemonhouse.app/stock.html?symbol=NVDA", sitemap)
+        self.assertIn("https://lemonhouse.app/stock.html?symbol=MU", sitemap)
+        self.assertNotIn("stock.html?symbol=SPX", sitemap)
+        latest = (ROOT / "articles" / "2026-11-29-rebound-or-bull-trap-week.html").read_text(encoding="utf-8")
+        self.assertIn("<title>美股下周指南：抄底的机会VS诱多？（2026-11-29） | Lemon 美股手记</title>", latest)
+        self.assertIn('href="../stock.html?symbol=NVDA"', latest)
+        self.assertIn('href="../stock.html?symbol=SNOW"', latest)
+
 
 if __name__ == "__main__":
     unittest.main()
