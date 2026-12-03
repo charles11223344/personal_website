@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "articleCount": 47,
-  "latestArticleDate": "2026-11-29",
+  "articleCount": 48,
+  "latestArticleDate": "2026-12-02",
   "topics": [
     {
       "id": "ai",
@@ -46,7 +46,7 @@
     {
       "symbol": "NVDA",
       "name": "NVIDIA",
-      "articleCount": 44,
+      "articleCount": 45,
       "aliases": [
         "英伟达",
         "英偉達"
@@ -56,7 +56,7 @@
     {
       "symbol": "MU",
       "name": "Micron Technology",
-      "articleCount": 43,
+      "articleCount": 44,
       "aliases": [
         "美光",
         "Micron"
@@ -91,7 +91,7 @@
     {
       "symbol": "MRVL",
       "name": "Marvell",
-      "articleCount": 18,
+      "articleCount": 19,
       "aliases": [],
       "kind": "stock"
     },
@@ -105,7 +105,7 @@
     {
       "symbol": "LITE",
       "name": "Lumentum",
-      "articleCount": 13,
+      "articleCount": 14,
       "aliases": [],
       "kind": "stock"
     },
@@ -172,7 +172,7 @@
     {
       "symbol": "TSLA",
       "name": "Tesla",
-      "articleCount": 9,
+      "articleCount": 10,
       "aliases": [
         "特斯拉"
       ],
@@ -205,14 +205,14 @@
     {
       "symbol": "SPY",
       "name": "SPDR S&P 500 ETF",
-      "articleCount": 4,
+      "articleCount": 5,
       "aliases": [],
       "kind": "etf"
     },
     {
       "symbol": "QQQ",
       "name": "Invesco QQQ ETF",
-      "articleCount": 26,
+      "articleCount": 27,
       "aliases": [],
       "kind": "etf"
     },
@@ -336,6 +336,15 @@
       "kind": "stock"
     },
     {
+      "symbol": "BE",
+      "name": "Bloom Energy",
+      "articleCount": 1,
+      "aliases": [
+        "Bloom Energy"
+      ],
+      "kind": "stock"
+    },
+    {
       "symbol": "GLW",
       "name": "Corning",
       "articleCount": 2,
@@ -373,7 +382,7 @@
     {
       "symbol": "CRWV",
       "name": "CoreWeave",
-      "articleCount": 7,
+      "articleCount": 8,
       "aliases": [],
       "kind": "stock"
     },
@@ -478,14 +487,14 @@
     {
       "symbol": "CRM",
       "name": "Salesforce",
-      "articleCount": 2,
+      "articleCount": 3,
       "aliases": [],
       "kind": "stock"
     },
     {
       "symbol": "SNOW",
       "name": "Snowflake",
-      "articleCount": 1,
+      "articleCount": 2,
       "aliases": [],
       "kind": "stock"
     },
@@ -764,6 +773,46 @@
     }
   ],
   "articles": [
+    {
+      "url": "articles/2026-12-02-midweek-flows-options-yields.html",
+      "date": "2026-12-02",
+      "title": "周中美股总结和悄悄流动的资金",
+      "category": "周中总结",
+      "kind": "周中总结",
+      "description": "清濛的2026年12月2日美股周中总结：10年期美债连续站上5%、期权市场多空分歧、巴菲特辞世、Google数据中心与Bloom Energy供电逻辑，附NVDA/MRVL/MU/CRWV/BE/SNOW/CRM七只股票观察、黄金期货支撑压力及12月3日至17日大事记。",
+      "tags": [
+        "10Y 破 5%",
+        "期权资金分歧",
+        "NVDA 听证与非农"
+      ],
+      "topics": [
+        "macro",
+        "review",
+        "earnings"
+      ],
+      "symbols": [
+        "BE",
+        "CRM",
+        "CRWV",
+        "LITE",
+        "MRVL",
+        "MU",
+        "NVDA",
+        "QQQ",
+        "SNOW",
+        "SPY",
+        "TSLA"
+      ],
+      "readingMinutes": 3,
+      "searchText": "本文按 2026-12-02 公众号原文归档。行情、技术位、期权统计及市场预测均保留作者当时观点，不代表实时数据或确定结果。 这几天的市场其实挺有意思的：涨一涨，然后就跌一点点，然后就涨。有没有像是资金在进行移动？去哪里了？其实很简单，钱从期权出来了。还有一点是 10 年期美债收益率连续两天站在 5% 以上，这个风险记得紧紧记在心里。 本周发生的三件大事 1. 巴菲特辞世，享年 96 岁： 一个投资时代结束了。市场每天都在寻找下一个十倍股，但巴菲特用几十年证明了现金流、耐心和复利的重要性，值得我们这些还在市场里折腾的人好好思考。 2. 数据中心与现场供电爆发： Google 宣布投资 170 亿美元建设佐治亚州数据中心，SpaceX 计划使用 Bloom Energy（BE）燃料电池为德州算力园区供电。与此同时，部分地区开始限制数据中心建设。BE 必须涨很多啊。 3. 期权市场出现多空分歧： QQQ、SPY 监测到的期权成交权利金分别约 9.85 亿和 8.21 亿美元。NVDA 仍是 Reddit 热度第一，但指数看跌交易也受到关注。记得要注意， 成交金额不等于净买入 ，现在机构和散户都未必是在单纯押注上涨。 未来几天重点关注的七只股票 以下参考价、技术位与要点按 12 月 2 日原文整理，单位为美元；仅明确给出支撑与压力的标的列入对应区间，其余保留原文观察，不作推测。 股票 参考价 支撑 压力 清濛的观察 NVDA 151.72（-3.16%） 150.5 / 149.2 152 / 153.4 出口监管争议持续发酵，明天黄仁勋公开听证是重点。 MRVL 153.92（+0.16%） — — 营收增长 52%，但认股权证及 LITE 全股票收购带来的潜在稀释压力不小。好财报不一定等于好股价。 MU 719.51（-1.65%） — — 12 月 17 日财报是验证涨跌的主要依据，暂时不急着追。 CRWV 52.11（+2.12%） — — 43 亿美元贷款受到追捧，但新贷款预计收益率约 7.6%，原有部分债券收益率却高达 15.7%。融资质量比融资规模更重要。 BE 225.79（-0.63%） — — 近 5 个交易日已上涨约 44%。长期看好现场供电逻辑，如果还没有买的朋友不大需要跟和追高。 SNOW 298.75（盘后约 +8%） — — 营收增长 43%，上调产品收入指引，AI 软件商业化值得继续关注。 CRM 192.37（盘后跌超 10%） — — 营收增长 13%，自由现金流却下降 33%，叠加下季度指引不及预期。 黄金与未来两天 黄金期货： 回升至 3686 美元附近，短线关注 3677、3625 支撑，上方观察 3700、3760 压力。美元与实际利率仍是关键。 未来两天重点： 周四看 NVDA 听证会，周五看非农。如果利率继续走高，科技股反弹很可能再次受阻。 总结一句，我觉得在 12 月 7 号开始，你要好好看着你的钱了。可能又准备开始跌了。 后续重点日程（12 月 3 日—12 月 17 日） 以下日程按原文及公开日历整理，时间均为美东时间（ET）；听证会、宏观数据与财报发布时间以官方公告为准。 12/03 周四，08:30 / 10:00 ET： 初请失业金、11 月 ISM 服务业 PMI；同日黄仁勋出席参议院出口管制公开听证会；16:00 ET 特斯拉年度股东大会。 12/04 周五，08:30 ET： 美国 11 月非农就业报告，在 10 年期美债连续站上 5% 背景下直接决定利率与科技股反弹能否延续。 12/07 周一起： 清濛提示的防守观察起点，重点盯住长债收益率与资金承接，谨防市场再度转弱。 12/17 周四（观察）： MU 美光财报，作者将其视为验证存储板块涨跌的主要依据。 回看 11 月 29 日：美股下周指南：抄底的机会VS诱多？ 本文仅记录个人研究与市场观察，不构成投资建议。利率上行、期权波动、出口监管听证与财报分化均可能放大风险；技术位与市场情景不保证发生，请独立判断并控制仓位。",
+      "levels": [
+        {
+          "symbol": "NVDA",
+          "support": "150.5 / 149.2",
+          "resistance": "152 / 153.4"
+        }
+      ]
+    },
     {
       "url": "articles/2026-11-29-rebound-or-bull-trap-week.html",
       "date": "2026-11-29",

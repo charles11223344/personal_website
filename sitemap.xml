@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lemonhouse.app/</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://lemonhouse.app/archive.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/about.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html?symbol=NVDA</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html?symbol=MU</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html?symbol=QQQ</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html?symbol=MRVL</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/</loc><lastmod>2026-12-02</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://lemonhouse.app/archive.html</loc><lastmod>2026-12-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/about.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=NVDA</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=MU</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=QQQ</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=MRVL</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=AMD</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=AVGO</loc><lastmod>2026-11-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=LITE</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=MSFT</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=COHR</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html?symbol=LITE</loc><lastmod>2026-11-11</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=SOXL</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=NBIS</loc><lastmod>2026-11-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=SMH</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=PLTR</loc><lastmod>2026-11-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=TSLA</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=AMZN</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=SNDK</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html?symbol=TSLA</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=ANT</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=CRWV</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=GOOGL</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=TSM</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=VRT</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=AAPL</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html?symbol=CRWV</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=AMAT</loc><lastmod>2026-11-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=META</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=VST</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -33,6 +33,7 @@
   <url><loc>https://lemonhouse.app/stock.html?symbol=ASML</loc><lastmod>2026-10-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=GDX</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=LRCX</loc><lastmod>2026-10-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=SPY</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=XOM</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=CEG</loc><lastmod>2026-11-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=CVX</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -42,10 +43,10 @@
   <url><loc>https://lemonhouse.app/stock.html?symbol=QCOM</loc><lastmod>2026-07-26</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=RKLB</loc><lastmod>2026-11-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=SPCX</loc><lastmod>2026-09-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://lemonhouse.app/stock.html?symbol=SPY</loc><lastmod>2026-09-27</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=APLD</loc><lastmod>2026-10-14</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=CCJ</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=CRDO</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/stock.html?symbol=CRM</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=DELL</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=ETN</loc><lastmod>2026-06-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=IBM</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -54,6 +55,7 @@
   <url><loc>https://lemonhouse.app/stock.html?symbol=OKLO</loc><lastmod>2026-08-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=SOXX</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://lemonhouse.app/stock.html?symbol=WMT</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://lemonhouse.app/articles/2026-12-02-midweek-flows-options-yields.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://lemonhouse.app/articles/2026-11-29-rebound-or-bull-trap-week.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://lemonhouse.app/articles/2026-11-25-thanksgiving-deep-v-ai-risk.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://lemonhouse.app/articles/2026-11-22-thanksgiving-week-pce-gold.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

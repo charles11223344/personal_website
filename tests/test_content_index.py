@@ -101,6 +101,22 @@ class ContentIndexTests(unittest.TestCase):
         self.assertIn("SOXL", article["symbols"])
         self.assertIn("3630 / 3585 / 3515", article["searchText"])
 
+    def test_dec02_midweek_article_levels_and_be_symbol(self):
+        article = parse_article(ROOT / "articles" / "2026-12-02-midweek-flows-options-yields.html")
+        self.assertEqual(article["date"], "2026-12-02")
+        self.assertEqual(article["kind"], "周中总结")
+        self.assertEqual(article["title"], "周中美股总结和悄悄流动的资金")
+        levels = {level["symbol"]: level for level in article["levels"]}
+        self.assertEqual(set(levels), {"NVDA"})
+        self.assertEqual(levels["NVDA"]["support"], "150.5 / 149.2")
+        self.assertEqual(levels["NVDA"]["resistance"], "152 / 153.4")
+        for symbol in ("BE", "MRVL", "MU", "CRWV", "SNOW", "CRM", "QQQ", "SPY"):
+            self.assertIn(symbol, article["symbols"])
+        self.assertIn("3677", article["searchText"])
+        self.assertIn("3760", article["searchText"])
+        html = (ROOT / "articles" / "2026-12-02-midweek-flows-options-yields.html").read_text(encoding="utf-8")
+        self.assertIn('href="../stock.html?symbol=BE"', html)
+
     def test_all_articles_use_shared_ui_shell(self):
         paths = sorted((ROOT / "articles").glob("????-??-??-*.html"))
         self.assertTrue(paths)

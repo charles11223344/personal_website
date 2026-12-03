@@ -114,7 +114,7 @@ const server = http.createServer((req, res) => {
     await p.screenshot({ path: path.join(artifacts, "stock-desktop.png"), fullPage: false });
     await p.locator("#stock-picker").selectOption("MU");
     await p.waitForFunction(() => document.getElementById("quote-price").textContent === "$755.00");
-    assert.match(await p.locator("#stock-events").innerText(), /暂未收录该标的/);
+    assert.match(await p.locator("#stock-events").innerText(), /MU 美光财报/);
     assert.doesNotMatch(await p.locator("#stock-events").innerText(), /NVDA 周二盘后/);
     await p.locator("#stock-picker").selectOption("SPX");
     assert.match(await p.locator("#stock-timeline").innerText(), /暂无相关文章/);
@@ -243,23 +243,23 @@ const server = http.createServer((req, res) => {
       await p.setViewportSize({ width, height: 1000 });
       await p.locator("#event-calendar").scrollIntoViewIfNeeded();
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await p.locator(".calendar-board").screenshot({ path: path.join(artifacts, "calendar-1129-" + width + ".png") });
+      await p.locator(".calendar-board").screenshot({ path: path.join(artifacts, "calendar-1202-" + width + ".png") });
     }
     for (const [time, state, count] of [
-      ["2026-11-30T15:00:00Z", "交易中", 11],
-      ["2026-12-01T15:00:00Z", "交易中", 10],
-      ["2026-12-03T21:30:00Z", "盘后交易", 4],
-      ["2026-12-04T15:00:00Z", "交易中", 1],
+      ["2026-12-03T15:00:00Z", "交易中", 6],
+      ["2026-12-04T15:00:00Z", "交易中", 3],
+      ["2026-12-07T21:30:00Z", "盘后交易", 2],
+      ["2026-12-17T15:00:00Z", "交易中", 1],
     ]) {
       await p.clock.setFixedTime(new Date(time));
       await p.reload();
       await p.waitForFunction((expected) => document.getElementById("market-status-text").textContent === expected, state);
       assert.equal(await p.locator("#calendar-grid .event-card").count(), count);
     }
-    console.log("PASS Nov 30 - Dec 4 market status, weekly calendar rendering and expired-event filtering");
+    console.log("PASS Dec 3 - Dec 17 market status, calendar rendering and expired-event filtering");
     for (const width of [375, 1440]) {
       await p.setViewportSize({ width, height: 1000 });
-      await p.goto(origin + "/articles/2026-11-29-rebound-or-bull-trap-week.html");
+      await p.goto(origin + "/articles/2026-12-02-midweek-flows-options-yields.html");
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.equal(await p.locator(".data-table tbody tr").count(), 7);
       if (width === 375) assert.ok(await p.locator(".table-wrap").evaluate((element) => element.scrollWidth > element.clientWidth));
@@ -268,10 +268,11 @@ const server = http.createServer((req, res) => {
         const image = document.querySelector(".qr-card img");
         return image && image.complete && image.naturalWidth > 0;
       });
-      assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/ZbmJAs3JdpwYtLU6ox3bHg"]').count(), 1);
+      assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/NGHJCwUyxlEY-l-stH1hnQ"]').count(), 1);
       assert.equal(await p.locator('a.symbol-link[href="../stock.html?symbol=NVDA"]').count(), 1);
-      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/articles/2026-11-29-rebound-or-bull-trap-week.html");
-      await p.screenshot({ path: path.join(artifacts, "article-1129-" + width + ".png"), fullPage: true });
+      assert.equal(await p.locator('a.symbol-link[href="../stock.html?symbol=BE"]').count(), 1);
+      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/articles/2026-12-02-midweek-flows-options-yields.html");
+      await p.screenshot({ path: path.join(artifacts, "article-1202-" + width + ".png"), fullPage: true });
     }
     for (const width of [375, 1440]) {
       await p.setViewportSize({ width, height: 1000 });

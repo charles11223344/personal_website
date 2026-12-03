@@ -22,7 +22,7 @@ SYMBOL_NAMES = {
     "SNDK": "Sandisk", "WDC": "Western Digital", "STX": "Seagate", "AMAT": "Applied Materials",
     "LRCX": "Lam Research", "KLAC": "KLA", "ASML": "ASML", "QCOM": "Qualcomm",
     "VRT": "Vertiv", "ETN": "Eaton", "GEV": "GE Vernova", "CEG": "Constellation Energy",
-    "VST": "Vistra", "OKLO": "Oklo", "GLW": "Corning", "APH": "Amphenol", "TEL": "TE Connectivity",
+    "VST": "Vistra", "OKLO": "Oklo", "BE": "Bloom Energy", "GLW": "Corning", "APH": "Amphenol", "TEL": "TE Connectivity",
     "CRDO": "Credo", "ALAB": "Astera Labs", "CRWV": "CoreWeave", "IREN": "IREN", "HUT": "Hut 8",
     "RKLB": "Rocket Lab", "ASTS": "AST SpaceMobile", "BWXT": "BWX Technologies", "CCJ": "Cameco",
     "SMR": "NuScale Power", "NNE": "NANO Nuclear Energy", "INTC": "Intel", "ARM": "Arm",
@@ -41,7 +41,7 @@ SYMBOL_NAMES = {
     "NFLX": "Netflix", "WDAY": "Workday", "INTU": "Intuit", "ZM": "Zoom", "LLY": "Eli Lilly",
 }
 ALIASES = {
-    "ANT": ["Anthropic"],
+    "ANT": ["Anthropic"], "BE": ["Bloom Energy"],
     "NVDA": ["英伟达", "英偉達"], "MU": ["美光", "Micron"], "AVGO": ["博通"],
     "MSFT": ["微软", "微軟"], "GOOGL": ["谷歌"], "AMZN": ["亚马逊", "亞馬遜"],
     "AAPL": ["苹果", "蘋果"], "TSLA": ["特斯拉"], "TSM": ["台积电", "台積電"],

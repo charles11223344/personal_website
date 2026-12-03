@@ -52,6 +52,7 @@ py -m unittest discover -s tests -p test_content_index.py
 
 当前已添加：
 
+- `articles/2026-12-02-midweek-flows-options-yields.html`
 - `articles/2026-11-29-rebound-or-bull-trap-week.html`
 - `articles/2026-11-25-thanksgiving-deep-v-ai-risk.html`
 - `articles/2026-11-22-thanksgiving-week-pce-gold.html`
