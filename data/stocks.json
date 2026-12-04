@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:15:30+00:00",
+  "updatedAt": "2026-12-04T09:38:38+00:00",
   "source": "Yahoo Finance chart endpoint",
   "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart",
   "symbols": [
@@ -11,12 +11,12 @@
       "currency": "USD",
       "date": "2026-12-03",
       "open": 7356.76,
-      "high": 7414.31,
+      "high": 7421.78,
       "low": 7345.47,
-      "close": 7411.23,
-      "volume": 1251305000,
-      "change": 9.97,
-      "changePercent": 0.13,
+      "close": 7405.98,
+      "volume": 5473540000,
+      "change": 4.72,
+      "changePercent": 0.06,
       "history": [
         7353.73,
         7376.86,
@@ -37,7 +37,7 @@
         7344.73,
         7404.2,
         7401.26,
-        7411.23
+        7405.98
       ]
     },
     {
@@ -48,12 +48,12 @@
       "currency": "USD",
       "date": "2026-12-03",
       "open": 733.1,
-      "high": 739.99,
+      "high": 740.74,
       "low": 732.98,
-      "close": 739.7,
-      "volume": 15436342,
-      "change": 0.84,
-      "changePercent": 0.11,
+      "close": 739.18,
+      "volume": 36654300,
+      "change": 0.32,
+      "changePercent": 0.04,
       "history": [
         733.0,
         735.29,
@@ -74,7 +74,7 @@
         732.92,
         739.05,
         738.86,
-        739.7
+        739.18
       ]
     },
     {
@@ -84,13 +84,13 @@
       "sourceSymbol": "QQQ",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 663.56,
-      "high": 674.87,
+      "open": 663.53,
+      "high": 675.47,
       "low": 663.42,
-      "close": 673.64,
-      "volume": 19871953,
-      "change": 7.38,
-      "changePercent": 1.11,
+      "close": 672.16,
+      "volume": 39451400,
+      "change": 5.9,
+      "changePercent": 0.89,
       "history": [
         647.05,
         656.1,
@@ -111,7 +111,7 @@
         658.15,
         670.01,
         666.26,
-        673.64
+        672.16
       ]
     },
     {
@@ -121,13 +121,13 @@
       "sourceSymbol": "SPCX",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 138.46,
-      "high": 140.75,
+      "open": 138.41,
+      "high": 140.76,
       "low": 137.71,
-      "close": 138.62,
-      "volume": 39896192,
-      "change": -1.25,
-      "changePercent": -0.89,
+      "close": 138.74,
+      "volume": 68495000,
+      "change": -1.13,
+      "changePercent": -0.81,
       "history": [
         123.62,
         134.27,
@@ -148,7 +148,7 @@
         137.92,
         137.5,
         139.87,
-        138.62
+        138.74
       ]
     },
     {
@@ -158,13 +158,13 @@
       "sourceSymbol": "MU",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 738.29,
+      "open": 738.47,
       "high": 774.8,
       "low": 736.01,
-      "close": 766.92,
-      "volume": 19738895,
-      "change": 47.41,
-      "changePercent": 6.59,
+      "close": 761.1,
+      "volume": 34572600,
+      "change": 41.59,
+      "changePercent": 5.78,
       "history": [
         656.39,
         690.0,
@@ -185,7 +185,7 @@
         690.46,
         731.58,
         719.51,
-        766.92
+        761.1
       ]
     },
     {
@@ -195,13 +195,13 @@
       "sourceSymbol": "NVDA",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 146.12,
-      "high": 152.3,
+      "open": 146.17,
+      "high": 152.33,
       "low": 146.1,
-      "close": 151.39,
-      "volume": 148264481,
-      "change": -0.33,
-      "changePercent": -0.22,
+      "close": 150.57,
+      "volume": 264097100,
+      "change": -1.15,
+      "changePercent": -0.76,
       "history": [
         181.6,
         186.64,
@@ -222,7 +222,7 @@
         152.55,
         156.67,
         151.72,
-        151.39
+        150.57
       ]
     },
     {
@@ -232,13 +232,13 @@
       "sourceSymbol": "AAPL",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 349.4,
-      "high": 349.45,
+      "open": 349.49,
+      "high": 349.49,
       "low": 343.72,
-      "close": 345.55,
-      "volume": 15930855,
-      "change": -5.4,
-      "changePercent": -1.54,
+      "close": 346.85,
+      "volume": 33510000,
+      "change": -4.1,
+      "changePercent": -1.17,
       "history": [
         344.17,
         342.37,
@@ -259,7 +259,7 @@
         354.0,
         351.19,
         350.95,
-        345.55
+        346.85
       ]
     },
     {
@@ -269,13 +269,13 @@
       "sourceSymbol": "MSFT",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 469.61,
-      "high": 470.21,
+      "open": 470.31,
+      "high": 470.31,
       "low": 465.51,
-      "close": 469.14,
-      "volume": 8732071,
-      "change": -7.4,
-      "changePercent": -1.55,
+      "close": 467.11,
+      "volume": 20373000,
+      "change": -9.43,
+      "changePercent": -1.98,
       "history": [
         535.93,
         530.61,
@@ -296,7 +296,7 @@
         487.2,
         475.46,
         476.54,
-        469.14
+        467.11
       ]
     },
     {
@@ -306,13 +306,13 @@
       "sourceSymbol": "GOOGL",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 289.89,
+      "open": 289.91,
       "high": 292.15,
       "low": 288.77,
-      "close": 291.75,
-      "volume": 9216131,
-      "change": 0.12,
-      "changePercent": 0.04,
+      "close": 291.71,
+      "volume": 27683700,
+      "change": 0.08,
+      "changePercent": 0.03,
       "history": [
         282.57,
         284.78,
@@ -333,7 +333,7 @@
         295.16,
         299.98,
         291.63,
-        291.75
+        291.71
       ]
     },
     {
@@ -343,13 +343,13 @@
       "sourceSymbol": "AMZN",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 258.15,
-      "high": 260.22,
+      "open": 258.13,
+      "high": 260.96,
       "low": 255.18,
-      "close": 259.75,
-      "volume": 15657221,
-      "change": -2.72,
-      "changePercent": -1.04,
+      "close": 258.78,
+      "volume": 34695800,
+      "change": -3.69,
+      "changePercent": -1.41,
       "history": [
         260.21,
         259.3,
@@ -370,7 +370,7 @@
         258.74,
         262.48,
         262.47,
-        259.75
+        258.78
       ]
     },
     {
@@ -380,13 +380,13 @@
       "sourceSymbol": "META",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 636.52,
+      "open": 636.37,
       "high": 636.97,
       "low": 625.0,
-      "close": 632.63,
-      "volume": 4451372,
-      "change": -13.67,
-      "changePercent": -2.12,
+      "close": 627.51,
+      "volume": 10486500,
+      "change": -18.79,
+      "changePercent": -2.91,
       "history": [
         605.08,
         610.15,
@@ -407,7 +407,7 @@
         633.47,
         647.97,
         646.3,
-        632.63
+        627.51
       ]
     },
     {
@@ -417,13 +417,13 @@
       "sourceSymbol": "TSLA",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 420.06,
-      "high": 430.49,
+      "open": 420.07,
+      "high": 430.5,
       "low": 418.08,
-      "close": 428.19,
-      "volume": 13375482,
-      "change": 3.6,
-      "changePercent": 0.85,
+      "close": 424.76,
+      "volume": 24901600,
+      "change": 0.17,
+      "changePercent": 0.04,
       "history": [
         343.69,
         358.22,
@@ -444,7 +444,7 @@
         413.73,
         424.46,
         424.59,
-        428.19
+        424.76
       ]
     },
     {
@@ -454,13 +454,13 @@
       "sourceSymbol": "AMD",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 465.12,
-      "high": 492.68,
-      "low": 465.02,
-      "close": 487.33,
-      "volume": 14413412,
-      "change": 29.58,
-      "changePercent": 6.46,
+      "open": 465.13,
+      "high": 492.77,
+      "low": 464.72,
+      "close": 490.43,
+      "volume": 28118500,
+      "change": 32.68,
+      "changePercent": 7.14,
       "history": [
         404.4,
         449.04,
@@ -481,7 +481,7 @@
         427.78,
         463.7,
         457.75,
-        487.33
+        490.43
       ]
     },
     {
@@ -491,13 +491,13 @@
       "sourceSymbol": "AVGO",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 342.97,
-      "high": 345.48,
+      "open": 343.57,
+      "high": 345.67,
       "low": 337.81,
-      "close": 343.4,
-      "volume": 6568422,
-      "change": 3.04,
-      "changePercent": 0.89,
+      "close": 344.08,
+      "volume": 16518900,
+      "change": 3.72,
+      "changePercent": 1.09,
       "history": [
         291.53,
         293.69,
@@ -518,7 +518,7 @@
         324.3,
         341.86,
         340.36,
-        343.4
+        344.08
       ]
     },
     {
@@ -528,13 +528,13 @@
       "sourceSymbol": "PLTR",
       "currency": "USD",
       "date": "2026-12-03",
-      "open": 183.7,
-      "high": 184.89,
+      "open": 183.73,
+      "high": 184.88,
       "low": 180.93,
-      "close": 183.95,
-      "volume": 6287780,
-      "change": 0.11,
-      "changePercent": 0.06,
+      "close": 181.77,
+      "volume": 15373000,
+      "change": -2.07,
+      "changePercent": -1.13,
       "history": [
         154.99,
         160.38,
@@ -555,7 +555,7 @@
         168.39,
         180.55,
         183.84,
-        183.95
+        181.77
       ]
     },
     {
@@ -566,12 +566,12 @@
       "currency": "USD",
       "date": "2026-12-03",
       "open": 372.26,
-      "high": 381.86,
+      "high": 381.87,
       "low": 372.13,
-      "close": 377.18,
-      "volume": 4312058,
-      "change": 6.57,
-      "changePercent": 1.77,
+      "close": 376.05,
+      "volume": 9638900,
+      "change": 5.44,
+      "changePercent": 1.47,
       "history": [
         353.1,
         375.44,
@@ -592,7 +592,7 @@
         365.37,
         378.32,
         370.61,
-        377.18
+        376.05
       ]
     }
   ]
