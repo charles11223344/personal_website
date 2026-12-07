@@ -665,7 +665,7 @@
 
 .home-page .wechat-qr-block {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 108px;
+  grid-template-columns: minmax(0, 1fr) 128px;
   align-items: center;
   gap: 18px;
   padding: 14px;
@@ -680,9 +680,15 @@
 }
 
 .home-page .wechat-qr-block img {
-  width: 108px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  padding: 4px;
   border: 0;
   border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
 }
 
 .home-page .newsletter form label {
@@ -1268,7 +1274,7 @@ html.dashboard-enhanced .home-page .dashboard-tabs-wrap {
   }
 
   .home-page .wechat-qr-block {
-    grid-template-columns: 1fr 96px;
+    grid-template-columns: minmax(0, 1fr) 112px;
   }
 
   .home-page .dashboard-tabs-wrap {

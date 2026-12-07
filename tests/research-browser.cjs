@@ -225,6 +225,14 @@ const server = http.createServer((req, res) => {
     assert.equal(await p.locator("#hero-latest-link").getAttribute("href"), content.articles[0].url);
     assert.equal(await p.locator("#hero-feature-date").innerText(), latestDate);
     assert.equal(await p.locator('.nav-links a[href="archive.html"]').count(), 1);
+    await p.locator(".wechat-qr-block").scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => {
+      const image = document.querySelector(".wechat-qr-block img");
+      return image && image.complete && image.naturalWidth > 0;
+    });
+    const homeQrBox = await p.locator(".wechat-qr-block img").boundingBox();
+    assert.ok(homeQrBox && Math.abs(homeQrBox.width - homeQrBox.height) <= 2, `Homepage QR distorted: ${JSON.stringify(homeQrBox)}`);
+    await p.locator(".wechat-qr-block").screenshot({ path: path.join(artifacts, "home-qr-fixed.png") });
     await p.setViewportSize({ width: 375, height: 1000 });
     await p.locator('.nav-toggle').click();
     assert.equal(await p.locator('.nav-toggle').getAttribute('aria-expanded'), 'true');
@@ -284,6 +292,13 @@ const server = http.createServer((req, res) => {
       await p.goto(origin + "/about.html");
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/about.html");
+      await p.locator(".about-qr").scrollIntoViewIfNeeded();
+      await p.waitForFunction(() => {
+        const image = document.querySelector(".about-qr");
+        return image && image.complete && image.naturalWidth > 0;
+      });
+      const aboutQrBox = await p.locator(".about-qr").boundingBox();
+      assert.ok(aboutQrBox && Math.abs(aboutQrBox.width - aboutQrBox.height) <= 2, `About QR distorted at ${width}: ${JSON.stringify(aboutQrBox)}`);
     }
     console.log("PASS new article, original link, seven stock levels, QR image and canonical metadata");
     assert.deepEqual(errors, []);
