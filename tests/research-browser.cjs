@@ -248,12 +248,12 @@ const server = http.createServer((req, res) => {
       await p.setViewportSize({ width, height: 1000 });
       await p.locator("#event-calendar").scrollIntoViewIfNeeded();
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await p.locator(".calendar-board").screenshot({ path: path.join(artifacts, "calendar-1202-" + width + ".png") });
+      await p.locator(".calendar-board").screenshot({ path: path.join(artifacts, "calendar-1207-" + width + ".png") });
     }
     for (const [time, state, count] of [
-      ["2026-12-03T15:00:00Z", "交易中", 6],
-      ["2026-12-04T15:00:00Z", "交易中", 3],
-      ["2026-12-07T21:30:00Z", "盘后交易", 2],
+      ["2026-12-07T15:00:00Z", "交易中", 11],
+      ["2026-12-09T15:00:00Z", "交易中", 8],
+      ["2026-12-10T21:30:00Z", "盘后交易", 5],
       ["2026-12-17T15:00:00Z", "交易中", 1],
     ]) {
       await p.clock.setFixedTime(new Date(time));
@@ -261,10 +261,10 @@ const server = http.createServer((req, res) => {
       await p.waitForFunction((expected) => document.getElementById("market-status-text").textContent === expected, state);
       assert.equal(await p.locator("#calendar-grid .event-card").count(), count);
     }
-    console.log("PASS Dec 3 - Dec 17 market status, calendar rendering and expired-event filtering");
+    console.log("PASS Dec 7 - Dec 17 market status, calendar rendering and expired-event filtering");
     for (const width of [375, 1440]) {
       await p.setViewportSize({ width, height: 1000 });
-      await p.goto(origin + "/articles/2026-12-02-midweek-flows-options-yields.html");
+      await p.goto(origin + "/articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html");
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.equal(await p.locator(".data-table tbody tr").count(), 7);
       if (width === 375) assert.ok(await p.locator(".table-wrap").evaluate((element) => element.scrollWidth > element.clientWidth));
@@ -273,11 +273,11 @@ const server = http.createServer((req, res) => {
         const image = document.querySelector(".qr-card img");
         return image && image.complete && image.naturalWidth > 0;
       });
-      assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/NGHJCwUyxlEY-l-stH1hnQ"]').count(), 1);
+      assert.equal(await p.locator('a[href="https://mp.weixin.qq.com/s/vddXKVv2KJEfPckHMzUMJQ"]').count(), 1);
       assert.equal(await p.locator('a.symbol-link[href="../stock.html?symbol=NVDA"]').count(), 1);
-      assert.equal(await p.locator('a.symbol-link[href="../stock.html?symbol=BE"]').count(), 1);
-      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/articles/2026-12-02-midweek-flows-options-yields.html");
-      await p.screenshot({ path: path.join(artifacts, "article-1202-" + width + ".png"), fullPage: true });
+      assert.equal(await p.locator('a.symbol-link[href="../stock.html?symbol=SPCX"]').count(), 1);
+      assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html");
+      await p.screenshot({ path: path.join(artifacts, "article-1207-" + width + ".png"), fullPage: true });
     }
     for (const width of [375, 1440]) {
       await p.setViewportSize({ width, height: 1000 });

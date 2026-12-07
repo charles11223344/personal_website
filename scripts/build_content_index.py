@@ -26,8 +26,8 @@ SYMBOL_NAMES = {
     "CRDO": "Credo", "ALAB": "Astera Labs", "CRWV": "CoreWeave", "IREN": "IREN", "HUT": "Hut 8",
     "RKLB": "Rocket Lab", "ASTS": "AST SpaceMobile", "BWXT": "BWX Technologies", "CCJ": "Cameco",
     "SMR": "NuScale Power", "NNE": "NANO Nuclear Energy", "INTC": "Intel", "ARM": "Arm",
-    "CSCO": "Cisco", "NOW": "ServiceNow", "NET": "Cloudflare", "PANW": "Palo Alto Networks",
-    "CRM": "Salesforce", "SNOW": "Snowflake", "GTLB": "GitLab", "CRWD": "CrowdStrike", "ORCL": "Oracle", "IBM": "IBM",
+    "CSCO": "Cisco", "NOW": "ServiceNow", "NET": "Cloudflare", "FSLY": "Fastly", "PANW": "Palo Alto Networks",
+    "CRM": "Salesforce", "SNOW": "Snowflake", "GTLB": "GitLab", "ADBE": "Adobe", "SNPS": "Synopsys", "CRWD": "CrowdStrike", "ORCL": "Oracle", "IBM": "IBM",
     "TXN": "Texas Instruments", "MPWR": "Monolithic Power Systems", "HPE": "Hewlett Packard Enterprise",
     "DELL": "Dell Technologies", "SHOP": "Shopify", "APLD": "Applied Digital",
     "MSTR": "Strategy", "RGTI": "Rigetti Computing",
@@ -37,8 +37,8 @@ SYMBOL_NAMES = {
     "JPM": "JPMorgan Chase", "BAC": "Bank of America", "GS": "Goldman Sachs", "WFC": "Wells Fargo",
     "IWM": "iShares Russell 2000 ETF", "RSP": "Invesco S&P 500 Equal Weight ETF",
     "NXPI": "NXP Semiconductors", "ADI": "Analog Devices", "MCHP": "Microchip Technology",
-    "AMKR": "Amkor Technology", "NOK": "Nokia", "AAOI": "Applied Optoelectronics",
-    "NFLX": "Netflix", "WDAY": "Workday", "INTU": "Intuit", "ZM": "Zoom", "LLY": "Eli Lilly",
+    "AMKR": "Amkor Technology", "NOK": "Nokia", "AAOI": "Applied Optoelectronics", "CIEN": "Ciena",
+    "NFLX": "Netflix", "WDAY": "Workday", "INTU": "Intuit", "ZM": "Zoom", "LLY": "Eli Lilly", "COST": "Costco", "LULU": "Lululemon",
 }
 ALIASES = {
     "ANT": ["Anthropic"], "BE": ["Bloom Energy"],

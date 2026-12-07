@@ -117,6 +117,20 @@ class ContentIndexTests(unittest.TestCase):
         html = (ROOT / "articles" / "2026-12-02-midweek-flows-options-yields.html").read_text(encoding="utf-8")
         self.assertIn('href="../stock.html?symbol=BE"', html)
 
+    def test_dec07_weekly_outlook_levels_and_symbols(self):
+        article = parse_article(ROOT / "articles" / "2026-12-07-23h-trading-fomc-nvda-10q-week.html")
+        self.assertEqual(article["date"], "2026-12-07")
+        self.assertEqual(article["kind"], "周度剧本")
+        levels = {level["symbol"]: level for level in article["levels"]}
+        self.assertEqual(set(levels), {"NVDA", "AMD", "AVGO", "MU", "SNDK", "ORCL", "SPCX"})
+        self.assertEqual(levels["NVDA"]["support"], "136.51、130.87、124.50")
+        self.assertEqual(levels["SPCX"]["resistance"], "134.44、136.48、138.74")
+        for symbol in ("FSLY", "SNPS", "LULU", "ADBE", "CIEN", "COST", "TSM", "MSFT"):
+            self.assertIn(symbol, article["symbols"])
+        html = (ROOT / "articles" / "2026-12-07-23h-trading-fomc-nvda-10q-week.html").read_text(encoding="utf-8")
+        self.assertIn('href="../stock.html?symbol=SPCX"', html)
+        self.assertNotIn('href="../index.html', html)
+
     def test_all_articles_use_shared_ui_shell(self):
         paths = sorted((ROOT / "articles").glob("????-??-??-*.html"))
         self.assertTrue(paths)

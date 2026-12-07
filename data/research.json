@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "articleCount": 48,
-  "latestArticleDate": "2026-12-02",
+  "articleCount": 49,
+  "latestArticleDate": "2026-12-07",
   "topics": [
     {
       "id": "ai",
@@ -46,7 +46,7 @@
     {
       "symbol": "NVDA",
       "name": "NVIDIA",
-      "articleCount": 45,
+      "articleCount": 46,
       "aliases": [
         "英伟达",
         "英偉達"
@@ -56,7 +56,7 @@
     {
       "symbol": "MU",
       "name": "Micron Technology",
-      "articleCount": 44,
+      "articleCount": 45,
       "aliases": [
         "美光",
         "Micron"
@@ -66,7 +66,7 @@
     {
       "symbol": "AMD",
       "name": "Advanced Micro Devices",
-      "articleCount": 17,
+      "articleCount": 18,
       "aliases": [],
       "kind": "stock"
     },
@@ -82,7 +82,7 @@
     {
       "symbol": "AVGO",
       "name": "Broadcom",
-      "articleCount": 15,
+      "articleCount": 16,
       "aliases": [
         "博通"
       ],
@@ -136,7 +136,7 @@
     {
       "symbol": "MSFT",
       "name": "Microsoft",
-      "articleCount": 14,
+      "articleCount": 15,
       "aliases": [
         "微软",
         "微軟"
@@ -188,7 +188,7 @@
     {
       "symbol": "TSM",
       "name": "Taiwan Semiconductor",
-      "articleCount": 8,
+      "articleCount": 9,
       "aliases": [
         "台积电",
         "台積電"
@@ -219,7 +219,7 @@
     {
       "symbol": "SPCX",
       "name": "SPCX",
-      "articleCount": 4,
+      "articleCount": 5,
       "aliases": [],
       "kind": "stock"
     },
@@ -240,7 +240,7 @@
     {
       "symbol": "SNDK",
       "name": "Sandisk",
-      "articleCount": 9,
+      "articleCount": 10,
       "aliases": [],
       "kind": "stock"
     },
@@ -473,7 +473,14 @@
     {
       "symbol": "NET",
       "name": "Cloudflare",
-      "articleCount": 3,
+      "articleCount": 4,
+      "aliases": [],
+      "kind": "stock"
+    },
+    {
+      "symbol": "FSLY",
+      "name": "Fastly",
+      "articleCount": 1,
       "aliases": [],
       "kind": "stock"
     },
@@ -506,6 +513,20 @@
       "kind": "stock"
     },
     {
+      "symbol": "ADBE",
+      "name": "Adobe",
+      "articleCount": 3,
+      "aliases": [],
+      "kind": "stock"
+    },
+    {
+      "symbol": "SNPS",
+      "name": "Synopsys",
+      "articleCount": 1,
+      "aliases": [],
+      "kind": "stock"
+    },
+    {
       "symbol": "CRWD",
       "name": "CrowdStrike",
       "articleCount": 1,
@@ -515,7 +536,7 @@
     {
       "symbol": "ORCL",
       "name": "Oracle",
-      "articleCount": 4,
+      "articleCount": 5,
       "aliases": [],
       "kind": "stock"
     },
@@ -744,6 +765,13 @@
       "kind": "stock"
     },
     {
+      "symbol": "CIEN",
+      "name": "Ciena",
+      "articleCount": 1,
+      "aliases": [],
+      "kind": "stock"
+    },
+    {
       "symbol": "WDAY",
       "name": "Workday",
       "articleCount": 1,
@@ -770,9 +798,98 @@
       "articleCount": 2,
       "aliases": [],
       "kind": "stock"
+    },
+    {
+      "symbol": "COST",
+      "name": "Costco",
+      "articleCount": 1,
+      "aliases": [],
+      "kind": "stock"
+    },
+    {
+      "symbol": "LULU",
+      "name": "Lululemon",
+      "articleCount": 1,
+      "aliases": [],
+      "kind": "stock"
     }
   ],
   "articles": [
+    {
+      "url": "articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html",
+      "date": "2026-12-07",
+      "title": "美股23小时交易来了！AI集体大跌，本周三是最后一杀，还是更大风暴的开始？你想想？",
+      "category": "本周展望",
+      "kind": "周度剧本",
+      "description": "清濛的2026年12月7日美股周度展望：23小时交易机制上线、AI集体大跌与防御轮动、NVDA延迟提交10-Q与合规重审、OpenAI营收放缓与IOR新规，附NVDA/AMD/AVGO/MU/SNDK/ORCL/SPCX七只股票支撑压力、SPCX解禁及FOMC/CPI/AVGO财报大事记。",
+      "tags": [
+        "23 小时交易",
+        "FOMC 与 CPI",
+        "NVDA 10-Q"
+      ],
+      "topics": [
+        "macro",
+        "ai",
+        "earnings"
+      ],
+      "symbols": [
+        "ADBE",
+        "AMD",
+        "AVGO",
+        "CIEN",
+        "COST",
+        "FSLY",
+        "LULU",
+        "MSFT",
+        "MU",
+        "NET",
+        "NVDA",
+        "ORCL",
+        "SNDK",
+        "SNPS",
+        "SPCX",
+        "TSM"
+      ],
+      "readingMinutes": 4,
+      "searchText": "本文按 2026-12-07 公众号原文归档。行情、技术位、解禁测算与市场情景均保留作者当时观点，不代表实时数据或确定结果。 大家好啊，清濛又来啦！上周四大家还开开心心地抄底半导体，周五机构就给大家上了一课：道指跌 0.77% 至 50,760.79，标普跌 1.47% 至 7,297.07，纳指跌 2.37% 至 24,186.78，费半暴跌 6.40%。但有意思的是，标普全周仅跌 0.01%，纳指甚至还涨了 0.24%。指数看起来没跌多少，怎么自己的账户就跌了那么多呢？ 01｜机构的钱到底去哪里了？ 周五 NVDA 跌 7.81%、AMD 跌 8.01%、AVGO 跌 7.82%、ORCL 跌 9.44%，医疗板块却涨 1.57%，必需消费涨 1%。SNDK、NET、FSLY 甚至逆势上涨。 所以资金并不是全部跑路了，而是出现了明显的防御性轮动。AI 内部也开始分化了，以后可能不是买什么 AI 股票都能赚钱的时代了。 我扫描的 81 只股票和 ETF 中，周五 70 只下跌，周日夜盘有 73 只较周五盘后价格回升。但注意啊，这是相对于恐慌抛售后的价格反弹，不代表机构已经开始大规模抄底。 02｜黄教主这次的问题到底有多大？ NVDA 周五盘后正式向 SEC 申报延迟提交 10-Q，涉及内部控制重大缺陷，以及台湾部分受管制产品的出货合规重审。 大家要分清楚四件事情： 客户下单、芯片出货、营收确认、现金到账 。这四件事不是同时发生的。 GPU 卖得好，不代表钱已经收回来了。现在还不能说 NVDA 财务造假，也不能说订单已经取消，但是如果出货受阻、收入递延、回款变慢，估值就有继续下修的风险。本周三重点看 10-Q 能否如期补交，以及有没有新的雷。 03｜AI 最大的风险可能不是技术，而是钱！ 据媒体报道，OpenAI 的年化收入运行率约 500 亿美元，增长阶段性放缓。市场现在担心的是，科技巨头花了那么多钱建数据中心，到底什么时候能赚回来？ 再看看 Google、微软、Oracle 这些公司，资本支出增加不等于自由现金流增加。营收增长很漂亮，估值也有可能下降。 另外，美国进口商 IOR 新规将于 2027 年 1 月 5 日生效，未来企业面临的不只是关税，还有所有权、合规、保证金和供应链成本。台积电等海外制造商赴美投资，也不代表自动获得所有政策优势。 至于 2027—2028 年半导体会不会崩盘？周期风险肯定存在，但现在就给崩盘定日期，我觉得还是太早了。 04｜七只重点股票支撑／压力（美元） 以下点位按原文记录，SNDK 采用拆股后价格，结合周五行情、周日夜盘参考价、历史高低点及 ATR 波动区间计算，仅作观察参考。 股票 周五收盘 支撑 压力 NVDA 138.81 136.51、130.87、124.50 138.81、143.89、148.80 AMD 451.14 441.35、427.98、407.77 451.14、464.72、479.23 AVGO 317.18 313.13、306.08、300.22 317.18、325.96、331.82 MU 727.08 712.93、686.64、666.88 727.08、751.09、774.80 SNDK 102.46 100.50、97.31、94.51 102.46、105.85、112.41 ORCL 97.52 96.66、93.76、90.00 99.34、101.28、104.03 SPCX 132.01 132.01、129.10、125.83 134.44、136.48、138.74 SPCX 解禁提醒： 12 月 8 日盘后最多约 7.976 亿股迎来解禁，按周五价格计算约 1,053 亿美元。当然，解禁不等于全部卖出，但是连 135 美元发行价都没收复，先看看市场承接能力吧。 05｜本周大事记（12 月 7 日—12 月 11 日，美东时间） 12/07 周一： 美股迎来 23 小时交易机制，注意夜盘流动性和假突破。 12/08 周二： SNPS、LULU 财报；SPCX 盘后解禁（最多约 7.976 亿股）。 12/09 周三： 14:00 ET 美联储议息决议、14:30 ET 新闻发布会；NVDA 10-Q 季报补交窗口；盘后 AVGO、ADBE 财报。 12/10 周四： 08:30 ET 公布 CPI（市场预期总体同比 3.7%、核心 2.9%）；CIEN、COST 财报；台积电月度营收。 12/11 周五： 美国政府拨款到期风险，关注是否再次出现停摆问题。 本周核心主线与多空情景 本周真正重要的是周三。市场已经在交易加息 25 个基点的预期，所以重点不是加不加，而是 2027 年还要加多少次 。AVGO 的财报则要看 ASIC、网络芯片和下一季度指引，不是 EPS 超预期就一定会涨。 偏多情景： 美联储没有超预期鹰派，NVDA 顺利补交财报，AVGO 指引强劲，标普重新收复 7,350—7,370 区域，AI 开始修复。 偏空情景： 财报继续爆雷，CPI 高于预期，美债收益率继续维持 5% 以上，标普失守 7,200，半导体可能再来一轮杀估值。 至于美股 23 小时交易，以前是睡醒了发现自己亏钱，现在可以看着自己亏钱了，哈哈哈。 现金也是仓位，不交易也是一种交易。本周一起加油吧！ 回看 12 月 2 日：周中美股总结和悄悄流动的资金 本文仅记录个人研究与市场观察，不构成投资建议。议息决议、通胀数据、财报补交、大额解禁与 23 小时夜盘低流动性均可能放大波动；支撑压力与多空情景不保证发生，请独立判断并控制仓位。",
+      "levels": [
+        {
+          "symbol": "NVDA",
+          "support": "136.51、130.87、124.50",
+          "resistance": "138.81、143.89、148.80"
+        },
+        {
+          "symbol": "AMD",
+          "support": "441.35、427.98、407.77",
+          "resistance": "451.14、464.72、479.23"
+        },
+        {
+          "symbol": "AVGO",
+          "support": "313.13、306.08、300.22",
+          "resistance": "317.18、325.96、331.82"
+        },
+        {
+          "symbol": "MU",
+          "support": "712.93、686.64、666.88",
+          "resistance": "727.08、751.09、774.80"
+        },
+        {
+          "symbol": "SNDK",
+          "support": "100.50、97.31、94.51",
+          "resistance": "102.46、105.85、112.41"
+        },
+        {
+          "symbol": "ORCL",
+          "support": "96.66、93.76、90.00",
+          "resistance": "99.34、101.28、104.03"
+        },
+        {
+          "symbol": "SPCX",
+          "support": "132.01、129.10、125.83",
+          "resistance": "134.44、136.48、138.74"
+        }
+      ]
+    },
     {
       "url": "articles/2026-12-02-midweek-flows-options-yields.html",
       "date": "2026-12-02",
@@ -2267,6 +2384,7 @@
         "energy"
       ],
       "symbols": [
+        "ADBE",
         "AVGO",
         "NVDA",
         "ORCL",
@@ -2322,6 +2440,7 @@
       ],
       "symbols": [
         "AAPL",
+        "ADBE",
         "AVGO",
         "COHR",
         "MU",
