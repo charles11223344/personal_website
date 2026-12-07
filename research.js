@@ -19,9 +19,30 @@
   const etToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const SITE_ORIGIN = "https://lemonhouse.app";
 
-  function updateSeoMeta({ canonical, title, description }) {
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl && canonical) canonicalEl.setAttribute("href", canonical);
+  function updateSeoMeta({ canonical, title, description, noindex = false }) {
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      if (!canonicalEl) {
+        canonicalEl = document.createElement("link");
+        canonicalEl.setAttribute("rel", "canonical");
+        document.head.append(canonicalEl);
+      }
+      canonicalEl.setAttribute("href", canonical);
+    } else if (canonicalEl) {
+      canonicalEl.remove();
+    }
+    let robotsEl = document.querySelector('meta[name="robots"][data-dynamic-robots]');
+    if (noindex) {
+      if (!robotsEl) {
+        robotsEl = document.createElement("meta");
+        robotsEl.setAttribute("name", "robots");
+        robotsEl.setAttribute("data-dynamic-robots", "true");
+        document.head.append(robotsEl);
+      }
+      robotsEl.setAttribute("content", "noindex, follow");
+    } else if (robotsEl) {
+      robotsEl.remove();
+    }
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl && description) descEl.setAttribute("content", description);
     const ogUrl = document.querySelector('meta[property="og:url"]');
@@ -215,7 +236,8 @@
       $("page-status").textContent = `暂未收录标的 ${requested.slice(0, 30)}，请选择已有股票。`;
       document.title = "股票专题 | Lemon 美股手记";
       updateSeoMeta({
-        canonical: `${SITE_ORIGIN}/stock.html`,
+        canonical: null,
+        noindex: true,
         title: document.title,
         description: "Lemon 美股手记个股研究专题：汇总核心美股标的的历史文章、原文支撑压力技术位、最新行情与事件日历。",
       });

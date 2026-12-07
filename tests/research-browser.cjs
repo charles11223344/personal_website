@@ -114,6 +114,7 @@ const server = http.createServer((req, res) => {
     await p.screenshot({ path: path.join(artifacts, "stock-desktop.png"), fullPage: false });
     await p.locator("#stock-picker").selectOption("MU");
     await p.waitForFunction(() => document.getElementById("quote-price").textContent === "$755.00");
+    assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/stock.html?symbol=MU");
     assert.match(await p.locator("#stock-events").innerText(), /MU 美光财报/);
     assert.doesNotMatch(await p.locator("#stock-events").innerText(), /NVDA 周二盘后/);
     await p.locator("#stock-picker").selectOption("SPX");
@@ -123,8 +124,12 @@ const server = http.createServer((req, res) => {
     await p.locator("#stock-picker:not([disabled])").waitFor();
     assert.match(await p.locator("#page-status").innerText(), /暂未收录标的/);
     assert.ok(await p.locator("#stock-content").isHidden());
+    assert.equal(await p.locator('link[rel="canonical"]').count(), 0);
+    assert.equal(await p.locator('meta[name="robots"][data-dynamic-robots]').getAttribute("content"), "noindex, follow");
     await p.locator("#stock-picker").selectOption("NVDA");
     await p.locator("#stock-content").waitFor();
+    assert.equal(await p.locator('meta[name="robots"][data-dynamic-robots]').count(), 0);
+    assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/stock.html?symbol=NVDA");
     console.log("PASS stock timeline, dated levels, matching earnings, missing data, unsupported symbol recovery");
 
     const failure = await newPage({ failQuote: true });

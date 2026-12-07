@@ -24,7 +24,6 @@ OG_IMAGE = f"{SITE_URL}/market-vlog-hero.png"
 STATIC_PAGES = [
     ("", "daily", "1.0"),
     ("archive.html", "daily", "0.8"),
-    ("stock.html", "weekly", "0.6"),
     ("about.html", "monthly", "0.6"),
 ]
 MIN_SITEMAP_SYMBOL_ARTICLES = 3
@@ -187,6 +186,7 @@ def inject_article_meta(articles: list[dict], known_symbols: set[str] | None = N
         )
         if symbols:
             updated = link_table_symbols(updated, symbols)
+        updated = re.sub(r'href="\.\./index\.html(#[^"]*)?"', lambda m: f'href="/{m.group(1) or ""}"', updated)
         if updated != html:
             path.write_text(updated, encoding="utf-8")
             changed += 1

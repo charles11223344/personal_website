@@ -145,7 +145,6 @@ class ContentIndexTests(unittest.TestCase):
         for page, expected_canonical in [
             ("index.html", "https://lemonhouse.app/"),
             ("archive.html", "https://lemonhouse.app/archive.html"),
-            ("stock.html", "https://lemonhouse.app/stock.html"),
             ("about.html", "https://lemonhouse.app/about.html"),
         ]:
             html = (ROOT / page).read_text(encoding="utf-8")
@@ -153,8 +152,15 @@ class ContentIndexTests(unittest.TestCase):
                 self.assertIn(f'<link rel="canonical" href="{expected_canonical}" />', html)
                 self.assertIn('property="og:title"', html)
                 self.assertIn("application/ld+json", html)
+                self.assertNotIn('href="index.html', html)
+        stock_html = (ROOT / "stock.html").read_text(encoding="utf-8")
+        self.assertNotIn('rel="canonical"', stock_html)
+        self.assertIn('property="og:title"', stock_html)
+        self.assertNotIn('href="index.html', stock_html)
+        self.assertEqual(list(ROOT.glob(".tmp-*")), [])
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("https://lemonhouse.app/about.html", sitemap)
+        self.assertNotIn("<loc>https://lemonhouse.app/stock.html</loc>", sitemap)
         self.assertIn("https://lemonhouse.app/stock.html?symbol=NVDA", sitemap)
         self.assertIn("https://lemonhouse.app/stock.html?symbol=MU", sitemap)
         self.assertNotIn("stock.html?symbol=SPX", sitemap)
@@ -162,6 +168,7 @@ class ContentIndexTests(unittest.TestCase):
         self.assertIn("<title>美股下周指南：抄底的机会VS诱多？（2026-11-29） | Lemon 美股手记</title>", latest)
         self.assertIn('href="../stock.html?symbol=NVDA"', latest)
         self.assertIn('href="../stock.html?symbol=SNOW"', latest)
+        self.assertNotIn('href="../index.html', latest)
 
 
 if __name__ == "__main__":
