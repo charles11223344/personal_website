@@ -73,11 +73,11 @@ class ContactFormMarkupTests(unittest.TestCase):
         self.assertEqual(status["aria-atomic"], "true")
 
     def test_contact_controller_loads_before_home_bootstrap(self):
-        self.assertIn("contact-form.js?v=20261130d", self.parser.scripts)
-        self.assertIn("home.js?v=20261130d", self.parser.scripts)
+        self.assertIn("contact-form.js?v=20261207b", self.parser.scripts)
+        self.assertIn("home.js?v=20261207b", self.parser.scripts)
         self.assertLess(
-            self.parser.scripts.index("contact-form.js?v=20261130d"),
-            self.parser.scripts.index("home.js?v=20261130d"),
+            self.parser.scripts.index("contact-form.js?v=20261207b"),
+            self.parser.scripts.index("home.js?v=20261207b"),
         )
 
 

@@ -301,6 +301,93 @@ const server = http.createServer((req, res) => {
       assert.ok(aboutQrBox && Math.abs(aboutQrBox.width - aboutQrBox.height) <= 2, `About QR distorted at ${width}: ${JSON.stringify(aboutQrBox)}`);
     }
     console.log("PASS new article, original link, seven stock levels, QR image and canonical metadata");
+
+    const i18nCtx = await newPage({ viewport: { width: 1440, height: 1000 } });
+    const ip = i18nCtx.page;
+    await ip.goto(origin + "/index.html");
+    await ip.locator("#articles .article-card .article-meta").first().waitFor();
+    assert.equal(await ip.evaluate(() => document.documentElement.lang), "zh-CN");
+    const homeToggle = ip.locator("[data-lang-toggle]");
+    await homeToggle.waitFor();
+    const toggleBox = await homeToggle.boundingBox();
+    assert.ok(toggleBox && toggleBox.x > 1000 && toggleBox.y < 80, `Toggle not in top-right: ${JSON.stringify(toggleBox)}`);
+    await ip.screenshot({ path: path.join(artifacts, "home-zh-1440.png"), fullPage: false });
+    await homeToggle.click();
+    assert.equal(await ip.evaluate(() => document.documentElement.lang), "en");
+    assert.equal(await ip.evaluate(() => localStorage.getItem("lemon-lang")), "en");
+    assert.match(await ip.locator("h1").innerText(), /one checklist/i);
+    assert.match(await ip.locator("#market-status-text").innerText(), /Market Open/);
+    assert.match(await ip.locator("#hero-feature-levels").innerText(), /Support/);
+    assert.match(await ip.locator("#articles .article-card").first().innerText(), /23-Hour US Trading/);
+    assert.equal(await ip.locator("#articles .article-card:visible .lang-origin-badge").count(), 7);
+    await ip.screenshot({ path: path.join(artifacts, "home-en-1440.png"), fullPage: false });
+    await ip.locator("#tab-event-calendar").click();
+    assert.match(await ip.locator("#calendar-grid").innerText(), /23-Hour US Equity Trading Launches/);
+    for (const width of [1024, 768, 375]) {
+      await ip.setViewportSize({ width, height: 900 });
+      assert.ok(await ip.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `index.html EN overflows at ${width}`);
+      assert.equal(await homeToggle.isVisible(), true);
+    }
+    await ip.evaluate(() => window.scrollTo(0, 0));
+    await ip.screenshot({ path: path.join(artifacts, "home-en-375.png"), fullPage: false });
+
+    await ip.setViewportSize({ width: 1440, height: 900 });
+    await ip.goto(origin + "/archive.html");
+    await ip.locator(".article-row").first().waitFor();
+    assert.equal(await ip.evaluate(() => document.documentElement.lang), "en");
+    assert.equal(await ip.locator("h1").innerText(), "Article Archive");
+    assert.equal(await ip.locator("#archive-lang-notice").isVisible(), true);
+    await ip.screenshot({ path: path.join(artifacts, "archive-en-1440.png"), fullPage: false });
+    await ip.setViewportSize({ width: 375, height: 900 });
+    assert.ok(await ip.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "archive.html EN overflows at 375");
+
+    await ip.setViewportSize({ width: 1440, height: 900 });
+    await ip.goto(origin + "/stock.html?symbol=NVDA");
+    await ip.waitForFunction(() => document.getElementById("quote-status").textContent.includes("Source: Yahoo Finance"));
+    assert.equal(await ip.locator("h1").innerText(), "Stock Research");
+    assert.equal(await ip.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/stock.html?symbol=NVDA");
+    assert.match(await ip.locator("#stock-levels").innerText(), /Support \/ Archived/);
+    assert.equal(await ip.locator("#stock-lang-notice").isVisible(), true);
+    await ip.setViewportSize({ width: 375, height: 900 });
+    assert.ok(await ip.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "stock.html EN overflows at 375");
+
+    await ip.setViewportSize({ width: 1440, height: 900 });
+    await ip.goto(origin + "/about.html");
+    assert.equal(await ip.locator("h1").innerText(), "About Lemon Market Notes");
+    await ip.screenshot({ path: path.join(artifacts, "about-en-1440.png"), fullPage: false });
+    await ip.setViewportSize({ width: 375, height: 900 });
+    assert.ok(await ip.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "about.html EN overflows at 375");
+
+    await ip.setViewportSize({ width: 1440, height: 900 });
+    await ip.goto(origin + "/articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html");
+    assert.equal(await ip.evaluate(() => document.documentElement.lang), "en");
+    assert.equal(await ip.locator(".article-lang-banner").isVisible(), true);
+    assert.equal(await ip.locator(".site-header .nav-link").innerText(), "Archive");
+    await ip.screenshot({ path: path.join(artifacts, "article-en-1440.png"), fullPage: false });
+    await ip.setViewportSize({ width: 375, height: 900 });
+    assert.ok(await ip.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "article EN overflows at 375");
+    const artBrandBox = await ip.locator(".site-header .brand").boundingBox();
+    const artActionsBox = await ip.locator(".site-header .article-header-actions").boundingBox();
+    assert.ok(artBrandBox && artActionsBox && artBrandBox.x + artBrandBox.width <= artActionsBox.x + 1, `Article header overlaps at 375: ${JSON.stringify({ artBrandBox, artActionsBox })}`);
+    await ip.screenshot({ path: path.join(artifacts, "article-en-375.png"), fullPage: false });
+
+    // Toggle back to Chinese on article page and verify ?lang=en override on fresh context
+    await ip.locator("[data-lang-toggle]").click();
+    assert.equal(await ip.evaluate(() => document.documentElement.lang), "zh-CN");
+    assert.equal(await ip.locator(".article-lang-banner").isVisible(), false);
+    assert.equal(await ip.locator(".site-header .nav-link").innerText(), "返回文章归档");
+    await i18nCtx.context.close();
+
+    const queryLangCtx = await newPage({ viewport: { width: 1440, height: 900 } });
+    await queryLangCtx.page.goto(origin + "/index.html?lang=en");
+    assert.equal(await queryLangCtx.page.evaluate(() => document.documentElement.lang), "en");
+    await queryLangCtx.page.locator("[data-lang-toggle]").click();
+    assert.equal(await queryLangCtx.page.evaluate(() => document.documentElement.lang), "zh-CN");
+    assert.equal(new URL(queryLangCtx.page.url()).searchParams.has("lang"), false);
+    assert.match(await queryLangCtx.page.locator("h1").innerText(), /一张清单/);
+    await queryLangCtx.context.close();
+    console.log("PASS bilingual toggle, persistence, ?lang=en parameter, article notice, and responsive widths");
+
     assert.deepEqual(errors, []);
     console.log("PASS responsive layouts, brand assets, homepage featured list and stock links; no JS errors");
     console.log("Screenshots: " + artifacts);

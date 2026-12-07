@@ -13,8 +13,20 @@
     success: "留言已发送，谢谢！我会通过邮件查看。",
     failure: "暂时无法发送，请稍后再试或直接发送邮件。",
   });
+  const CONTACT_MESSAGES_EN = Object.freeze({
+    sendingButton: "Sending…",
+    sendingStatus: "Sending your message securely…",
+    success: "Message sent — thank you! I'll check it via email.",
+    failure: "Unable to send right now. Please try again later or send an email.",
+  });
   const initializedForms = new WeakMap();
   const DEFAULT_TIMEOUT_MS = 10000;
+
+  function activeMessages() {
+    return typeof globalThis !== "undefined" && globalThis.LemonI18n?.isEn()
+      ? CONTACT_MESSAGES_EN
+      : CONTACT_MESSAGES;
+  }
 
   function createContactFormController({
     form,
@@ -30,7 +42,7 @@
     if (!form || !button || !status || typeof fetchImpl !== "function" || typeof createFormData !== "function") return null;
 
     const controls = [form.elements?.email, form.elements?.message].filter(Boolean);
-    const idleButtonText = button.textContent;
+    let restoreButtonText = button.textContent;
     let isSubmitting = false;
 
     function setStatus(message, state) {
@@ -40,7 +52,18 @@
 
     function setPending(pending) {
       button.disabled = pending;
-      button.textContent = pending ? CONTACT_MESSAGES.sendingButton : idleButtonText;
+      if (pending) {
+        restoreButtonText = button.textContent;
+        button.textContent = activeMessages().sendingButton;
+      } else {
+        const i18nEn = button.dataset?.i18n;
+        const i18nZh = button.dataset?.i18nZh;
+        if (i18nEn && i18nZh) {
+          button.textContent = globalThis.LemonI18n?.isEn() ? i18nEn : i18nZh;
+        } else {
+          button.textContent = restoreButtonText;
+        }
+      }
       for (const control of controls) control.disabled = pending;
       form.setAttribute("aria-busy", String(pending));
     }
@@ -54,7 +77,7 @@
       }
 
       isSubmitting = true;
-      setStatus(CONTACT_MESSAGES.sendingStatus, "pending");
+      setStatus(activeMessages().sendingStatus, "pending");
       let timeoutId = null;
 
       try {
@@ -70,9 +93,9 @@
         });
         if (!response.ok) throw new Error("Contact request failed");
         form.reset();
-        setStatus(CONTACT_MESSAGES.success, "success");
+        setStatus(activeMessages().success, "success");
       } catch (_error) {
-        setStatus(CONTACT_MESSAGES.failure, "error");
+        setStatus(activeMessages().failure, "error");
       } finally {
         if (timeoutId !== null) clearTimer(timeoutId);
         isSubmitting = false;

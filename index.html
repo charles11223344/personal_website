@@ -47,11 +47,12 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css?v=20261130b" />
   <link rel="stylesheet" href="modern.css?v=20261130b" />
-  <link rel="stylesheet" href="assets/lemon-core.css?v=20261130c" />
-  <link rel="stylesheet" href="lemon-home.css?v=20261207a" />
+  <link rel="stylesheet" href="assets/lemon-core.css?v=20261207b" />
+  <link rel="stylesheet" href="lemon-home.css?v=20261207b" />
+  <script src="i18n.js?v=20261207b"></script>
 </head>
-<body class="home-page">
-  <a class="skip-link" href="#main">跳到正文</a>
+<body class="home-page" data-i18n-doc-title="Lemon Market Notes | Weekly US Stock Outlook, AI Tech Recaps &amp; Dashboard - lemonhouse.app">
+  <a class="skip-link" href="#main" data-i18n="Skip to content">跳到正文</a>
   <div class="ambient" aria-hidden="true">
     <span class="orb orb-cyan"></span>
     <span class="orb orb-violet"></span>
@@ -60,28 +61,34 @@
   <canvas id="bg-fx" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="#home" aria-label="Lemon 美股手记首页">
+      <a class="brand" href="#home" aria-label="Lemon 美股手记首页" data-i18n-aria="Lemon Market Notes home">
         <img class="brand-logo" src="lemon-logo.webp" alt="Lemon logo" width="40" height="40" />
         <span class="brand-text">
-          <strong>Lemon 美股手记</strong>
+          <strong data-i18n="Lemon Market Notes">Lemon 美股手记</strong>
           <small>Market Vlog</small>
         </span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
-        <span class="sr-only" id="nav-toggle-label">打开主导航</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path class="nav-menu-icon" d="M4 7h16M4 12h16M4 17h16" />
-          <path class="nav-close-icon" d="m6 6 12 12M18 6 6 18" />
-        </svg>
-      </button>
-      <nav class="nav-links" id="primary-navigation" aria-label="主导航">
-        <a href="#articles">最新文章</a>
-        <a href="archive.html">文章归档</a>
-        <a href="stock.html?symbol=NVDA">股票专题</a>
-        <a href="#dashboard">数据看板</a>
-        <a href="#event-calendar">事件日历</a>
-        <a class="nav-cta" href="#wechat-sync">关注公众号</a>
+      <nav class="nav-links" id="primary-navigation" aria-label="主导航" data-i18n-aria="Primary navigation">
+        <a href="#articles" data-i18n="Latest">最新文章</a>
+        <a href="archive.html" data-i18n="Archive">文章归档</a>
+        <a href="stock.html?symbol=NVDA" data-i18n="Stocks">股票专题</a>
+        <a href="#dashboard" data-i18n="Dashboard">数据看板</a>
+        <a href="#event-calendar" data-i18n="Calendar">事件日历</a>
+        <a class="nav-cta" href="#wechat-sync" data-i18n="WeChat">关注公众号</a>
       </nav>
+      <div class="header-controls">
+        <button class="lang-switch" type="button" data-lang-toggle aria-label="Switch language to English" title="Switch language to English" aria-pressed="false">
+          <span class="lang-opt is-active" data-lang-opt="zh">中</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
+          <span class="sr-only" id="nav-toggle-label">打开主导航</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="nav-menu-icon" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="nav-close-icon" d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -92,72 +99,72 @@
         <div class="hero-main">
           <a class="hero-pill" href="#articles">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="hero-pill-text">每周两更 · 下周展望 + 周中总结</span>
+            <span id="hero-pill-text" data-i18n="Twice weekly · Outlook + recap">每周两更 · 下周展望 + 周中总结</span>
           </a>
           <p class="eyebrow">
             <span class="sr-only">US Equities · Earnings · Vlog Notes</span>
             <span id="typed-eyebrow" aria-hidden="true">US Equities · Earnings · Vlog Notes</span><span class="caret" aria-hidden="true"></span>
           </p>
-          <p class="brand-line">Lemon 美股手记 · 公众号「东左耳清濛」主理人 <strong>Lemon 清濛</strong> 的美股交易笔记</p>
-          <h1><span class="h1-line">看懂下周美股，</span><span class="h1-line">从<em>一张清单</em>开始。</span></h1>
-          <p class="hero-copy">
+          <p class="brand-line" data-i18n-html="Lemon Market Notes · US equity journal by &lt;strong&gt;Lemon (清濛)&lt;/strong&gt;, author of WeChat 「东左耳清濛」">Lemon 美股手记 · 公众号「东左耳清濛」主理人 <strong>Lemon 清濛</strong> 的美股交易笔记</p>
+          <h1 data-i18n-html="&lt;span class=&quot;h1-line&quot;&gt;Read next week's market,&lt;/span&gt;&lt;span class=&quot;h1-line&quot;&gt;from &lt;em&gt;one checklist&lt;/em&gt;.&lt;/span&gt;"><span class="h1-line">看懂下周美股，</span><span class="h1-line">从<em>一张清单</em>开始。</span></h1>
+          <p class="hero-copy" data-i18n="Two notes a week: a weekend playbook and a midweek recap. Key support/resistance levels for NVDA, MU, AMD and other AI tech names, earnings &amp; macro calendars, and risk signals — all in one place, free to read.">
             每周两篇：周末写下周剧本，周中做复盘。把 NVDA、MU、AMD 等 AI 科技股的支撑压力位、财报与宏观事件、风险信号整理在同一个地方，免费阅读。
           </p>
           <div class="hero-actions">
-            <a class="button primary" id="hero-latest-link" href="articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html">阅读最新一期</a>
-            <a class="button secondary" href="#wechat-sync">关注公众号</a>
-            <button class="button ghost" type="button" id="share-site" data-share-title="Lemon 美股手记 | 每周美股预测与 AI 科技股复盘">
+            <a class="button primary" id="hero-latest-link" href="articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html" data-i18n="Read Latest">阅读最新一期</a>
+            <a class="button secondary" href="#wechat-sync" data-i18n="Follow WeChat">关注公众号</a>
+            <button class="button ghost" type="button" id="share-site" data-share-title="Lemon 美股手记 | 每周美股预测与 AI 科技股复盘" data-i18n-share="Lemon Market Notes | Weekly US Stock Outlook &amp; AI Tech Recaps">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-              <span>分享给朋友</span>
+              <span data-i18n="Share">分享给朋友</span>
             </button>
           </div>
           <dl class="hero-stats">
-            <div><dt>已发布文章</dt><dd><span id="stat-articles">49</span><small>篇</small></dd></div>
-            <div><dt>追踪股票</dt><dd><span id="stat-symbols">16</span><small>只</small></dd></div>
-            <div><dt>更新频率</dt><dd>2<small>次 / 周</small></dd></div>
+            <div><dt data-i18n="Articles">已发布文章</dt><dd><span id="stat-articles">49</span><small data-i18n="posts">篇</small></dd></div>
+            <div><dt data-i18n="Tracked Tickers">追踪股票</dt><dd><span id="stat-symbols">16</span><small data-i18n="names">只</small></dd></div>
+            <div><dt data-i18n="Cadence">更新频率</dt><dd>2<small data-i18n="/ week">次 / 周</small></dd></div>
           </dl>
         </div>
 
         <aside class="hero-feature" aria-labelledby="hero-feature-title">
           <div class="hero-feature-top">
-            <span class="kicker">最新一期</span>
+            <span class="kicker" data-i18n="Latest Issue">最新一期</span>
             <time id="hero-feature-date" datetime="2026-12-07">2026-12-07</time>
           </div>
           <h2 id="hero-feature-title"><a id="hero-feature-link" href="articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html">美股23小时交易来了！AI集体大跌，本周三是最后一杀，还是更大风暴的开始？你想想？</a></h2>
           <p id="hero-feature-desc">费半暴跌 6.40% 后迎来 23 小时交易、FOMC 议息、CPI、NVDA 10-Q 补交与 AVGO 财报，整理七只重点股支撑压力及 SPCX 巨额解禁提醒。</p>
-          <ul class="hero-feature-levels" id="hero-feature-levels" aria-label="本期关键技术位">
+          <ul class="hero-feature-levels" id="hero-feature-levels" aria-label="本期关键技术位" data-i18n-aria="Key technical levels in this issue">
             <li><strong>NVDA</strong><span>支撑 136.51、130.87、124.50</span><span>压力 138.81、143.89、148.80</span></li>
             <li><strong>AMD</strong><span>支撑 441.35、427.98、407.77</span><span>压力 451.14、464.72、479.23</span></li>
             <li><strong>AVGO</strong><span>支撑 313.13、306.08、300.22</span><span>压力 317.18、325.96、331.82</span></li>
           </ul>
           <div class="hero-feature-foot">
             <span id="hero-feature-meta">约 4 分钟阅读</span>
-            <a href="archive.html">全部文章 &rarr;</a>
+            <a href="archive.html" data-i18n-html="All Articles &amp;rarr;">全部文章 &rarr;</a>
           </div>
         </aside>
       </div>
     </section>
 
-    <section class="market-strip" aria-label="美股交易时钟与关键行情">
+    <section class="market-strip" aria-label="美股交易时钟与关键行情" data-i18n-aria="US market clock and key benchmarks">
       <div class="market-strip-inner">
         <div class="market-chip trade-chip">
-          <span>美东时间 ET</span>
+          <span data-i18n="Eastern Time (ET)">美东时间 ET</span>
           <strong id="et-clock">--:--:--</strong>
           <em id="et-date">纽约 · 加载中</em>
         </div>
         <div class="market-chip trade-chip" aria-live="polite">
-          <span>美股状态</span>
+          <span data-i18n="US Market Status">美股状态</span>
           <strong id="market-status"><i class="status-dot" aria-hidden="true"></i><b id="market-status-text">计算中</b></strong>
           <em id="market-countdown">--</em>
         </div>
         <div class="market-chip trade-chip" aria-live="polite">
-          <span>纳指期货 NQ</span>
-          <strong id="nq-price">加载中</strong>
+          <span data-i18n="Nasdaq Futures (NQ)">纳指期货 NQ</span>
+          <strong id="nq-price" data-i18n="Loading">加载中</strong>
           <em id="nq-change">Yahoo Finance · NQ=F</em>
         </div>
         <div class="market-chip trade-chip" aria-live="polite">
-          <span>10 年期美债收益率</span>
-          <strong id="tnx-yield">加载中</strong>
+          <span data-i18n="10Y Treasury Yield">10 年期美债收益率</span>
+          <strong id="tnx-yield" data-i18n="Loading">加载中</strong>
           <em id="tnx-change">^TNX</em>
         </div>
       </div>
@@ -168,23 +175,23 @@
         <div class="section-head section-head-row">
           <div>
             <span class="kicker">Latest Notes</span>
-            <h2>最新文章</h2>
-            <p>最近七篇市场观察，按发布时间排列，更多内容见文章归档。</p>
+            <h2 data-i18n="Latest Notes">最新文章</h2>
+            <p data-i18n="The seven most recent market notes, newest first. Full archive available below — original post bodies are written in Chinese.">最近七篇市场观察，按发布时间排列，更多内容见文章归档。</p>
           </div>
           <form class="article-search" action="archive.html" method="get" role="search">
-            <label class="sr-only" for="home-search">搜索文章或股票代码</label>
-            <input id="home-search" name="q" type="search" placeholder="搜索文章 / 股票代码，如 NVDA" autocomplete="off" />
-            <button class="button primary" type="submit">搜索</button>
+            <label class="sr-only" for="home-search" data-i18n="Search articles or ticker">搜索文章或股票代码</label>
+            <input id="home-search" name="q" type="search" placeholder="搜索文章 / 股票代码，如 NVDA" data-i18n-placeholder="Search articles or ticker, e.g. NVDA" autocomplete="off" />
+            <button class="button primary" type="submit" data-i18n="Search">搜索</button>
           </form>
         </div>
-        <nav class="tag-filter" aria-label="按标签筛选文章">
-          <span class="tag-filter-label">按标签看复盘</span>
+        <nav class="tag-filter" aria-label="按标签筛选文章" data-i18n-aria="Filter articles by tag">
+          <span class="tag-filter-label" data-i18n="Browse by tag">按标签看复盘</span>
           <a class="tag-chip" href="archive.html?symbol=NVDA">NVDA</a>
-          <a class="tag-chip" href="archive.html?topic=ai">AI 硬件</a>
+          <a class="tag-chip" href="archive.html?topic=ai" data-i18n="AI Hardware">AI 硬件</a>
           <a class="tag-chip" href="archive.html?q=FOMC">FOMC</a>
-          <a class="tag-chip" href="archive.html?q=%E9%BB%84%E9%87%91">黄金</a>
-          <a class="tag-chip" href="archive.html?kind=%E5%91%A8%E5%BA%A6%E5%89%A7%E6%9C%AC">周度剧本</a>
-          <a class="tag-chip" href="archive.html?kind=%E5%91%A8%E4%B8%AD%E6%80%BB%E7%BB%93">周中总结</a>
+          <a class="tag-chip" href="archive.html?q=%E9%BB%84%E9%87%91" data-i18n="Gold">黄金</a>
+          <a class="tag-chip" href="archive.html?kind=%E5%91%A8%E5%BA%A6%E5%89%A7%E6%9C%AC" data-i18n="Weekly Playbook">周度剧本</a>
+          <a class="tag-chip" href="archive.html?kind=%E5%91%A8%E4%B8%AD%E6%80%BB%E7%BB%93" data-i18n="Midweek Recap">周中总结</a>
         </nav>
         <div class="article-grid">
           <article class="article-card">
@@ -714,7 +721,7 @@
           </article>
         </div>
         <div class="articles-more">
-          <a class="button secondary" href="archive.html">查看全部文章归档 &rarr;</a>
+          <a class="button secondary" href="archive.html" data-i18n-html="Browse Full Archive &amp;rarr;">查看全部文章归档 &rarr;</a>
         </div>
       </div>
     </section>
@@ -723,45 +730,45 @@
       <div class="section-inner">
         <div class="section-head">
           <span class="kicker">Track Record</span>
-          <h2 id="track-record-title">过往剧本验证精选</h2>
-          <p>周末写预测，周中做验证。每一条都链接到当时的原文，可以自己回去核对。</p>
+          <h2 id="track-record-title" data-i18n="Selected Call Reviews">过往剧本验证精选</h2>
+          <p data-i18n="Weekend playbooks reviewed midweek. Every call links back to the original archived post for independent verification.">周末写预测，周中做验证。每一条都链接到当时的原文，可以自己回去核对。</p>
         </div>
         <div class="record-grid">
           <article class="record-card">
-            <div class="record-top"><span class="record-badge">命中</span><span class="record-topic">央行 + 财报</span></div>
+            <div class="record-top"><span class="record-badge" data-i18n="Hit">命中</span><span class="record-topic" data-i18n="Central Bank + Earnings">央行 + 财报</span></div>
             <div class="record-step">
-              <span class="record-label">预测 · <a href="articles/2026-10-25-fomc-earnings-gap-up-fade.html"><time datetime="2026-10-25">10.25 周度剧本</time></a></span>
-              <p>“加拿大央行会公布加息还是不加息（我觉得加）”；微软、谷歌财报后“通常会涨一点点，然后就开始跌了”，整周“高开低走”。</p>
+              <span class="record-label" data-i18n-html="Call · &lt;a href=&quot;articles/2026-10-25-fomc-earnings-gap-up-fade.html&quot;&gt;&lt;time datetime=&quot;2026-10-25&quot;&gt;Oct 25 Weekly Playbook&lt;/time&gt;&lt;/a&gt;">预测 · <a href="articles/2026-10-25-fomc-earnings-gap-up-fade.html"><time datetime="2026-10-25">10.25 周度剧本</time></a></span>
+              <p data-i18n="Expected the Bank of Canada to hike rates, and noted MSFT/GOOGL typically pop briefly after earnings before fading — a classic gap-up-and-fade week.">“加拿大央行会公布加息还是不加息（我觉得加）”；微软、谷歌财报后“通常会涨一点点，然后就开始跌了”，整周“高开低走”。</p>
             </div>
             <div class="record-step verified">
-              <span class="record-label">验证 · <a href="articles/2026-10-28-midweek-rates-ai-earnings.html"><time datetime="2026-10-28">10.28 周中总结</time></a></span>
-              <p>加拿大央行加息至 2.50%；谷歌云收入增长 103%，但资本开支约 514 亿美元、自由现金流转负，盘后 QQQ 跌约 0.81%。</p>
+              <span class="record-label" data-i18n-html="Verified · &lt;a href=&quot;articles/2026-10-28-midweek-rates-ai-earnings.html&quot;&gt;&lt;time datetime=&quot;2026-10-28&quot;&gt;Oct 28 Midweek Recap&lt;/time&gt;&lt;/a&gt;">验证 · <a href="articles/2026-10-28-midweek-rates-ai-earnings.html"><time datetime="2026-10-28">10.28 周中总结</time></a></span>
+              <p data-i18n="BoC hiked to 2.50%. Google Cloud revenue grew 103%, yet CapEx hit ~$51.4B and free cash flow turned negative; QQQ slipped ~0.81% after hours.">加拿大央行加息至 2.50%；谷歌云收入增长 103%，但资本开支约 514 亿美元、自由现金流转负，盘后 QQQ 跌约 0.81%。</p>
             </div>
           </article>
           <article class="record-card">
-            <div class="record-top"><span class="record-badge">命中</span><span class="record-topic">宏观风险</span></div>
+            <div class="record-top"><span class="record-badge" data-i18n="Hit">命中</span><span class="record-topic" data-i18n="Macro Risk">宏观风险</span></div>
             <div class="record-step">
-              <span class="record-label">预测 · <a href="articles/2026-09-15-fed-48h-defense-guide.html"><time datetime="2026-09-15">09.15 Fed 48 小时攻防</time></a></span>
-              <p>“加息本身市场已经有心理准备”，真正要看 12 月是否继续加息；10 年期美债已触及 5.04%，鹰派剧本下将压制科技股估值，“决议公布前不要乱操作”。</p>
+              <span class="record-label" data-i18n-html="Call · &lt;a href=&quot;articles/2026-09-15-fed-48h-defense-guide.html&quot;&gt;&lt;time datetime=&quot;2026-09-15&quot;&gt;Sep 15 Fed 48h Playbook&lt;/time&gt;&lt;/a&gt;">预测 · <a href="articles/2026-09-15-fed-48h-defense-guide.html"><time datetime="2026-09-15">09.15 Fed 48 小时攻防</time></a></span>
+              <p data-i18n="Flagged that the hike itself was priced in, while December guidance mattered most. With 10Y already at 5.04%, warned a hawkish path would compress tech multiples — &quot;avoid reckless trades before the decision.&quot;">“加息本身市场已经有心理准备”，真正要看 12 月是否继续加息；10 年期美债已触及 5.04%，鹰派剧本下将压制科技股估值，“决议公布前不要乱操作”。</p>
             </div>
             <div class="record-step verified">
-              <span class="record-label">验证 · <a href="articles/2026-09-20-tech-rebound-gold-defense.html"><time datetime="2026-09-20">09.20 周度剧本</time></a></span>
-              <p>美联储加息 0.25%，10 年期美债突破 5% 且周五仍接近 5%，利率成为科技股无法忽视的估值压力。</p>
+              <span class="record-label" data-i18n-html="Verified · &lt;a href=&quot;articles/2026-09-20-tech-rebound-gold-defense.html&quot;&gt;&lt;time datetime=&quot;2026-09-20&quot;&gt;Sep 20 Weekly Playbook&lt;/time&gt;&lt;/a&gt;">验证 · <a href="articles/2026-09-20-tech-rebound-gold-defense.html"><time datetime="2026-09-20">09.20 周度剧本</time></a></span>
+              <p data-i18n="The Fed hiked 0.25%, 10Y Treasury yields broke above 5% and stayed near 5% into Friday, keeping valuation pressure squarely on tech stocks.">美联储加息 0.25%，10 年期美债突破 5% 且周五仍接近 5%，利率成为科技股无法忽视的估值压力。</p>
             </div>
           </article>
           <article class="record-card">
-            <div class="record-top"><span class="record-badge">命中</span><span class="record-topic">财报预期差</span></div>
+            <div class="record-top"><span class="record-badge" data-i18n="Hit">命中</span><span class="record-topic" data-i18n="Earnings Expectations">财报预期差</span></div>
             <div class="record-step">
-              <span class="record-label">预测 · <a href="articles/2026-10-11-cpi-earnings-week.html"><time datetime="2026-10-11">10.11 下周预测</time></a></span>
-              <p>“如果 10 年国债涨到 5.36%，即使下周很多科技公司的财报好看，也必跌”，提醒历史高点的股票不要追高。</p>
+              <span class="record-label" data-i18n-html="Call · &lt;a href=&quot;articles/2026-10-11-cpi-earnings-week.html&quot;&gt;&lt;time datetime=&quot;2026-10-11&quot;&gt;Oct 11 Weekly Forecast&lt;/time&gt;&lt;/a&gt;">预测 · <a href="articles/2026-10-11-cpi-earnings-week.html"><time datetime="2026-10-11">10.11 下周预测</time></a></span>
+              <p data-i18n="Warned that &quot;if 10Y yields reach 5.36%, even strong tech earnings won't save share prices,&quot; urging readers not to chase stocks at all-time highs.">“如果 10 年国债涨到 5.36%，即使下周很多科技公司的财报好看，也必跌”，提醒历史高点的股票不要追高。</p>
             </div>
             <div class="record-step verified">
-              <span class="record-label">验证 · <a href="articles/2026-10-14-cpi-ai-financing-selloff.html"><time datetime="2026-10-14">10.14 周中总结</time></a></span>
-              <p>ASML 营收 117 亿欧元、毛利率 57.5%，股价仍未大涨；CPI 引发 AI 融资担忧，SOXL 单日跌 13.35%。“成绩再好，股价不一定涨。”</p>
+              <span class="record-label" data-i18n-html="Verified · &lt;a href=&quot;articles/2026-10-14-cpi-ai-financing-selloff.html&quot;&gt;&lt;time datetime=&quot;2026-10-14&quot;&gt;Oct 14 Midweek Recap&lt;/time&gt;&lt;/a&gt;">验证 · <a href="articles/2026-10-14-cpi-ai-financing-selloff.html"><time datetime="2026-10-14">10.14 周中总结</time></a></span>
+              <p data-i18n="ASML posted €11.7B revenue and 57.5% gross margin yet failed to rally; CPI triggered AI financing concerns and SOXL fell 13.35% in a single day.">ASML 营收 117 亿欧元、毛利率 57.5%，股价仍未大涨；CPI 引发 AI 融资担忧，SOXL 单日跌 13.35%。“成绩再好，股价不一定涨。”</p>
             </div>
           </article>
         </div>
-        <p class="record-note">也有看错的时候：10.11 那期整体偏乐观，结果当周大跌。完整记录都在 <a href="archive.html">文章归档</a>，不挑着保留。</p>
+        <p class="record-note" data-i18n-html="Misses stay online too: the Oct 11 note leaned too optimistic overall, and the market sold off that week. Every issue remains intact in the &lt;a href=&quot;archive.html&quot;&gt;Article Archive&lt;/a&gt; — no cherry-picking.">也有看错的时候：10.11 那期整体偏乐观，结果当周大跌。完整记录都在 <a href="archive.html">文章归档</a>，不挑着保留。</p>
       </div>
     </section>
 
@@ -769,37 +776,37 @@
       <div class="section-inner sync-layout">
         <div class="sync-copy">
           <span class="kicker">Subscribe</span>
-          <h2>不错过下一期美股剧本</h2>
-          <p>
+          <h2 data-i18n="Never Miss Next Week's Playbook">不错过下一期美股剧本</h2>
+          <p data-i18n="WeChat Official Account 「东左耳清濛」 publishes first: weekend outlooks and midweek recaps. Scan the QR code for instant alerts; this site serves as the permanent searchable archive and watchlist tracker.">
             公众号「东左耳清濛」是首发渠道：周末发布下周展望，周中发布复盘。扫码关注即可第一时间收到推送，网站负责长期归档、标签和股票池追踪。
           </p>
           <ul class="value-list">
-            <li><strong>下周展望</strong><span>每周末：关键事件、个股支撑压力位</span></li>
-            <li><strong>周中总结</strong><span>每周三前后：验证预测、调整计划</span></li>
-            <li><strong>完全免费</strong><span>不荐股、不收费，只分享观察与思路</span></li>
+            <li><strong data-i18n="Weekly Outlook">下周展望</strong><span data-i18n="Weekends: macro catalysts &amp; key stock levels">每周末：关键事件、个股支撑压力位</span></li>
+            <li><strong data-i18n="Midweek Recap">周中总结</strong><span data-i18n="Around Wednesdays: review calls &amp; adjust plans">每周三前后：验证预测、调整计划</span></li>
+            <li><strong data-i18n="100% Free">完全免费</strong><span data-i18n="No stock tips or paid groups — just research notes">不荐股、不收费，只分享观察与思路</span></li>
           </ul>
           <div class="sync-highlight">
-            <h3>最新同步</h3>
-            <p>2026-12-07：美股23小时交易来了！AI集体大跌，本周三是最后一杀，还是更大风暴的开始？你想想？</p>
+            <h3 data-i18n="Latest Sync">最新同步</h3>
+            <p data-i18n="2026-12-07: 23-Hour US Trading Begins! AI Selloff — Final Flush on Wednesday or Start of a Bigger Storm?">2026-12-07：美股23小时交易来了！AI集体大跌，本周三是最后一杀，还是更大风暴的开始？你想想？</p>
             <div class="sync-actions">
-              <a class="button primary" href="articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html">阅读网页版本</a>
-              <a class="button secondary" href="https://mp.weixin.qq.com/s/vddXKVv2KJEfPckHMzUMJQ" target="_blank" rel="noopener">打开公众号原文</a>
+              <a class="button primary" href="articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html" data-i18n="Read Web Version">阅读网页版本</a>
+              <a class="button secondary" href="https://mp.weixin.qq.com/s/vddXKVv2KJEfPckHMzUMJQ" target="_blank" rel="noopener" data-i18n="Open WeChat Post">打开公众号原文</a>
             </div>
           </div>
         </div>
         <aside class="newsletter" id="contact">
           <div class="wechat-qr-block">
-            <strong>扫码关注公众号：东左耳清濛</strong>
-            <img src="qrcode.jpg" alt="东左耳清濛公众号二维码" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.wechat-qr-block').classList.add('missing')" />
+            <strong data-i18n="Scan to follow WeChat: 东左耳清濛">扫码关注公众号：东左耳清濛</strong>
+            <img src="qrcode.jpg" alt="东左耳清濛公众号二维码" data-i18n-alt="WeChat Official Account QR code for 东左耳清濛" width="258" height="258" loading="lazy" decoding="async" onerror="this.closest('.wechat-qr-block').classList.add('missing')" />
           </div>
-          <h3>留言与联系</h3>
-          <p>想看某家公司、财报或行业线，可以直接留言。我会优先整理成文章或复盘。</p>
+          <h3 data-i18n="Message &amp; Contact">留言与联系</h3>
+          <p data-i18n="Want a note on a specific company, earnings report, or sector? Leave a message and I'll prioritize it in upcoming recaps.">想看某家公司、财报或行业线，可以直接留言。我会优先整理成文章或复盘。</p>
           <form id="contact-form" action="https://formspree.io/f/xwpbgzna" method="POST" aria-describedby="contact-status">
-            <label for="contact-email">你的邮箱</label>
+            <label for="contact-email" data-i18n="Your Email">你的邮箱</label>
             <input id="contact-email" type="email" name="email" placeholder="name@example.com" autocomplete="email" maxlength="254" required />
-            <label for="contact-message">留言内容</label>
-            <textarea id="contact-message" name="message" placeholder="例如 NVDA 财报、软件股估值、周末复盘" minlength="10" maxlength="2000" required></textarea>
-            <button class="button primary" type="submit">发送留言</button>
+            <label for="contact-message" data-i18n="Message">留言内容</label>
+            <textarea id="contact-message" name="message" placeholder="例如 NVDA 财报、软件股估值、周末复盘" data-i18n-placeholder="e.g. NVDA earnings, software valuations, weekend recap" minlength="10" maxlength="2000" required></textarea>
+            <button class="button primary" type="submit" data-i18n="Send Message">发送留言</button>
             <p id="contact-status" class="contact-status" data-contact-status role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </aside>
@@ -810,49 +817,49 @@
       <div class="section-inner">
         <div>
           <span class="kicker">Market Dashboard</span>
-          <h2>数据看板</h2>
+          <h2 data-i18n="Market Dashboard">数据看板</h2>
         </div>
-        <p>写文章前我会先看的几块屏：宏观风险、事件日历、观察列表、期权活动和跨资产价格。选择一块屏，专注看清当前变量。</p>
+        <p data-i18n="The screens I check before writing every issue: macro risk, event calendar, watchlist quotes, options activity, and cross-asset prices. Pick a panel to focus.">写文章前我会先看的几块屏：宏观风险、事件日历、观察列表、期权活动和跨资产价格。选择一块屏，专注看清当前变量。</p>
       </div>
     </div>
 
     <div class="dashboard-tabs-wrap">
-      <div class="dashboard-tabs" role="tablist" aria-label="选择数据看板">
-        <button class="dashboard-tab" id="tab-risk-radar" type="button" role="tab" aria-selected="true" aria-controls="risk-radar" data-panel="risk-radar">风险雷达</button>
-        <button class="dashboard-tab" id="tab-event-calendar" type="button" role="tab" aria-selected="false" aria-controls="event-calendar" data-panel="event-calendar" tabindex="-1">事件日历</button>
-        <button class="dashboard-tab" id="tab-stocks" type="button" role="tab" aria-selected="false" aria-controls="stocks" data-panel="stocks" tabindex="-1">股票数据</button>
-        <button class="dashboard-tab" id="tab-options-flow" type="button" role="tab" aria-selected="false" aria-controls="options-flow" data-panel="options-flow" tabindex="-1">期权活动</button>
-        <button class="dashboard-tab" id="tab-bitcoin" type="button" role="tab" aria-selected="false" aria-controls="bitcoin" data-panel="bitcoin" tabindex="-1">跨资产</button>
+      <div class="dashboard-tabs" role="tablist" aria-label="选择数据看板" data-i18n-aria="Select dashboard panel">
+        <button class="dashboard-tab" id="tab-risk-radar" type="button" role="tab" aria-selected="true" aria-controls="risk-radar" data-panel="risk-radar" data-i18n="Risk Radar">风险雷达</button>
+        <button class="dashboard-tab" id="tab-event-calendar" type="button" role="tab" aria-selected="false" aria-controls="event-calendar" data-panel="event-calendar" tabindex="-1" data-i18n="Calendar">事件日历</button>
+        <button class="dashboard-tab" id="tab-stocks" type="button" role="tab" aria-selected="false" aria-controls="stocks" data-panel="stocks" tabindex="-1" data-i18n="Stocks">股票数据</button>
+        <button class="dashboard-tab" id="tab-options-flow" type="button" role="tab" aria-selected="false" aria-controls="options-flow" data-panel="options-flow" tabindex="-1" data-i18n="Options Flow">期权活动</button>
+        <button class="dashboard-tab" id="tab-bitcoin" type="button" role="tab" aria-selected="false" aria-controls="bitcoin" data-panel="bitcoin" tabindex="-1" data-i18n="Cross-Asset">跨资产</button>
       </div>
     </div>
 
     <section class="section" id="risk-radar" data-dashboard-panel role="tabpanel" aria-labelledby="tab-risk-radar">
       <div class="section-inner">
         <div class="section-head">
-          <h2>风险雷达</h2>
-          <p>把 VIX、10年期美债、美元指数、油价和黄金放在同一屏，用来判断 AI 硬件和成长股的外部压力。</p>
+          <h2 data-i18n="Risk Radar">风险雷达</h2>
+          <p data-i18n="VIX, 10Y Treasury yield, DXY, WTI crude, and gold on one screen to gauge external pressure on AI hardware and growth equities.">把 VIX、10年期美债、美元指数、油价和黄金放在同一屏，用来判断 AI 硬件和成长股的外部压力。</p>
         </div>
         <div class="risk-radar">
                   <div class="risk-radar-head">
                     <div>
-                      <strong>宏观压力面板</strong>
-                      <p>VIX 看波动，10Y 看估值压力，DXY 看美元流动性，WTI 和 Gold 看通胀与避险。</p>
+                      <strong data-i18n="Macro Pressure Panel">宏观压力面板</strong>
+                      <p data-i18n="VIX tracks volatility, 10Y tracks valuation pressure, DXY tracks dollar liquidity, WTI &amp; Gold track inflation and hedging flows.">VIX 看波动，10Y 看估值压力，DXY 看美元流动性，WTI 和 Gold 看通胀与避险。</p>
                     </div>
                     <div class="risk-radar-status">
-                      <div id="risk-updated">等待风险数据</div>
+                      <div id="risk-updated" data-i18n="Awaiting risk data">等待风险数据</div>
                       <div id="risk-source">Live quote endpoint</div>
                     </div>
                   </div>
                   <div class="risk-summary" aria-live="polite">
                     <div>
-                      <strong id="risk-summary-title">等待风险雷达判断</strong>
-                      <span id="risk-summary-detail">VIX、10Y、DXY、WTI、GOLD 加载后自动生成。</span>
+                      <strong id="risk-summary-title" data-i18n="Waiting for risk radar signal">等待风险雷达判断</strong>
+                      <span id="risk-summary-detail" data-i18n="Generated automatically once VIX, 10Y, DXY, WTI, and GOLD load.">VIX、10Y、DXY、WTI、GOLD 加载后自动生成。</span>
                     </div>
                     <span class="risk-badge" id="risk-summary-badge">Loading</span>
                   </div>
           
                   <!-- SVG Radar Visualization -->
-                  <div class="radar-wrapper" id="radar-wrapper" role="img" aria-label="宏观风险雷达扫描图">
+                  <div class="radar-wrapper" id="radar-wrapper" role="img" aria-label="宏观风险雷达扫描图" data-i18n-aria="Macro risk radar visualization">
                     <svg id="radar-svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
                       <defs>
                         <!-- Radar sweep gradient -->
@@ -928,7 +935,7 @@
                   <!-- Keep cards as detailed view (collapsible) -->
                   <details class="risk-cards-detail" id="risk-cards-detail">
                     <summary class="risk-cards-toggle">
-                      <span>展开详细数值卡片</span>
+                      <span data-i18n="Show Detailed Metric Cards">展开详细数值卡片</span>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="6 9 12 15 18 9"></polyline>
                       </svg>
@@ -939,9 +946,9 @@
                           <strong>Loading</strong>
                           <span>Risk</span>
                         </div>
-                        <p class="risk-name">正在加载风险雷达...</p>
+                        <p class="risk-name" data-i18n="Loading risk radar...">正在加载风险雷达...</p>
                         <div class="risk-value">--</div>
-                        <div class="risk-change flat">等待更新</div>
+                        <div class="risk-change flat" data-i18n="Waiting for update">等待更新</div>
                       </article>
                     </div>
                   </details>
@@ -952,32 +959,32 @@
     <section class="section alt" id="event-calendar" data-dashboard-panel role="tabpanel" aria-labelledby="tab-event-calendar">
       <div class="section-inner">
         <div class="section-head">
-          <h2>财报与宏观日历</h2>
-          <p>把会影响美股定价的财报、通胀、就业和 Fed 事件放在同一张清单里，写文章前先看事件风险。</p>
+          <h2 data-i18n="Earnings &amp; Macro Calendar">财报与宏观日历</h2>
+          <p data-i18n="Earnings, inflation, jobs, and Fed events that move US equities — tracked on one checklist before writing each issue.">把会影响美股定价的财报、通胀、就业和 Fed 事件放在同一张清单里，写文章前先看事件风险。</p>
         </div>
         <div class="calendar-board">
           <div class="calendar-head">
             <div>
-              <strong>12/07 - 12/17 23 小时交易、FOMC 议息、CPI、NVDA 10-Q 与解禁周</strong>
-              <p>周一启动 23 小时交易，周二 SPCX 巨额解禁，周三迎 FOMC、NVDA 10-Q 补交与 AVGO/ADBE 财报，周四 CPI 与台积电营收，周五拨款到期，下周四 MU 财报。时间均为美东时间（ET）。<a href="articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html#event-sources">查看日程详情</a></p>
+              <strong data-i18n="12/07 – 12/17 · 23H Trading, FOMC, CPI, NVDA 10-Q &amp; Lockup Week">12/07 - 12/17 23 小时交易、FOMC 议息、CPI、NVDA 10-Q 与解禁周</strong>
+              <p data-i18n-html="Mon: 23-hour trading begins; Tue: SPCX lockup expiration; Wed: FOMC, NVDA 10-Q window &amp; AVGO/ADBE earnings; Thu: CPI &amp; TSMC revenue; Fri: US funding deadline; next Thu: MU earnings. All times ET. &lt;a href=&quot;articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html#event-sources&quot;&gt;View full schedule&lt;/a&gt;">周一启动 23 小时交易，周二 SPCX 巨额解禁，周三迎 FOMC、NVDA 10-Q 补交与 AVGO/ADBE 财报，周四 CPI 与台积电营收，周五拨款到期，下周四 MU 财报。时间均为美东时间（ET）。<a href="articles/2026-12-07-23h-trading-fomc-nvda-10q-week.html#event-sources">查看日程详情</a></p>
             </div>
-            <div class="calendar-status" id="calendar-status">等待日历渲染</div>
+            <div class="calendar-status" id="calendar-status" data-i18n="Rendering calendar...">等待日历渲染</div>
           </div>
-          <div class="calendar-focus-grid" aria-label="本周三大观察重点">
+          <div class="calendar-focus-grid" aria-label="本周三大观察重点" data-i18n-aria="Three key focus gates this week">
                       <div class="calendar-focus-card">
                         <span>Macro Gate</span>
                         <strong>12/09 FOMC / 12/10 CPI</strong>
-                        <p>周三 14:00 议息与 14:30 记者会看 2027 年加息路径；周四 08:30 CPI 预期总体 3.7%、核心 2.9%。</p>
+                        <p data-i18n="Wed 14:00 decision &amp; 14:30 presser focus on the 2027 rate path; Thu 08:30 CPI expected at 3.7% headline, 2.9% core.">周三 14:00 议息与 14:30 记者会看 2027 年加息路径；周四 08:30 CPI 预期总体 3.7%、核心 2.9%。</p>
                       </div>
                       <div class="calendar-focus-card">
                         <span>AI &amp; Earnings Gate</span>
-                        <strong>12/09 NVDA 10-Q / AVGO 财报</strong>
-                        <p>周三看 NVDA 季报能否如期补交，盘后 AVGO 看 ASIC、网络芯片与指引；周四台积电月度营收。</p>
+                        <strong data-i18n="12/09 NVDA 10-Q / AVGO Earnings">12/09 NVDA 10-Q / AVGO 财报</strong>
+                        <p data-i18n="Wed: watch if NVDA files its delayed 10-Q on time, plus AVGO's ASIC/networking &amp; guidance after close; Thu: TSMC monthly revenue.">周三看 NVDA 季报能否如期补交，盘后 AVGO 看 ASIC、网络芯片与指引；周四台积电月度营收。</p>
                       </div>
                       <div class="calendar-focus-card">
                         <span>Liquidity Gate</span>
-                        <strong>12/07 23H / 12/08 SPCX 解禁</strong>
-                        <p>23 小时交易留意夜盘假突破；周二盘后 SPCX 最多约 7.976 亿股解禁，周五关注政府拨款到期。</p>
+                        <strong data-i18n="12/07 23H / 12/08 SPCX Lockup">12/07 23H / 12/08 SPCX 解禁</strong>
+                        <p data-i18n="Watch overnight false breakouts under 23H trading; Tue post-close SPCX lockup (~797.6M shares max); Fri US funding deadline.">23 小时交易留意夜盘假突破；周二盘后 SPCX 最多约 7.976 亿股解禁，周五关注政府拨款到期。</p>
                       </div>
                     </div>
                     <div class="calendar-radar-wrapper">
@@ -1028,19 +1035,19 @@
     <section class="section alt" id="stocks" data-dashboard-panel role="tabpanel" aria-labelledby="tab-stocks">
       <div class="section-inner">
         <div class="section-head">
-          <h2>每日美股数据</h2>
-          <p>每天美股收盘后自动更新一组常看的指数、ETF 和主流个股，方便写文章和做视频复盘时快速引用。</p>
+          <h2 data-i18n="Daily US Market Data">每日美股数据</h2>
+          <p data-i18n="Core indices, ETFs, and flagship equities updated automatically after the close — ready for quick reference during recaps.">每天美股收盘后自动更新一组常看的指数、ETF 和主流个股，方便写文章和做视频复盘时快速引用。</p>
         </div>
         <div class="stock-board">
           <div class="stock-toolbar">
             <div>
-              <strong>观察列表</strong>
-              <p>默认覆盖 SPX、SPY、QQQ、SPCX、MU、NVDA、AAPL、MSFT、GOOGL、AMZN、META、TSLA、AMD、AVGO、PLTR、TSM。</p>
+              <strong data-i18n="Watchlist">观察列表</strong>
+              <p data-i18n="Covers SPX, SPY, QQQ, SPCX, MU, NVDA, AAPL, MSFT, GOOGL, AMZN, META, TSLA, AMD, AVGO, PLTR, and TSM.">默认覆盖 SPX、SPY、QQQ、SPCX、MU、NVDA、AAPL、MSFT、GOOGL、AMZN、META、TSLA、AMD、AVGO、PLTR、TSM。</p>
             </div>
             <div class="stock-status">
-              <div id="stocks-updated">等待数据更新</div>
+              <div id="stocks-updated" data-i18n="Waiting for data update">等待数据更新</div>
               <div id="stocks-source">data/stocks.json</div>
-              <div id="stocks-live-status" class="stock-live-status">实时刷新待配置</div>
+              <div id="stocks-live-status" class="stock-live-status" data-i18n="Live refresh pending">实时刷新待配置</div>
             </div>
           </div>
           <div class="stock-grid" id="stock-grid" aria-live="polite">
@@ -1049,9 +1056,9 @@
                 <strong>Loading</strong>
                 <span>Daily</span>
               </div>
-              <p class="stock-name">正在加载美股数据...</p>
+              <p class="stock-name" data-i18n="Loading US stock data...">正在加载美股数据...</p>
               <div class="stock-price">--</div>
-              <div class="stock-change flat">等待更新</div>
+              <div class="stock-change flat" data-i18n="Waiting for update">等待更新</div>
             </article>
           </div>
         </div>
@@ -1061,22 +1068,22 @@
     <section class="section" id="options-flow" data-dashboard-panel role="tabpanel" aria-labelledby="tab-options-flow">
       <div class="section-inner">
         <div class="section-head">
-          <h2>关注股票期权活动雷达</h2>
-          <p>先找 Call 活跃且成交异常的候选，再结合股价趋势和基本面确认。雷达只决定观察顺序，不直接决定买入。</p>
+          <h2 data-i18n="Watchlist Options Activity Radar">关注股票期权活动雷达</h2>
+          <p data-i18n="Spot names with active Calls and unusual volume first, then verify with price trend and fundamentals. Sets watch priority, not buy signals.">先找 Call 活跃且成交异常的候选，再结合股价趋势和基本面确认。雷达只决定观察顺序，不直接决定买入。</p>
         </div>
         <div class="flow-board">
           <div class="flow-toolbar">
             <div>
-              <strong>今日优先观察榜</strong>
-              <p id="flow-source-note">延迟期权统计不识别主动买卖，Call 成交多也可能来自卖出 Call。</p>
+              <strong data-i18n="Today's Priority Watch">今日优先观察榜</strong>
+              <p id="flow-source-note" data-i18n="Delayed options stats do not identify aggressor side; heavy Call volume may include Call selling.">延迟期权统计不识别主动买卖，Call 成交多也可能来自卖出 Call。</p>
             </div>
-            <div class="flow-status" id="flow-status">等待最新期权数据</div>
+            <div class="flow-status" id="flow-status" data-i18n="Waiting for latest options data">等待最新期权数据</div>
           </div>
           <div class="flow-kpis" id="flow-kpis">
-                      <div class="flow-kpi"><span>优先观察</span><strong>--</strong></div>
-                      <div class="flow-kpi"><span>Call 偏强</span><strong>--</strong></div>
-                      <div class="flow-kpi"><span>Put 偏强</span><strong>--</strong></div>
-                      <div class="flow-kpi"><span>整体 Call / Put</span><strong>--</strong></div>
+                      <div class="flow-kpi"><span data-i18n="Priority Watch">优先观察</span><strong>--</strong></div>
+                      <div class="flow-kpi"><span data-i18n="Call Skew">Call 偏强</span><strong>--</strong></div>
+                      <div class="flow-kpi"><span data-i18n="Put Skew">Put 偏强</span><strong>--</strong></div>
+                      <div class="flow-kpi"><span data-i18n="Total Call / Put">整体 Call / Put</span><strong>--</strong></div>
                     </div>
                     <div class="flow-radar-wrapper">
                                           <svg id="flow-radar-svg" viewBox="0 0 400 400" aria-hidden="true">
@@ -1127,11 +1134,11 @@
                                         </div>
                                         <div id="flow-radar-legend" class="flow-radar-legend"></div>
                     <div class="flow-rule">
-            <strong>判断顺序</strong>
-            <span>Call 偏强 + 异常活跃 = 优先观察；Put 偏强 = 风险提醒；方向均衡 = 等待确认。</span>
+            <strong data-i18n="Screening Rule">判断顺序</strong>
+            <span data-i18n="Call skew + unusual volume = Priority Watch; Put skew = Risk Alert; Balanced = Wait for Confirmation.">Call 偏强 + 异常活跃 = 优先观察；Put 偏强 = 风险提醒；方向均衡 = 等待确认。</span>
           </div>
           <div class="flow-watchlist" id="flow-watchlist" aria-live="polite">
-            <div class="flow-empty">正在加载期权活动...</div>
+            <div class="flow-empty" data-i18n="Loading options activity...">正在加载期权活动...</div>
           </div>
         </div>
       </div>
@@ -1168,13 +1175,13 @@
       <div class="section-inner crypto-wrap">
         <div class="crypto-copy">
           <p class="eyebrow" style="color: var(--gold);">Crypto Data</p>
-          <h2>比特币数据</h2>
+          <h2 data-i18n="Crypto Prices">比特币数据</h2>
           <!-- <p>保留原页面的 CoinGecko 数据接口，继续显示 BTC 和 ETH 的 CAD 报价，作为跨资产风险偏好的参考。</p> -->
         </div>
         <div class="crypto-box">
           <small>CRYPTO LIVE PRICE</small>
-          <div id="crypto-prices">正在加载加密货币价格...</div>
-          <p class="disclaimer">内容仅用于学习和记录，不构成投资建议。</p>
+          <div id="crypto-prices" data-i18n="Loading crypto prices...">正在加载加密货币价格...</div>
+          <p class="disclaimer" data-i18n="For educational and archival purposes only — not investment advice.">内容仅用于学习和记录，不构成投资建议。</p>
         </div>
       </div>
     </section>
@@ -1183,50 +1190,50 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>Lemon 美股手记</strong><br />
-        <span>公众号「东左耳清濛」主理人 Lemon 清濛 的美股交易笔记。</span>
+        <strong data-i18n="Lemon Market Notes">Lemon 美股手记</strong><br />
+        <span data-i18n="US equity notes by Lemon (清濛), author of WeChat 「东左耳清濛」.">公众号「东左耳清濛」主理人 Lemon 清濛 的美股交易笔记。</span>
       </div>
-      <div class="footer-local" aria-label="来自多伦多">
+      <div class="footer-local" aria-label="来自多伦多" data-i18n-aria="From Toronto">
         <span class="footer-local-label">From Toronto</span>
         <div class="local-item" aria-live="polite">
-          <span>天气</span>
-          <strong id="weather-current">加载中</strong>
+          <span data-i18n="Weather">天气</span>
+          <strong id="weather-current" data-i18n="Loading">加载中</strong>
           <em id="weather-detail">Open-Meteo</em>
         </div>
         <div class="local-item" aria-live="polite">
           <span>USD / CAD</span>
-          <strong id="usd-cad-rate">加载中</strong>
+          <strong id="usd-cad-rate" data-i18n="Loading">加载中</strong>
           <em id="usd-cad-detail">1 USD = ? CAD</em>
         </div>
         <div class="local-item" aria-live="polite">
           <span>CAD / CNY</span>
-          <strong id="cad-cny-rate">加载中</strong>
+          <strong id="cad-cny-rate" data-i18n="Loading">加载中</strong>
           <em id="cny-cad-detail">1 CAD = ? CNY</em>
         </div>
       </div>
       <div class="visitor-counter" aria-live="polite">
-        <span>访问量 <strong id="page-view-count">--</strong></span>
-        <span>访客 <strong id="visitor-count">--</strong></span>
+        <span><i style="font-style:normal" data-i18n="Views">访问量</i> <strong id="page-view-count">--</strong></span>
+        <span><i style="font-style:normal" data-i18n="Visitors">访客</i> <strong id="visitor-count">--</strong></span>
         <span id="visitor-counter-status">统计待配置</span>
       </div>
       <div class="footer-links">
-        <a href="archive.html">文章归档</a>
-        <a href="about.html">关于与免责声明</a>
-        <a href="feed.xml">RSS 订阅</a>
+        <a href="archive.html" data-i18n="Archive">文章归档</a>
+        <a href="about.html" data-i18n="About &amp; Disclaimer">关于与免责声明</a>
+        <a href="feed.xml" data-i18n="RSS Feed">RSS 订阅</a>
         <a href="https://discord.com/channels/@me" target="_blank" rel="noopener">Discord: lemon_cc_lol</a>
         <a href="mailto:charlesdataaws@gmail.com">Email</a>
       </div>
     </div>
-    <p class="footer-disclaimer">本站内容仅为个人市场观察与学习记录，不构成任何投资建议。投资有风险，决策需独立。</p>
+    <p class="footer-disclaimer" data-i18n="All content on this site is for personal market observation and study only and does not constitute investment advice. Investing carries risk; please make independent decisions.">本站内容仅为个人市场观察与学习记录，不构成任何投资建议。投资有风险，决策需独立。</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="site-config.js?v=20261130a"></script>
-  <script src="market-calendar.js"></script>
-  <script src="app.js?v=20261130b"></script>
-  <script src="contact-form.js?v=20261130d" defer></script>
-  <script src="home.js?v=20261130d" defer></script>
-  <script src="market-clock.js?v=20261124c" defer></script>
+  <script src="market-calendar.js?v=20261207b"></script>
+  <script src="app.js?v=20261207b"></script>
+  <script src="contact-form.js?v=20261207b" defer></script>
+  <script src="home.js?v=20261207b" defer></script>
+  <script src="market-clock.js?v=20261207b" defer></script>
 </body>
 </html>

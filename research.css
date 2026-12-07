@@ -125,7 +125,7 @@ input::placeholder {
   margin: 0 auto;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 14px;
 }
 
 .brand {
@@ -166,9 +166,15 @@ input::placeholder {
 
 .research-header nav {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: 4px;
   font-size: 0.84rem;
+}
+
+.research-header .lang-switch {
+  padding: 3px;
+  border-radius: 999px;
 }
 
 .research-header nav a {
@@ -733,8 +739,23 @@ label {
     height: 40px;
   }
 
+  .research-header .lang-switch {
+    order: 2;
+    margin-left: auto;
+    height: 34px;
+    font-size: 0.68rem;
+  }
+
+  .research-header .lang-switch .lang-opt {
+    min-width: 24px;
+    height: 26px;
+    padding: 0 6px;
+  }
+
   .research-header nav {
+    order: 3;
     width: 100%;
+    margin-left: 0;
     gap: 4px;
     overflow-x: auto;
     padding-bottom: 2px;

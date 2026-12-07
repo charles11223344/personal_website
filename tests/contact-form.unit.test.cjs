@@ -302,3 +302,35 @@ test("a timed-out request aborts and restores the complete form", async () => {
   assert.equal(fixture.message.disabled, false);
   assert.equal(fixture.button.disabled, false);
 });
+
+test("uses English status messages and restores translated submit label when LemonI18n is in English mode", async () => {
+  const fixture = createFixture();
+  fixture.button.textContent = "Send Message";
+  fixture.button.dataset = { i18n: "Send Message", i18nZh: "发送留言" };
+  let english = true;
+  const previousI18n = globalThis.LemonI18n;
+  globalThis.LemonI18n = { isEn: () => english };
+  try {
+    const gate = deferred();
+    const controller = createContactFormController({
+      form: fixture.form,
+      fetchImpl: () => gate.promise,
+      createFormData: fakeFormData,
+    });
+    const pending = controller.submit(submitEvent());
+    assert.equal(fixture.button.textContent, "Sending…");
+    assert.match(fixture.status.textContent, /Sending your message/);
+    gate.resolve({ ok: true });
+    await pending;
+    assert.match(fixture.status.textContent, /Message sent/);
+    assert.equal(fixture.button.textContent, "Send Message");
+
+    english = false;
+    const second = controller.submit(submitEvent());
+    await second;
+    assert.equal(fixture.button.textContent, "发送留言");
+  } finally {
+    if (previousI18n === undefined) delete globalThis.LemonI18n;
+    else globalThis.LemonI18n = previousI18n;
+  }
+});

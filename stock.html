@@ -22,37 +22,39 @@
   <meta name="twitter:image" content="https://lemonhouse.app/market-vlog-hero.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"股票专题 | Lemon 美股手记","url":"https://lemonhouse.app/stock.html","inLanguage":"zh-CN","description":"美股重点标的的历史文章、原文技术位、最新报价与事件日历。"}</script>
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="assets/lemon-core.css?v=20261130c" />
-  <link rel="stylesheet" href="research.css?v=20261130c" />
+  <link rel="stylesheet" href="assets/lemon-core.css?v=20261207b" />
+  <link rel="stylesheet" href="research.css?v=20261207b" />
+  <script src="i18n.js?v=20261207b"></script>
   <script src="site-config.js" defer></script>
-  <script src="market-calendar.js" defer></script>
-  <script src="research.js" defer></script>
+  <script src="market-calendar.js?v=20261207b" defer></script>
+  <script src="research.js?v=20261207b" defer></script>
 </head>
 <body class="research-page" data-page="stock">
-  <a class="skip-link" href="#main">跳到正文</a>
+  <a class="skip-link" href="#main" data-i18n="Skip to content">跳到正文</a>
   <header class="research-header">
     <div class="header-inner">
-      <a class="brand" href="/"><img src="lemon-logo.webp" alt="" width="38" height="38" /><span>Lemon <strong>美股手记</strong></span></a>
-      <nav aria-label="主导航"><a href="/">市场看板</a><a href="archive.html">文章归档</a><a href="stock.html?symbol=NVDA" aria-current="page">股票专题</a><a href="about.html">关于本站</a></nav>
+      <a class="brand" href="/"><img src="lemon-logo.webp" alt="" width="38" height="38" /><span>Lemon <strong data-i18n="Market Notes">美股手记</strong></span></a>
+      <nav aria-label="主导航" data-i18n-aria="Primary navigation"><a href="/" data-i18n="Dashboard">市场看板</a><a href="archive.html" data-i18n="Archive">文章归档</a><a href="stock.html?symbol=NVDA" aria-current="page" data-i18n="Stocks">股票专题</a><a href="about.html" data-i18n="About">关于本站</a></nav>
+      <button class="lang-switch" type="button" data-lang-toggle aria-label="Switch language to English" title="Switch language to English" aria-pressed="false"><span class="lang-opt is-active" data-lang-opt="zh">中</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
     </div>
   </header>
   <main id="main" class="research-main">
-    <div class="page-heading"><div><p class="eyebrow">LEMON / STOCK RESEARCH</p><h1>股票专题</h1></div><label class="stock-picker" for="stock-picker">研究标的<select id="stock-picker" disabled><option>正在加载...</option></select></label></div>
-    <div id="page-status" class="page-status" role="status">正在整理研究记录...</div>
+    <div class="page-heading"><div><p class="eyebrow">LEMON / STOCK RESEARCH</p><h1 data-i18n="Stock Research">股票专题</h1></div><label class="stock-picker" for="stock-picker"><span data-i18n="Select Ticker">研究标的</span><select id="stock-picker" disabled><option data-i18n="Loading...">正在加载...</option></select></label></div>
+    <div id="page-status" class="page-status" role="status" data-i18n="Loading research records...">正在整理研究记录...</div>
     <div id="stock-content" hidden>
-      <div class="featured-symbols" id="featured-symbols" aria-label="常看标的"></div>
+      <div class="featured-symbols" id="featured-symbols" aria-label="常看标的" data-i18n-aria="Featured tickers"></div>
       <section class="stock-overview" aria-labelledby="stock-title">
-        <div><p id="stock-kind" class="eyebrow"></p><h2 id="stock-title"></h2><p id="stock-name" class="muted"></p><a id="all-articles-link">相关完整归档</a></div>
-        <div class="quote-block"><div class="quote-heading"><span id="quote-session">行情</span><button id="refresh-quote" class="icon-button" type="button" aria-label="刷新报价" title="刷新报价"><img src="assets/refresh-cw.svg" alt="" width="19" height="19" /></button></div><p id="quote-price" class="quote-price">--</p><p id="quote-change">--</p><p id="quote-time" class="small muted">报价时间 --</p><p id="quote-status" class="small muted" role="status"></p></div>
+        <div><p id="stock-kind" class="eyebrow"></p><h2 id="stock-title"></h2><p id="stock-name" class="muted"></p><a id="all-articles-link" data-i18n="View related archive">相关完整归档</a></div>
+        <div class="quote-block"><div class="quote-heading"><span id="quote-session" data-i18n="Quote">行情</span><button id="refresh-quote" class="icon-button" type="button" aria-label="刷新报价" data-i18n-aria="Refresh quote" title="刷新报价" data-i18n-title="Refresh quote"><img src="assets/refresh-cw.svg" alt="" width="19" height="19" /></button></div><p id="quote-price" class="quote-price">--</p><p id="quote-change">--</p><p id="quote-time" class="small muted">报价时间 --</p><p id="quote-status" class="small muted" role="status"></p></div>
       </section>
       <div class="research-columns">
-        <section class="research-section" aria-labelledby="levels-title"><div class="section-title"><h2 id="levels-title">最近记录的技术位</h2><span class="small muted">历史原文</span></div><div id="stock-levels"></div><p class="caution small">原文观点有时效性，不是当前报价或自动买卖信号。</p></section>
-        <section class="research-section" aria-labelledby="events-title"><div class="section-title"><h2 id="events-title">事件日历</h2><a class="small" href="/#event-calendar">全部事件</a></div><div id="stock-events"></div><p class="small muted">美东日期与时间；沿用首页维护的日历，以最终公告为准。</p></section>
+        <section class="research-section" aria-labelledby="levels-title"><div class="section-title"><h2 id="levels-title" data-i18n="Latest Recorded Levels">最近记录的技术位</h2><span class="small muted" data-i18n="Archived table">历史原文</span></div><div id="stock-levels"></div><p class="caution small" data-i18n="Archived notes are time-sensitive and are not live quotes or trade signals.">原文观点有时效性，不是当前报价或自动买卖信号。</p></section>
+        <section class="research-section" aria-labelledby="events-title"><div class="section-title"><h2 id="events-title" data-i18n="Event Calendar">事件日历</h2><a class="small" href="/#event-calendar" data-i18n="All events">全部事件</a></div><div id="stock-events"></div><p class="small muted" data-i18n="Dates and times in ET; synced from the homepage calendar — subject to official notices.">美东日期与时间；沿用首页维护的日历，以最终公告为准。</p></section>
       </div>
-      <section class="research-section" aria-labelledby="timeline-title"><div class="section-title"><h2 id="timeline-title">研究时间线</h2><span id="timeline-count" class="small muted"></span></div><div id="stock-timeline"></div></section>
+      <section class="research-section" aria-labelledby="timeline-title"><div class="section-title"><h2 id="timeline-title" data-i18n="Research Timeline">研究时间线</h2><span id="timeline-count" class="small muted"></span></div><div id="stock-lang-notice" class="archive-lang-notice" hidden><span>Historical articles in this timeline are archived in their original Chinese.</span></div><div id="stock-timeline"></div></section>
     </div>
     <noscript><p>请启用 JavaScript，或返回<a href="/#articles">首页文章列表</a>。</p></noscript>
   </main>
-  <footer class="research-footer"><span>Lemon 清濛</span><a href="about.html">关于与免责声明</a><a href="/#wechat-sync">东左耳清濛 · 公众号</a></footer>
+  <footer class="research-footer"><span data-i18n="Lemon (清濛)">Lemon 清濛</span><a href="about.html" data-i18n="About &amp; Disclaimer">关于与免责声明</a><a href="/#wechat-sync" data-i18n="WeChat · 东左耳清濛">东左耳清濛 · 公众号</a></footer>
 </body>
 </html>

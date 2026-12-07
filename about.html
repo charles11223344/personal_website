@@ -41,8 +41,9 @@
   }
   </script>
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="assets/lemon-core.css?v=20261130c" />
-  <link rel="stylesheet" href="research.css?v=20261130c" />
+  <link rel="stylesheet" href="assets/lemon-core.css?v=20261207b" />
+  <link rel="stylesheet" href="research.css?v=20261207b" />
+  <script src="i18n.js?v=20261207b"></script>
   <style>
     .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
     .about-card { padding: 24px; border: 1px solid var(--lm-line, #29353c); border-radius: 14px; background: var(--lm-surface, #10181c); }
@@ -63,74 +64,75 @@
     }
   </style>
 </head>
-<body class="research-page" data-page="about">
-  <a class="skip-link" href="#main">跳到正文</a>
+<body class="research-page" data-page="about" data-i18n-doc-title="About &amp; Disclaimer | Lemon Market Notes (lemonhouse.app)">
+  <a class="skip-link" href="#main" data-i18n="Skip to content">跳到正文</a>
   <header class="research-header">
     <div class="header-inner">
-      <a class="brand" href="/"><img src="lemon-logo.webp" alt="" width="38" height="38" /><span>Lemon <strong>美股手记</strong></span></a>
-      <nav aria-label="主导航"><a href="/">市场看板</a><a href="archive.html">文章归档</a><a href="stock.html?symbol=NVDA">股票专题</a><a href="about.html" aria-current="page">关于本站</a></nav>
+      <a class="brand" href="/"><img src="lemon-logo.webp" alt="" width="38" height="38" /><span>Lemon <strong data-i18n="Market Notes">美股手记</strong></span></a>
+      <nav aria-label="主导航" data-i18n-aria="Primary navigation"><a href="/" data-i18n="Dashboard">市场看板</a><a href="archive.html" data-i18n="Archive">文章归档</a><a href="stock.html?symbol=NVDA" data-i18n="Stocks">股票专题</a><a href="about.html" aria-current="page" data-i18n="About">关于本站</a></nav>
+      <button class="lang-switch" type="button" data-lang-toggle aria-label="Switch language to English" title="Switch language to English" aria-pressed="false"><span class="lang-opt is-active" data-lang-opt="zh">中</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
     </div>
   </header>
   <main id="main" class="research-main">
     <div class="page-heading">
       <div>
         <p class="eyebrow">LEMON / ABOUT &amp; METHODOLOGY</p>
-        <h1>关于 Lemon 美股手记</h1>
-        <p class="muted">公众号「东左耳清濛」主理人 Lemon 清濛的公开美股研究归档与数据看板（lemonhouse.app）</p>
+        <h1 data-i18n="About Lemon Market Notes">关于 Lemon 美股手记</h1>
+        <p class="muted" data-i18n="Public US equities archive &amp; dashboard by Lemon (清濛), author of WeChat 「东左耳清濛」 (lemonhouse.app)">公众号「东左耳清濛」主理人 Lemon 清濛的公开美股研究归档与数据看板（lemonhouse.app）</p>
       </div>
     </div>
 
     <div class="about-grid">
       <section class="about-card" aria-labelledby="about-author">
-        <h2 id="about-author">主理人与更新节奏</h2>
-        <p><strong>Lemon 美股手记（lemonhouse.app）</strong>是公众号「东左耳清濛」的官方网页归档，由居住在多伦多的个人美股研究者 <strong>Lemon 清濛</strong> 持续维护。</p>
-        <p>站内保持每周两更的固定节奏：周末发布「下周展望 / 周度剧本」，梳理未来一周的宏观数据、重点财报与个股支撑压力；周中发布「周中总结」，对照实际走势公开复盘预测对错并调整观察清单。</p>
-        <p>所有历史文章完整保留发布原貌与日期，不删改看错的记录，方便读者独立回溯与交叉核对。</p>
+        <h2 id="about-author" data-i18n="Author &amp; Publishing Cadence">主理人与更新节奏</h2>
+        <p data-i18n-html="&lt;strong&gt;Lemon Market Notes (lemonhouse.app)&lt;/strong&gt; is the official web archive of WeChat Official Account 「东左耳清濛」, maintained by Toronto-based independent US equity researcher &lt;strong&gt;Lemon (清濛)&lt;/strong&gt;."><strong>Lemon 美股手记（lemonhouse.app）</strong>是公众号「东左耳清濛」的官方网页归档，由居住在多伦多的个人美股研究者 <strong>Lemon 清濛</strong> 持续维护。</p>
+        <p data-i18n="Two issues are published every week: a weekend Weekly Playbook mapping upcoming macro data, earnings, and key support/resistance levels, plus a Midweek Recap reviewing what played out and adjusting the watchlist.">站内保持每周两更的固定节奏：周末发布「下周展望 / 周度剧本」，梳理未来一周的宏观数据、重点财报与个股支撑压力；周中发布「周中总结」，对照实际走势公开复盘预测对错并调整观察清单。</p>
+        <p data-i18n="All past posts are preserved verbatim with original publication dates — missed calls stay online without edits so readers can review and verify independently.">所有历史文章完整保留发布原貌与日期，不删改看错的记录，方便读者独立回溯与交叉核对。</p>
       </section>
 
       <section class="about-card" aria-labelledby="about-framework">
-        <h2 id="about-framework">四层分析框架</h2>
+        <h2 id="about-framework" data-i18n="Four-Layer Research Framework">四层分析框架</h2>
         <ul class="about-list">
-          <li><strong>宏观与利率闸门：</strong>跟踪 10 年期美债收益率、美元指数、油价、黄金、信用利差与 FOMC / CPI / PCE / 非农节奏，判断成长股估值的外部约束。</li>
-          <li><strong>AI 产业链与现金流：</strong>聚焦 NVDA、MU、AMD、AVGO、MRVL、COHR 等算力、存储与光通信核心标的，拆解订单、毛利率、资本开支与融资链条。</li>
-          <li><strong>关键支撑与压力位：</strong>按每期原文表格结构化沉淀技术位，用于观察资金承接与风控参考，而非自动买卖信号。</li>
-          <li><strong>事件与期权风险雷达：</strong>集中梳理财报、宏观日程与延迟期权活动指标，先看风险与波动窗口，再看方向。</li>
+          <li data-i18n-html="&lt;strong&gt;Macro &amp; Rate Gates:&lt;/strong&gt; Track 10Y Treasury yields, DXY, crude oil, gold, credit spreads, and FOMC / CPI / PCE / NFP milestones that constrain growth-stock multiples."><strong>宏观与利率闸门：</strong>跟踪 10 年期美债收益率、美元指数、油价、黄金、信用利差与 FOMC / CPI / PCE / 非农节奏，判断成长股估值的外部约束。</li>
+          <li data-i18n-html="&lt;strong&gt;AI Supply Chain &amp; Cash Flow:&lt;/strong&gt; Focus on NVDA, MU, AMD, AVGO, MRVL, COHR, and adjacent compute, memory, and optical names — examining orders, gross margins, CapEx, and financing chains."><strong>AI 产业链与现金流：</strong>聚焦 NVDA、MU、AMD、AVGO、MRVL、COHR 等算力、存储与光通信核心标的，拆解订单、毛利率、资本开支与融资链条。</li>
+          <li data-i18n-html="&lt;strong&gt;Key Support &amp; Resistance Levels:&lt;/strong&gt; Structured directly from explicitly labeled tables in each issue for risk management and demand checks — never automatic buy/sell signals."><strong>关键支撑与压力位：</strong>按每期原文表格结构化沉淀技术位，用于观察资金承接与风控参考，而非自动买卖信号。</li>
+          <li data-i18n-html="&lt;strong&gt;Event &amp; Options Risk Radar:&lt;/strong&gt; Combine earnings dates, macro schedules, and delayed options activity gauges — assess risk and volatility windows before direction."><strong>事件与期权风险雷达：</strong>集中梳理财报、宏观日程与延迟期权活动指标，先看风险与波动窗口，再看方向。</li>
         </ul>
       </section>
 
       <section class="about-card" aria-labelledby="about-sources">
-        <h2 id="about-sources">数据来源与时效说明</h2>
+        <h2 id="about-sources" data-i18n="Data Sources &amp; Timeliness">数据来源与时效说明</h2>
         <ul class="about-list">
-          <li><strong>股票与宏观行情：</strong>每日快照与准实时刷新数据来源于 Yahoo Finance 公开接口（经自有代理转发），行情可能存在延迟，报价时间统一按美东时间（ET）标注。</li>
-          <li><strong>延迟期权统计：</strong>来源于 Cboe 延迟期权链快照与 OCC 官方日终报告，反映累计成交与持仓结构，不代表逐笔主动买卖方向或机构持仓意图。</li>
-          <li><strong>财报与宏观日历：</strong>由站长对照交易所、BLS、ISM 及公司公告手工维护，仅收录已明确日期的重点事件，不自动臆测未公布的财报时间。</li>
+          <li data-i18n-html="&lt;strong&gt;Equity &amp; Macro Quotes:&lt;/strong&gt; Daily snapshots and near-real-time refreshes come from public Yahoo Finance endpoints (via a self-hosted proxy). Quotes may be delayed; timestamps are shown in Eastern Time (ET)."><strong>股票与宏观行情：</strong>每日快照与准实时刷新数据来源于 Yahoo Finance 公开接口（经自有代理转发），行情可能存在延迟，报价时间统一按美东时间（ET）标注。</li>
+          <li data-i18n-html="&lt;strong&gt;Delayed Options Stats:&lt;/strong&gt; Sourced from Cboe delayed option-chain snapshots and official OCC end-of-day reports, reflecting cumulative volume and open interest — not aggressor side or institutional intent."><strong>延迟期权统计：</strong>来源于 Cboe 延迟期权链快照与 OCC 官方日终报告，反映累计成交与持仓结构，不代表逐笔主动买卖方向或机构持仓意图。</li>
+          <li data-i18n-html="&lt;strong&gt;Earnings &amp; Macro Calendar:&lt;/strong&gt; Manually curated against exchanges, BLS, ISM, and official company notices. Only confirmed dates for key events are listed."><strong>财报与宏观日历：</strong>由站长对照交易所、BLS、ISM 及公司公告手工维护，仅收录已明确日期的重点事件，不自动臆测未公布的财报时间。</li>
         </ul>
       </section>
 
       <section class="about-card" aria-labelledby="about-contact">
-        <h2 id="about-contact">订阅、开源与联系</h2>
+        <h2 id="about-contact" data-i18n="Subscribe, Archive &amp; Contact">订阅、开源与联系</h2>
         <div class="about-contact">
           <div>
-            <p>公众号「东左耳清濛」是每期文章的首发渠道，网站负责长期全文搜索、个股专题归档与 RSS 订阅。全部内容完全免费，无付费群、无带单服务。</p>
+            <p data-i18n="WeChat 「东左耳清濛」 is where each issue launches first (in Chinese); this site handles full-text search, per-ticker timelines, and RSS. Everything is 100% free — no paid groups or copy-trading services.">公众号「东左耳清濛」是每期文章的首发渠道，网站负责长期全文搜索、个股专题归档与 RSS 订阅。全部内容完全免费，无付费群、无带单服务。</p>
             <div class="about-links">
-              <a href="archive.html">浏览全部文章</a>
-              <a href="stock.html?symbol=NVDA">NVDA 等个股专题</a>
-              <a href="feed.xml">RSS 订阅</a>
-              <a href="/#contact">在线留言</a>
-              <a href="mailto:charlesdataaws@gmail.com">发送邮件</a>
+              <a href="archive.html" data-i18n="Browse All Posts">浏览全部文章</a>
+              <a href="stock.html?symbol=NVDA" data-i18n="NVDA &amp; Ticker Pages">NVDA 等个股专题</a>
+              <a href="feed.xml" data-i18n="RSS Feed">RSS 订阅</a>
+              <a href="/#contact" data-i18n="Send a Message">在线留言</a>
+              <a href="mailto:charlesdataaws@gmail.com" data-i18n="Email Me">发送邮件</a>
             </div>
           </div>
-          <img class="about-qr" src="qrcode.jpg" alt="东左耳清濛微信公众号二维码" width="180" height="180" loading="lazy" />
+          <img class="about-qr" src="qrcode.jpg" alt="东左耳清濛微信公众号二维码" data-i18n-alt="WeChat Official Account QR code for 东左耳清濛" width="180" height="180" loading="lazy" />
         </div>
       </section>
     </div>
 
     <section class="about-card about-disclaimer" aria-labelledby="about-disclaimer-title">
-      <h2 id="about-disclaimer-title">重要免责声明</h2>
-      <p>本站（lemonhouse.app）刊载的所有文章、数据看板、期权统计、支撑压力区间及市场推演，均仅为作者个人研究记录与信息分享，<strong>不构成任何形式的投资建议、证券推荐、买卖邀约或收益保证</strong>。</p>
-      <p>美股、杠杆 ETF、期权及商品市场均存在显著波动与本金亏损风险；历史技术位与市场情景均具有时效性，请务必结合自身风险承受能力独立判断并严格控制仓位。</p>
+      <h2 id="about-disclaimer-title" data-i18n="Important Disclaimer">重要免责声明</h2>
+      <p data-i18n-html="All articles, dashboards, options summaries, support/resistance levels, and market scenarios published on this site (lemonhouse.app) represent personal research notes only and &lt;strong&gt;do not constitute investment advice, security recommendations, solicitations, or return guarantees&lt;/strong&gt;.">本站（lemonhouse.app）刊载的所有文章、数据看板、期权统计、支撑压力区间及市场推演，均仅为作者个人研究记录与信息分享，<strong>不构成任何形式的投资建议、证券推荐、买卖邀约或收益保证</strong>。</p>
+      <p data-i18n="US equities, leveraged ETFs, options, and commodities carry substantial volatility and risk of principal loss. Archived technical levels and scenarios are time-sensitive; always evaluate risk independently and manage position sizes.">美股、杠杆 ETF、期权及商品市场均存在显著波动与本金亏损风险；历史技术位与市场情景均具有时效性，请务必结合自身风险承受能力独立判断并严格控制仓位。</p>
     </section>
   </main>
-  <footer class="research-footer"><span>Lemon 清濛</span><span>仅供信息参考，不构成投资建议。</span><a href="/#wechat-sync">东左耳清濛 · 公众号</a></footer>
+  <footer class="research-footer"><span data-i18n="Lemon (清濛)">Lemon 清濛</span><span data-i18n="For informational purposes only — not investment advice.">仅供信息参考，不构成投资建议。</span><a href="/#wechat-sync" data-i18n="WeChat · 东左耳清濛">东左耳清濛 · 公众号</a></footer>
 </body>
 </html>

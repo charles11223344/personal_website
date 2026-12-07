@@ -1,6 +1,9 @@
 (function () {
   "use strict";
 
+  const isEn = () => Boolean(window.LemonI18n && window.LemonI18n.isEn());
+  const tr = (zh, en) => (isEn() ? en : zh);
+
   // NYSE full-day holidays and 13:00 ET early closes. Extend each year.
   const HOLIDAYS = new Set([
     "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
@@ -20,6 +23,11 @@
   });
   const WEEKDAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   const WEEKDAY_ZH = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+  const WEEKDAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  let lastQuotes = null;
+  let quotesFailed = false;
 
   function nowInEt() {
     const p = Object.fromEntries(etParts.formatToParts(new Date()).map((part) => [part.type, part.value]));
@@ -51,7 +59,7 @@
     const h = Math.floor((s % 86400) / 3600);
     const m = Math.floor((s % 3600) / 60);
     const sec = s % 60;
-    if (days) return `${days} 天 ${h} 小时 ${m} 分`;
+    if (days) return isEn() ? `${days}d ${h}h ${m}m` : `${days} 天 ${h} 小时 ${m} 分`;
     return [h, m, sec].map((n) => String(n).padStart(2, "0")).join(":");
   }
 
@@ -72,15 +80,26 @@
     const trading = isTradingDay(et.key);
     const close = closeMinutes(et.key);
     if (trading && minute >= OPEN && minute < close) {
-      return { state: "open", label: EARLY_CLOSES.has(et.key) ? "交易中 · 提前收盘日" : "交易中", detail: `距收盘 ${formatDuration(close * 60 - et.seconds)}` };
+      return {
+        state: "open",
+        label: EARLY_CLOSES.has(et.key) ? tr("交易中 · 提前收盘日", "Open · Early Close") : tr("交易中", "Market Open"),
+        detail: `${tr("距收盘", "Closes in")} ${formatDuration(close * 60 - et.seconds)}`,
+      };
     }
     const next = nextOpenSeconds(et);
-    const nextDay = next.key === et.key ? "今天" : WEEKDAY_ZH[new Date(next.key + "T12:00:00Z").getUTCDay()];
-    const detail = `距开盘 ${formatDuration(next.seconds)} · ${nextDay} 09:30`;
-    if (!trading) return { state: "closed", label: HOLIDAYS.has(et.key) ? "节假日休市" : "周末休市", detail };
-    if (minute >= PRE && minute < OPEN) return { state: "pre", label: "盘前交易", detail };
-    if (minute >= close && minute < AFTER_END) return { state: "after", label: "盘后交易", detail };
-    return { state: "closed", label: "已收盘", detail };
+    const nextDayIdx = new Date(next.key + "T12:00:00Z").getUTCDay();
+    const nextDay = next.key === et.key ? tr("今天", "Today") : (isEn() ? WEEKDAY_EN : WEEKDAY_ZH)[nextDayIdx];
+    const detail = `${tr("距开盘", "Opens in")} ${formatDuration(next.seconds)} · ${nextDay} 09:30`;
+    if (!trading) {
+      return {
+        state: "closed",
+        label: HOLIDAYS.has(et.key) ? tr("节假日休市", "Holiday Closed") : tr("周末休市", "Weekend Closed"),
+        detail,
+      };
+    }
+    if (minute >= PRE && minute < OPEN) return { state: "pre", label: tr("盘前交易", "Pre-Market"), detail };
+    if (minute >= close && minute < AFTER_END) return { state: "after", label: tr("盘后交易", "After-Hours"), detail };
+    return { state: "closed", label: tr("已收盘", "Closed"), detail };
   }
 
   function tick() {
@@ -88,7 +107,9 @@
     const clock = $("et-clock");
     if (!clock) return;
     clock.textContent = `${et.hh}:${et.mm}:${et.ss}`;
-    $("et-date").textContent = `纽约 · ${Number(et.month)}月${Number(et.day)}日 ${WEEKDAY_ZH[et.weekday]}`;
+    $("et-date").textContent = isEn()
+      ? `New York · ${WEEKDAY_EN[et.weekday]}, ${MONTH_EN[Number(et.month) - 1]} ${Number(et.day)}`
+      : `纽约 · ${Number(et.month)}月${Number(et.day)}日 ${WEEKDAY_ZH[et.weekday]}`;
     const status = marketState(et);
     $("market-status").dataset.state = status.state;
     $("market-status-text").textContent = status.label;
@@ -99,6 +120,7 @@
     const priceEl = $(priceId);
     const changeEl = $(changeId);
     if (!priceEl || !quote || quote.error || quote.close == null) return false;
+    priceEl.removeAttribute("data-i18n");
     priceEl.textContent = format(quote.close);
     const change = Number(quote.change);
     const pct = Number(quote.changePercent);
@@ -108,6 +130,37 @@
       changeEl.dataset.trend = change > 0 ? "up" : change < 0 ? "down" : "flat";
     }
     return true;
+  }
+
+  function paintQuotes() {
+    const unavailable = tr("暂不可用", "Unavailable");
+    if (lastQuotes) {
+      const nq = renderQuote(lastQuotes.get("NQ=F"), "nq-price", "nq-change", (v) => Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }));
+      const tnx = renderQuote(
+        lastQuotes.get("^TNX"),
+        "tnx-yield",
+        "tnx-change",
+        (v) => Number(v).toFixed(2) + "%",
+        (change, sign) => `${sign}${Math.round(change * 100)} bp · ${tr("较前收盘", "vs prev close")}`,
+      );
+      if (!nq && $("nq-price")) {
+        $("nq-price").removeAttribute("data-i18n");
+        $("nq-price").textContent = unavailable;
+      }
+      if (!tnx && $("tnx-yield")) {
+        $("tnx-yield").removeAttribute("data-i18n");
+        $("tnx-yield").textContent = unavailable;
+      }
+    } else if (quotesFailed) {
+      if ($("nq-price")) {
+        $("nq-price").removeAttribute("data-i18n");
+        $("nq-price").textContent = unavailable;
+      }
+      if ($("tnx-yield")) {
+        $("tnx-yield").removeAttribute("data-i18n");
+        $("tnx-yield").textContent = unavailable;
+      }
+    }
   }
 
   function loadQuotes() {
@@ -121,15 +174,15 @@
         return response.json();
       })
       .then((data) => {
-        const bySymbol = new Map((data.symbols || []).map((item) => [item.symbol, item]));
-        const nq = renderQuote(bySymbol.get("NQ=F"), "nq-price", "nq-change", (v) => Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }));
-        const tnx = renderQuote(bySymbol.get("^TNX"), "tnx-yield", "tnx-change", (v) => Number(v).toFixed(2) + "%", (change, sign) => `${sign}${Math.round(change * 100)} bp · 较前收盘`);
-        if (!nq) $("nq-price").textContent = "暂不可用";
-        if (!tnx) $("tnx-yield").textContent = "暂不可用";
+        quotesFailed = false;
+        lastQuotes = new Map((data.symbols || []).map((item) => [item.symbol, item]));
+        paintQuotes();
       })
       .catch(() => {
-        if ($("nq-price").textContent === "加载中") $("nq-price").textContent = "暂不可用";
-        if ($("tnx-yield").textContent === "加载中") $("tnx-yield").textContent = "暂不可用";
+        if (!lastQuotes) {
+          quotesFailed = true;
+          paintQuotes();
+        }
       });
   }
 
@@ -137,4 +190,8 @@
   setInterval(tick, 1000);
   loadQuotes();
   setInterval(() => { if (!document.hidden) loadQuotes(); }, 60000);
+  window.addEventListener("lemon:langchange", () => {
+    tick();
+    paintQuotes();
+  });
 })();

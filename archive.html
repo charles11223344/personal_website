@@ -22,38 +22,43 @@
   <meta name="twitter:image" content="https://lemonhouse.app/market-vlog-hero.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"文章归档 | Lemon 美股手记","url":"https://lemonhouse.app/archive.html","inLanguage":"zh-CN","description":"Lemon 清濛的美股文章归档：每周展望、周中复盘、财报拆解与宏观观察。"}</script>
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="assets/lemon-core.css?v=20261130c" />
-  <link rel="stylesheet" href="research.css?v=20261130c" />
+  <link rel="stylesheet" href="assets/lemon-core.css?v=20261207b" />
+  <link rel="stylesheet" href="research.css?v=20261207b" />
+  <script src="i18n.js?v=20261207b"></script>
   <script src="site-config.js" defer></script>
-  <script src="market-calendar.js" defer></script>
-  <script src="research.js" defer></script>
+  <script src="market-calendar.js?v=20261207b" defer></script>
+  <script src="research.js?v=20261207b" defer></script>
 </head>
 <body class="research-page" data-page="archive">
-  <a class="skip-link" href="#main">跳到正文</a>
+  <a class="skip-link" href="#main" data-i18n="Skip to content">跳到正文</a>
   <header class="research-header">
     <div class="header-inner">
-      <a class="brand" href="/"><img src="lemon-logo.webp" alt="" width="38" height="38" /><span>Lemon <strong>美股手记</strong></span></a>
-      <nav aria-label="主导航"><a href="/">市场看板</a><a href="archive.html" aria-current="page">文章归档</a><a href="stock.html?symbol=NVDA">股票专题</a><a href="about.html">关于本站</a></nav>
+      <a class="brand" href="/"><img src="lemon-logo.webp" alt="" width="38" height="38" /><span>Lemon <strong data-i18n="Market Notes">美股手记</strong></span></a>
+      <nav aria-label="主导航" data-i18n-aria="Primary navigation"><a href="/" data-i18n="Dashboard">市场看板</a><a href="archive.html" aria-current="page" data-i18n="Archive">文章归档</a><a href="stock.html?symbol=NVDA" data-i18n="Stocks">股票专题</a><a href="about.html" data-i18n="About">关于本站</a></nav>
+      <button class="lang-switch" type="button" data-lang-toggle aria-label="Switch language to English" title="Switch language to English" aria-pressed="false"><span class="lang-opt is-active" data-lang-opt="zh">中</span><span class="lang-opt" data-lang-opt="en">EN</span></button>
     </div>
   </header>
   <main id="main" class="research-main">
-    <div class="page-heading"><div><p class="eyebrow">LEMON / RESEARCH</p><h1>文章归档</h1><p class="muted">清濛的市场观察与投资复盘</p></div><p class="index-meta" id="index-meta"></p></div>
-    <div id="page-status" class="page-status" role="status">正在整理文章...</div>
+    <div class="page-heading"><div><p class="eyebrow">LEMON / RESEARCH</p><h1 data-i18n="Article Archive">文章归档</h1><p class="muted" data-i18n="Lemon's US market notes &amp; trade recaps">清濛的市场观察与投资复盘</p></div><p class="index-meta" id="index-meta"></p></div>
+    <div id="page-status" class="page-status" role="status" data-i18n="Loading archive...">正在整理文章...</div>
     <div id="archive-content" hidden>
-      <form class="filters" id="archive-filters" role="search" aria-label="筛选文章">
-        <label class="search-field">搜索文章<input id="query" name="q" type="search" placeholder="标题、股票、正文关键词" autocomplete="off" /></label>
-        <label>类型<select id="kind-filter" name="kind"><option value="">全部类型</option><option value="周度剧本">周度剧本</option><option value="周中总结">周中总结</option></select></label>
-        <label>股票<select id="symbol-filter" name="symbol"><option value="">全部股票</option></select></label>
-        <label>主题<select id="topic-filter" name="topic"><option value="">全部主题</option></select></label>
-        <label>月份<select id="month-filter" name="month"><option value="">全部月份</option></select></label>
-        <label>排序<select id="sort-filter" name="sort"><option value="newest">最新优先</option><option value="oldest">最早优先</option></select></label>
-        <button class="clear-button" type="reset">清除筛选</button>
+      <form class="filters" id="archive-filters" role="search" aria-label="筛选文章" data-i18n-aria="Filter articles">
+        <label class="search-field"><span data-i18n="Search Articles">搜索文章</span><input id="query" name="q" type="search" placeholder="标题、股票、正文关键词" data-i18n-placeholder="Ticker, title, or keyword (e.g. NVDA, FOMC)" autocomplete="off" /></label>
+        <label><span data-i18n="Type">类型</span><select id="kind-filter" name="kind"><option value="" data-i18n="All types">全部类型</option><option value="周度剧本" data-i18n="Weekly Playbook">周度剧本</option><option value="周中总结" data-i18n="Midweek Recap">周中总结</option></select></label>
+        <label><span data-i18n="Ticker">股票</span><select id="symbol-filter" name="symbol"><option value="" data-i18n="All stocks">全部股票</option></select></label>
+        <label><span data-i18n="Topic">主题</span><select id="topic-filter" name="topic"><option value="" data-i18n="All topics">全部主题</option></select></label>
+        <label><span data-i18n="Month">月份</span><select id="month-filter" name="month"><option value="" data-i18n="All months">全部月份</option></select></label>
+        <label><span data-i18n="Sort">排序</span><select id="sort-filter" name="sort"><option value="newest" data-i18n="Newest first">最新优先</option><option value="oldest" data-i18n="Oldest first">最早优先</option></select></label>
+        <button class="clear-button" type="reset" data-i18n="Clear Filters">清除筛选</button>
       </form>
-      <div class="result-toolbar"><p id="result-count" role="status" aria-live="polite"></p><a id="stock-shortcut" hidden>查看股票专题</a></div>
+      <div id="archive-lang-notice" class="archive-lang-notice" hidden>
+        <span>Full WeChat articles are archived in their original Chinese. English tickers (e.g. NVDA, MU, FOMC) and filters work normally.</span>
+      </div>
+      <div class="result-toolbar"><p id="result-count" role="status" aria-live="polite"></p><a id="stock-shortcut" hidden data-i18n="View stock page">查看股票专题</a></div>
       <div id="article-results"></div>
     </div>
     <noscript><p>请启用 JavaScript 查看完整归档，或返回<a href="/#articles">首页文章列表</a>。</p></noscript>
   </main>
-  <footer class="research-footer"><span>Lemon 清濛</span><a href="about.html">关于与免责声明</a><a href="/#wechat-sync">东左耳清濛 · 公众号</a></footer>
+  <footer class="research-footer"><span data-i18n="Lemon (清濛)">Lemon 清濛</span><a href="about.html" data-i18n="About &amp; Disclaimer">关于与免责声明</a><a href="/#wechat-sync" data-i18n="WeChat · 东左耳清濛">东左耳清濛 · 公众号</a></footer>
 </body>
 </html>

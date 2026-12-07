@@ -1,15 +1,18 @@
-# Lemon 美股手记
+<p align="right"><strong>简体中文</strong> · <a href="./README.en.md">English</a></p>
 
-在线站点：[https://lemonhouse.app](https://lemonhouse.app) · [文章归档](https://lemonhouse.app/archive.html) · [股票专题](https://lemonhouse.app/stock.html?symbol=NVDA) · [关于与免责声明](https://lemonhouse.app/about.html) · [RSS](https://lemonhouse.app/feed.xml)
+# Lemon 美股手记 | Lemon Market Notes
 
-这是一个静态个人网站，用来归档美股研究、微信公众号文章、视频脚本和市场复盘。站点保留原来的 Lemon 品牌视觉，并把它延展成美股内容站的识别系统。
+在线站点：[https://lemonhouse.app](https://lemonhouse.app)（[English View](https://lemonhouse.app/?lang=en)） · [文章归档](https://lemonhouse.app/archive.html) · [股票专题](https://lemonhouse.app/stock.html?symbol=NVDA) · [关于与免责声明](https://lemonhouse.app/about.html) · [RSS](https://lemonhouse.app/feed.xml)
+
+这是一个静态个人网站，用来归档美股研究、微信公众号「东左耳清濛」文章、视频脚本和市场复盘。站点保留原来的 Lemon 品牌视觉，并把它延展成美股内容站的识别系统；全站页面右上角支持 `中 / EN` 即时双语切换。
 
 ## 内容结构
 
+- 中英文切换：由 `i18n.js` 与 `articles/article-ui.js` 驱动，默认中文，全站右上角提供 `中 / EN` 切换按钮（支持 `localStorage` 记忆与 `?lang=en` 参数，不改动现有 URL）；界面、数据看板、本周事件日历、关于页及首页近七篇摘要支持双语，历史公众号正文保留中文原貌。
 - 美股市场笔记：财报拆解、行业叙事、估值坐标和交易复盘。
 - 每日美股数据：页面读取 `data/stocks.json`，展示 SPX、SPY、QQQ、SPCX、MU、NVDA 等观察列表。
-- Lemon 品牌：继续使用 `lemon.png` 作为页眉、首屏和站点品牌图。
-- 文章归档：`archive.html` 支持全文关键词、股票、主题、月份筛选和时间排序，筛选链接可以分享；首页只展示最新十篇。
+- Lemon 品牌：继续使用 `lemon.png` / `lemon-logo.webp` 作为页眉、首屏和站点品牌图。
+- 文章归档：`archive.html` 支持全文关键词、股票、主题、月份筛选和时间排序，筛选链接可以分享；首页展示最新七篇。
 - 股票专题：`stock.html?symbol=NVDA` 汇总单一标的的历史文章、原文技术位、行情与已维护的事件日历。
 - 独立文章页：公众号文章放在 `articles/` 目录，首页文章卡片链接到对应页面。
 - Vlog 脚本：把长文观点转成适合视频号、YouTube 或短视频的脚本结构。
@@ -46,7 +49,7 @@ py -m unittest discover -s tests -p test_content_index.py
 
 生成的 `data/research.json` 包含全文检索索引、股票关联、主题和明确标注的表格技术位，不修改文章正文或旧链接。主题按关键词分类；股票识别词表在 `scripts/build_content_index.py`。技术位仅提取同时有“支撑”和“压力”列的表格，不猜测叙述中的数字，并在专题页标明原文日期。
 
-推送文章到 `main` 后，`.github/workflows/update-content-index.yml` 自动重建并提交索引；可在 Actions 手动运行。首页最新十篇卡片仍按原方式维护。索引不依赖 Worker，现有行情 Worker 无需重新部署。
+推送文章到 `main` 后，`.github/workflows/update-content-index.yml` 自动重建并提交索引；可在 Actions 手动运行。首页最新七篇卡片仍按原方式维护。索引不依赖 Worker，现有行情 Worker 无需重新部署。
 
 浏览器测试：安装 Playwright 后运行 `node tests/research-browser.cjs`。它会启动并关闭临时静态服务器；可用 `PLAYWRIGHT_MODULE` 指定已安装的 Playwright 路径，用 `TEST_ARTIFACTS` 指定截图目录。
 
@@ -59,6 +62,7 @@ py -m unittest discover -s tests -p test_content_index.py
 - `articles/2026-11-22-thanksgiving-week-pce-gold.html`
 - `articles/2026-11-18-midweek-nvda-ant-ipo.html`
 - `articles/2026-11-16-nvda-fed-ipo-week.html`
+- `articles/2026-11-11-midweek-gossip-risk.html`
 - `articles/2026-11-08-cpi-ai-earnings-volatility.html`
 - `articles/2026-11-04-midweek-ai-regulation-cashflow.html`
 - `articles/2026-11-01-election-amd-jobs-week.html`

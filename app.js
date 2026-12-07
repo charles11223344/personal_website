@@ -1,4 +1,28 @@
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isEnLang = function () {
+  return Boolean(window.LemonI18n && window.LemonI18n.isEn());
+};
+const tr = function (zh, en) {
+  return isEnLang() ? en : zh;
+};
+const dateLocale = function () {
+  return isEnLang() ? "en-US" : "zh-CN";
+};
+function setDynamicText(el, text) {
+  if (!el) return;
+  if (el.hasAttribute("data-i18n")) el.removeAttribute("data-i18n");
+  el.textContent = text;
+}
+let lastStocksState = null;
+let lastLiveStatusKey = null;
+let lastRiskData = null;
+let lastRiskSourceError = null;
+let lastFlowData = null;
+let lastFlowFailed = false;
+let lastWeatherState = null;
+let lastFxState = null;
+let lastCryptoState = null;
+let lastVisitorState = { key: "pending", data: null };
 
 document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   link.addEventListener("click", function (event) {
@@ -133,11 +157,11 @@ const stockSymbols = fallbackStockData.symbols.map(function (item) {
 });
 const riskSymbols = ["VIX", "US10Y", "DXY", "WTI", "GOLD"];
 const riskMeta = {
-  VIX: { label: "波动率", note: "越高代表市场越紧张" },
-  US10Y: { label: "利率", note: "升破关键位会压科技股估值" },
-  DXY: { label: "美元", note: "走强通常压制风险资产" },
-  WTI: { label: "油价", note: "上行会推高通胀预期" },
-  GOLD: { label: "避险", note: "强势代表避险或通胀交易升温" },
+  VIX: { label: "波动率", labelEn: "Volatility", note: "越高代表市场越紧张", noteEn: "Higher readings signal elevated stress" },
+  US10Y: { label: "利率", labelEn: "Rates", note: "升破关键位会压科技股估值", noteEn: "Breakouts pressure tech valuations" },
+  DXY: { label: "美元", labelEn: "US Dollar", note: "走强通常压制风险资产", noteEn: "Strength typically weighs on risk assets" },
+  WTI: { label: "油价", labelEn: "Crude Oil", note: "上行会推高通胀预期", noteEn: "Rising oil lifts inflation expectations" },
+  GOLD: { label: "避险", labelEn: "Safe Haven", note: "强势代表避险或通胀交易升温", noteEn: "Strength signals hedging or inflation demand" },
 };
 const RISK_HISTORY_KEY = "lemon-risk-history-v1";
 let liveStockTimer = null;
@@ -173,23 +197,17 @@ function formatPrice(item) {
 }
 
 function formatQuoteSession(item) {
-  const sessionLabels = {
-    pre: "盘前",
-    regular: "盘中",
-    post: "盘后",
-    closed: "收盘",
-  };
+  const sessionLabels = isEnLang()
+    ? { pre: "Pre", regular: "Live", post: "After", closed: "Close" }
+    : { pre: "盘前", regular: "盘中", post: "盘后", closed: "收盘" };
   return sessionLabels[item.session] || item.kind || "stock";
 }
 
 function formatPriceLabel(item) {
-  const sessionLabels = {
-    pre: "盘前价",
-    regular: "盘中价",
-    post: "盘后价",
-    closed: "收盘价",
-  };
-  return sessionLabels[item.session] || "价格";
+  const sessionLabels = isEnLang()
+    ? { pre: "Pre", regular: "Last", post: "Post", closed: "Close" }
+    : { pre: "盘前价", regular: "盘中价", post: "盘后价", closed: "收盘价" };
+  return sessionLabels[item.session] || tr("价格", "Price");
 }
 
 function adjustedRiskNumber(item, value) {
@@ -220,7 +238,7 @@ function formatRiskValue(item) {
 function formatRiskChange(item) {
   const change = adjustedRiskNumber(item, item.change);
   const percent = Number(item.changePercent);
-  if (change === null || !Number.isFinite(percent)) return "等待更新";
+  if (change === null || !Number.isFinite(percent)) return tr("等待更新", "Waiting for update");
   const changePrefix = change > 0 ? "+" : "";
   const percentPrefix = percent > 0 ? "+" : "";
   const unit = item.symbol === "US10Y" ? "pt" : "";
@@ -282,45 +300,53 @@ function riskSignal(item, history) {
   const change = adjustedRiskNumber(item, item.change);
   const percent = Number(item.changePercent);
   if (item.error || value === null) {
-    return { level: "error", title: "数据异常", note: item.error || "等待下一次刷新" };
+    return {
+      level: "error",
+      title: tr("数据异常", "Data Error"),
+      note: item.error || tr("等待下一次刷新", "Waiting for next refresh"),
+    };
   }
 
   if (item.symbol === "VIX") {
-    if (value > 20) return { level: "danger", title: "风险升温", note: "VIX 高于 20，市场避险情绪抬头。" };
-    if (value > 16) return { level: "warning", title: "波动抬头", note: "VIX 不算失控，但波动已经需要纳入仓位判断。" };
-    return { level: "supportive", title: "波动可控", note: "VIX 低于 16，风险偏好暂时稳定。" };
+    if (value > 20)
+      return { level: "danger", title: tr("风险升温", "Elevated Risk"), note: tr("VIX 高于 20，市场避险情绪抬头。", "VIX is above 20 — risk-off hedging is picking up.") };
+    if (value > 16)
+      return { level: "warning", title: tr("波动抬头", "Rising Volatility"), note: tr("VIX 不算失控，但波动已经需要纳入仓位判断。", "VIX is manageable, though volatility warrants position sizing discipline.") };
+    return { level: "supportive", title: tr("波动可控", "Contained Vol"), note: tr("VIX 低于 16，风险偏好暂时稳定。", "VIX is below 16 — risk appetite remains steady.") };
   }
 
   if (item.symbol === "US10Y") {
-    if (value > 4.5) return { level: "danger", title: "科技股估值承压", note: "10Y 高于 4.5%，成长股估值压力明显。" };
+    if (value > 4.5)
+      return { level: "danger", title: tr("科技股估值承压", "Tech Valuation Pressure"), note: tr("10Y 高于 4.5%，成长股估值压力明显。", "10Y is above 4.5%, putting noticeable pressure on growth multiples.") };
     if (value > 4.3)
-      return { level: "warning", title: "利率偏紧", note: "10Y 位于偏高区域，AI 和高估值板块需要二次确认。" };
-    return { level: "supportive", title: "利率压力可控", note: "10Y 暂未突破关键压力位。" };
+      return { level: "warning", title: tr("利率偏紧", "Tighter Yields"), note: tr("10Y 位于偏高区域，AI 和高估值板块需要二次确认。", "10Y sits in an elevated band; AI and high-multiple stocks need confirmation.") };
+    return { level: "supportive", title: tr("利率压力可控", "Manageable Yields"), note: tr("10Y 暂未突破关键压力位。", "10Y remains below key pressure thresholds.") };
   }
 
   if (item.symbol === "DXY") {
     if (isConsecutiveHigher(history, "DXY") || change > 0) {
-      return { level: "warning", title: "美元压力", note: "DXY 走强，风险资产和海外收入估值会受到压制。" };
+      return { level: "warning", title: tr("美元压力", "Dollar Headwind"), note: tr("DXY 走强，风险资产和海外收入估值会受到压制。", "Stronger DXY weighs on risk assets and international revenues.") };
     }
-    return { level: "supportive", title: "美元压力缓和", note: "DXY 没有继续上冲，流动性压力暂时下降。" };
+    return { level: "supportive", title: tr("美元压力缓和", "Easing Dollar"), note: tr("DXY 没有继续上冲，流动性压力暂时下降。", "DXY is pausing, easing near-term liquidity pressure.") };
   }
 
   if (item.symbol === "WTI") {
     if (Number.isFinite(percent) && percent >= 2)
-      return { level: "warning", title: "通胀风险", note: "WTI 单日大涨，市场可能重新交易通胀压力。" };
-    if (value >= 85) return { level: "warning", title: "油价高位", note: "油价处在高位，通胀预期需要继续跟踪。" };
-    return { level: "supportive", title: "油价压力有限", note: "WTI 暂未给通胀预期造成明显压力。" };
+      return { level: "warning", title: tr("通胀风险", "Inflation Risk"), note: tr("WTI 单日大涨，市场可能重新交易通胀压力。", "Sharp daily move in WTI may revive inflation concerns.") };
+    if (value >= 85)
+      return { level: "warning", title: tr("油价高位", "Elevated Crude"), note: tr("油价处在高位，通胀预期需要继续跟踪。", "Crude remains elevated — keep tracking inflation expectations.") };
+    return { level: "supportive", title: tr("油价压力有限", "Contained Oil"), note: tr("WTI 暂未给通胀预期造成明显压力。", "WTI is not adding major inflation pressure right now.") };
   }
 
   if (item.symbol === "GOLD") {
     if (Number.isFinite(percent) && percent >= 1)
-      return { level: "warning", title: "避险升温", note: "黄金明显走强，避险或通胀交易升温。" };
+      return { level: "warning", title: tr("避险升温", "Hedging Demand Up"), note: tr("黄金明显走强，避险或通胀交易升温。", "Gold is pushing higher as safe-haven or inflation flows pick up.") };
     if (Number.isFinite(percent) && percent <= -1)
-      return { level: "supportive", title: "避险降温", note: "黄金走弱，短线避险需求下降。" };
-    return { level: "flat", title: "避险中性", note: "黄金变化不大，暂时不是主导变量。" };
+      return { level: "supportive", title: tr("避险降温", "Hedging Easing"), note: tr("黄金走弱，短线避险需求下降。", "Gold is pulling back as short-term hedging demand cools.") };
+    return { level: "flat", title: tr("避险中性", "Neutral Haven"), note: tr("黄金变化不大，暂时不是主导变量。", "Gold is quiet and not currently the primary market driver.") };
   }
 
-  return { level: riskTone(item), title: "观察中", note: "宏观变量等待更多确认。" };
+  return { level: riskTone(item), title: tr("观察中", "Watching"), note: tr("宏观变量等待更多确认。", "Macro gauge awaiting further confirmation.") };
 }
 
 function updateRiskSummary(symbols, history) {
@@ -337,31 +363,43 @@ function updateRiskSummary(symbols, history) {
   });
 
   if (alerts.length >= 3) {
-    title.textContent = "综合判断：风险偏高";
-    badge.textContent = alerts.length + " 个警报";
+    setDynamicText(title, tr("综合判断：风险偏高", "Overall Signal: Elevated Risk"));
+    badge.textContent = isEnLang()
+      ? `${alerts.length} ${alerts.length === 1 ? "Alert" : "Alerts"}`
+      : alerts.length + " 个警报";
   } else if (alerts.length > 0) {
-    title.textContent = "综合判断：局部压力升温";
-    badge.textContent = alerts.length + " 个警报";
+    setDynamicText(title, tr("综合判断：局部压力升温", "Overall Signal: Selective Pressure"));
+    badge.textContent = isEnLang()
+      ? `${alerts.length} ${alerts.length === 1 ? "Alert" : "Alerts"}`
+      : alerts.length + " 个警报";
   } else {
-    title.textContent = "综合判断：风险环境可控";
-    badge.textContent = "压力有限";
+    setDynamicText(title, tr("综合判断：风险环境可控", "Overall Signal: Manageable Risk"));
+    badge.textContent = tr("压力有限", "Low Stress");
   }
 
-  detail.textContent = alerts.length
-    ? alerts
-        .slice(0, 3)
-        .map(function (signal) {
-          return signal.title;
-        })
-        .join(" / ")
-    : "VIX、10Y、DXY、WTI、GOLD 暂未同时触发压力条件。";
+  setDynamicText(
+    detail,
+    alerts.length
+      ? alerts
+          .slice(0, 3)
+          .map(function (signal) {
+            return signal.title;
+          })
+          .join(" / ")
+      : tr(
+          "VIX、10Y、DXY、WTI、GOLD 暂未同时触发压力条件。",
+          "VIX, 10Y, DXY, WTI, and GOLD are not triggering concurrent stress alerts.",
+        ),
+  );
 }
 
 function formatVolume(value) {
   const volume = Number(value);
-  if (!Number.isFinite(volume) || volume <= 0) return "成交量 --";
+  const label = tr("成交量", "Vol");
+  if (!Number.isFinite(volume) || volume <= 0) return label + " --";
   return (
-    "成交量 " +
+    label +
+    " " +
     new Intl.NumberFormat("en-US", {
       notation: "compact",
       maximumFractionDigits: 1,
@@ -370,10 +408,10 @@ function formatVolume(value) {
 }
 
 function formatStockDate(value) {
-  if (!value) return "等待首次更新";
+  if (!value) return tr("等待首次更新", "Waiting for first update");
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("zh-CN", {
+  return date.toLocaleString(dateLocale(), {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -409,7 +447,9 @@ function sparklineSvg(values, direction) {
     width +
     " " +
     height +
-    '" preserveAspectRatio="none" role="img" aria-label="近期收盘走势">' +
+    '" preserveAspectRatio="none" role="img" aria-label="' +
+    tr("近期收盘走势", "Recent closing trend") +
+    '">' +
     '<path class="spark-area" d="' +
     area +
     '" />' +
@@ -420,6 +460,17 @@ function sparklineSvg(values, direction) {
   );
 }
 
+function liveStatusText(key) {
+  const map = {
+    live: tr("实时刷新中 · 每 30 秒", "Live refresh · every 30s"),
+    failed: tr("实时刷新失败，保留每日快照", "Live refresh failed · showing daily snapshot"),
+    unconfigured: tr("实时接口未配置，当前显示每日快照", "Live endpoint not configured · daily snapshot"),
+    ready: tr("准备实时刷新", "Starting live refresh"),
+    localMissing: tr("本地数据未加载", "Snapshot unavailable"),
+  };
+  return map[key] || key || "";
+}
+
 function renderStocks(data, note) {
   const grid = document.getElementById("stock-grid");
   const updated = document.getElementById("stocks-updated");
@@ -427,15 +478,28 @@ function renderStocks(data, note) {
   const liveStatus = document.getElementById("stocks-live-status");
   if (!grid) return;
 
+  lastStocksState = { data, note };
   const symbols = Array.isArray(data.symbols) ? data.symbols : [];
   symbols.forEach(function (item) {
     if (item && item.symbol && Array.isArray(item.history) && item.history.length > 1) {
       stockHistoryCache.set(item.symbol, item.history);
     }
   });
-  if (updated) updated.textContent = "更新时间 " + formatStockDate(data.updatedAt);
-  if (source) source.textContent = note || data.source || "data/stocks.json";
-  if (liveStatus && data.liveStatus) liveStatus.textContent = data.liveStatus;
+  setDynamicText(updated, tr("更新时间 ", "Updated ") + formatStockDate(data.updatedAt));
+  if (source) {
+    const resolvedNote =
+      note === "__local_missing__"
+        ? tr("本地数据未加载，等待自动任务生成", "Local snapshot unavailable — awaiting scheduled update")
+        : note;
+    const fallbackSrc =
+      data.source === "等待自动任务更新"
+        ? tr("等待自动任务更新", "Awaiting scheduled update")
+        : data.source;
+    source.textContent = resolvedNote || fallbackSrc || "data/stocks.json";
+  }
+  if (liveStatus && (lastLiveStatusKey || data.liveStatus)) {
+    setDynamicText(liveStatus, lastLiveStatusKey ? liveStatusText(lastLiveStatusKey) : data.liveStatus);
+  }
 
   // Cache previous values for animation
   const prevValues = new Map();
@@ -464,12 +528,12 @@ function renderStocks(data, note) {
       const percentPrefix = hasChange && percent > 0 ? "+" : "";
       const changeText = hasChange
         ? `${changePrefix}${change.toFixed(2)} (${percentPrefix}${percent.toFixed(2)}%)`
-        : "等待更新";
+        : tr("等待更新", "Waiting for update");
       const quoteDate = item.quoteTime
-        ? `报价时间 ${formatStockDate(item.quoteTime)}`
+        ? `${tr("报价时间", "Quoted")} ${formatStockDate(item.quoteTime)}`
         : item.date
-          ? `报价日 ${escapeHtml(item.date)}`
-          : "报价日 --";
+          ? `${tr("报价日", "Date")} ${escapeHtml(item.date)}`
+          : tr("报价日 --", "Date --");
       const session = formatQuoteSession(item);
       const priceLabel = formatPriceLabel(item);
       const errorClass = item.error ? " error" : "";
@@ -537,8 +601,10 @@ function renderRiskRadar(data) {
   const source = document.getElementById("risk-source");
   if (!grid) return;
 
+  lastRiskData = data;
+  lastRiskSourceError = null;
   const symbols = Array.isArray(data.symbols) ? data.symbols : [];
-  if (updated) updated.textContent = "更新时间 " + formatStockDate(data.updatedAt);
+  setDynamicText(updated, tr("更新时间 ", "Updated ") + formatStockDate(data.updatedAt));
   if (source) source.textContent = data.source || "Live quote endpoint";
   const riskHistory = rememberRiskHistory(symbols);
   updateRiskSummary(symbols, riskHistory);
@@ -562,16 +628,18 @@ function renderRiskRadar(data) {
 
   grid.innerHTML = symbols
     .map(function (item) {
-      const meta = riskMeta[item.symbol] || { label: item.kind || "Risk", note: "宏观变量" };
+      const meta = riskMeta[item.symbol] || { label: item.kind || "Risk", labelEn: item.kind || "Risk", note: "宏观变量", noteEn: "Macro gauge" };
+      const metaLabel = isEnLang() ? meta.labelEn || meta.label : meta.label;
+      const metaNote = isEnLang() ? meta.noteEn || meta.note : meta.note;
       const signal = riskSignal(item, riskHistory);
       const change = adjustedRiskNumber(item, item.change);
       const direction = change === null ? "flat" : change > 0 ? "up" : change < 0 ? "down" : "flat";
       const tone = item.error ? "error" : signal.level;
       const quoteDate = item.quoteTime
-        ? `报价时间 ${formatStockDate(item.quoteTime)}`
+        ? `${tr("报价时间", "Quoted")} ${formatStockDate(item.quoteTime)}`
         : item.date
-          ? `报价日 ${escapeHtml(item.date)}`
-          : "报价日 --";
+          ? `${tr("报价日", "Date")} ${escapeHtml(item.date)}`
+          : tr("报价日 --", "Date --");
 
       const valueNum = adjustedRiskNumber(item, item.close);
       const valueStr = formatRiskValue(item);
@@ -581,13 +649,13 @@ function renderRiskRadar(data) {
               <article class="risk-card ${escapeHtml(tone)}" data-symbol="${escapeHtml(item.symbol)}">
                 <div class="risk-card-top">
                   <strong>${escapeHtml(item.symbol)}</strong>
-                  <span>${escapeHtml(meta.label)}</span>
+                  <span>${escapeHtml(metaLabel)}</span>
                 </div>
                 <p class="risk-name">${escapeHtml(item.name || item.symbol)}</p>
                 <div class="risk-value" data-value="${Number.isFinite(valueNum) ? valueNum : ""}">${escapeHtml(valueStr)}</div>
                 <div class="risk-change ${direction}" data-value="${Number.isFinite(change) ? change : ""}">${escapeHtml(changeStr)}</div>
                 <div class="risk-verdict">${escapeHtml(signal.title)}</div>
-                <div class="risk-note">${escapeHtml(signal.note || meta.note)} · ${quoteDate}</div>
+                <div class="risk-note">${escapeHtml(signal.note || metaNote)} · ${quoteDate}</div>
               </article>
             `;
     })
@@ -605,8 +673,8 @@ function renderRiskRadar(data) {
       if (valueEl && Number.isFinite(newValue)) {
         const prevValue = prevValues.get(symbol + "-value");
         if (Number.isFinite(prevValue) && prevValue !== newValue) {
-          const isPercent = item.symbol === "US10Y";
-          const isPrice = item.symbol === "WTI" || item.symbol === "GOLD";
+          const isPercent = symbol === "US10Y";
+          const isPrice = symbol === "WTI" || symbol === "GOLD";
           const formatter = (v) => (isPercent ? v.toFixed(2) + "%" : isPrice ? "$" + v.toFixed(2) : v.toFixed(2));
           animateValue(valueEl, prevValue, newValue, 500, formatter);
         }
@@ -616,7 +684,7 @@ function renderRiskRadar(data) {
         if (Number.isFinite(prevChange) && prevChange !== newChange) {
           const direction = newChange > 0 ? "up" : newChange < 0 ? "down" : "flat";
           changeEl.className = `risk-change ${direction}`;
-          const isPercent = item.symbol === "US10Y";
+          const isPercent = symbol === "US10Y";
           const unit = isPercent ? "pt" : "";
           const formatter = (v) => (v > 0 ? "+" : "") + v.toFixed(2) + unit;
           animateValue(changeEl, prevChange, newChange, 500, formatter);
@@ -1054,14 +1122,14 @@ function updateCalendarRadarVisualization(events) {
       const date = new Date(minDate);
       date.setDate(minDate.getDate() + i);
       const x = padding.left + (i / totalDays) * plotWidth;
-      const label = date.toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" });
+      const label = date.toLocaleDateString(dateLocale(), { month: "2-digit", day: "2-digit" });
       axisHtml += `<text x="${x}" y="${padding.top - 8}" text-anchor="middle">${label}</text>`;
     }
     // Today marker on axis
     const todayIdx = Math.round((today - minDate) / 86400000);
     if (todayIdx >= 0 && todayIdx <= totalDays) {
       const x = padding.left + (todayIdx / totalDays) * plotWidth;
-      axisHtml += `<text x="${x}" y="${padding.top - 28}" text-anchor="middle" fill="var(--neon-green)" font-weight="900">今天</text>`;
+      axisHtml += `<text x="${x}" y="${padding.top - 28}" text-anchor="middle" fill="var(--neon-green)" font-weight="900">${tr("今天", "Today")}</text>`;
     }
     axisGroup.innerHTML = axisHtml;
   }
@@ -1105,13 +1173,14 @@ function updateCalendarRadarVisualization(events) {
       const radius = 8;
 
       // Format date for display
-      const dateStr = date.toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" });
+      const dateStr = date.toLocaleDateString(dateLocale(), { month: "2-digit", day: "2-digit" });
+      const loc = window.LemonI18n ? window.LemonI18n.localizeEvent(event) : event;
 
       eventsHtml += `
-                                                                          <g class="calendar-radar-event" data-type="${type}" data-title="${escapeHtml(event.title)}" data-date="${dateStr}" data-focus="${escapeHtml(event.focus)}" transform="translate(${x}, ${y})">
+                                                                          <g class="calendar-radar-event" data-type="${type}" data-title="${escapeHtml(loc.title)}" data-date="${dateStr}" data-focus="${escapeHtml(loc.focus)}" transform="translate(${x}, ${y})">
                                                                             <circle r="${radius}" fill="${row.color}" fill-opacity="0.3" stroke="${row.color}" stroke-width="2" />
                                                                             <circle r="4" fill="${row.color}" />
-                                                                            <text x="0" y="${-radius - 6}" text-anchor="middle" font-size="8px">${escapeHtml(event.symbol || event.title.split(" ")[0])}</text>
+                                                                            <text x="0" y="${-radius - 6}" text-anchor="middle" font-size="8px">${escapeHtml(loc.symbol || loc.title.split(" ")[0])}</text>
                                                                           </g>
                                                                         `;
     });
@@ -1133,7 +1202,7 @@ function updateCalendarRadarVisualization(events) {
                                                                         <div class="calendar-radar-legend-item ${row.key}">
                                                                           <span class="calendar-radar-legend-dot"></span>
                                                                           <span class="calendar-radar-legend-label">${row.label}</span>
-                                                                          <span class="calendar-radar-legend-value">${count} 项</span>
+                                                                          <span class="calendar-radar-legend-value">${isEnLang() ? `${count}` : `${count} 项`}</span>
                                                                         </div>
                                                                       `;
     })
@@ -1151,8 +1220,8 @@ function eventDateValue(event) {
 function formatEventDate(event) {
   if (event.dateLabel) return event.dateLabel;
   const date = eventDateValue(event);
-  if (!date) return "待确认";
-  return date.toLocaleDateString("zh-CN", {
+  if (!date) return tr("待确认", "TBD");
+  return date.toLocaleDateString(dateLocale(), {
     month: "2-digit",
     day: "2-digit",
     weekday: "short",
@@ -1161,15 +1230,15 @@ function formatEventDate(event) {
 
 function eventState(event) {
   const date = eventDateValue(event);
-  if (!date) return { className: "upcoming", label: "待确认" };
+  if (!date) return { className: "upcoming", label: tr("待确认", "TBD") };
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const eventDay = new Date(date);
   eventDay.setHours(0, 0, 0, 0);
   const diffDays = Math.round((eventDay - today) / 86400000);
-  if (diffDays === 0) return { className: "today", label: "今天" };
-  if (diffDays > 0) return { className: "upcoming", label: diffDays + " 天后" };
-  return { className: "past", label: "已过" };
+  if (diffDays === 0) return { className: "today", label: tr("今天", "Today") };
+  if (diffDays > 0) return { className: "upcoming", label: isEnLang() ? `in ${diffDays}d` : diffDays + " 天后" };
+  return { className: "past", label: tr("已过", "Past") };
 }
 
 function eventSortRank(event) {
@@ -1206,15 +1275,16 @@ function renderMarketCalendar() {
     events
       .map(function (event) {
         const state = eventState(event);
-        const tags = Array.isArray(event.tags) ? event.tags : [];
+        const loc = window.LemonI18n ? window.LemonI18n.localizeEvent(event) : event;
+        const tags = Array.isArray(loc.tags) ? loc.tags : [];
         return `
               <article class="event-card ${escapeHtml(state.className)}">
                 <div class="event-topline">
                   <span class="event-date">${escapeHtml(formatEventDate(event))}</span>
-                  <span class="event-type">${escapeHtml(event.type)} · ${escapeHtml(state.label)}</span>
+                  <span class="event-type">${escapeHtml(loc.type)} · ${escapeHtml(state.label)}</span>
                 </div>
-                <h3>${escapeHtml(event.title)}</h3>
-                <p>${escapeHtml(event.focus)}</p>
+                <h3>${escapeHtml(loc.title)}</h3>
+                <p>${escapeHtml(loc.focus)}</p>
                 <div class="event-tags">
                   ${tags
                     .map(function (tag) {
@@ -1225,9 +1295,14 @@ function renderMarketCalendar() {
               </article>
             `;
       })
-      .join("") || '<p class="event-card">近期事件已结束，等待下一次日历更新。</p>';
+      .join("") || `<p class="event-card">${tr("近期事件已结束，等待下一次日历更新。", "Recent events have passed — awaiting the next calendar update.")}</p>`;
 
-  if (status) status.textContent = "已加载 " + events.length + " 个近期重点事件 · 手动维护";
+  setDynamicText(
+    status,
+    isEnLang()
+      ? `${events.length} upcoming key ${events.length === 1 ? "event" : "events"} · Curated manually`
+      : "已加载 " + events.length + " 个近期重点事件 · 手动维护",
+  );
 
   // Update calendar radar visualization
   if (typeof updateCalendarRadarVisualization === "function") {
@@ -1267,27 +1342,30 @@ function fetchLiveStocks() {
   });
 }
 
-function setLiveStockStatus(message) {
+function setLiveStockStatus(message, key) {
+  if (key) lastLiveStatusKey = key;
   const liveStatus = document.getElementById("stocks-live-status");
-  if (liveStatus) liveStatus.textContent = message;
+  setDynamicText(liveStatus, key ? liveStatusText(key) : message);
 }
 
 function refreshLiveStocks() {
   return fetchLiveStocks()
     .then(function (data) {
-      data.liveStatus = "实时刷新中 · 每 30 秒";
+      lastLiveStatusKey = "live";
+      data.liveStatus = liveStatusText("live");
       renderStocks(data, data.source || "Live quote endpoint");
     })
     .catch(function () {
-      setLiveStockStatus("实时刷新失败，保留每日快照");
+      setLiveStockStatus("", "failed");
     });
 }
 
 function refreshRiskRadar() {
   const url = riskRadarUrl();
   if (!url) {
+    lastRiskSourceError = "unconfigured";
     const source = document.getElementById("risk-source");
-    if (source) source.textContent = "实时接口未配置";
+    if (source) source.textContent = tr("实时接口未配置", "Live endpoint not configured");
     return;
   }
 
@@ -1298,8 +1376,9 @@ function refreshRiskRadar() {
     })
     .then(renderRiskRadar)
     .catch(function () {
+      lastRiskSourceError = "failed";
       const source = document.getElementById("risk-source");
-      if (source) source.textContent = "风险雷达刷新失败";
+      if (source) source.textContent = tr("风险雷达刷新失败", "Risk radar refresh failed");
     });
 }
 
@@ -1311,7 +1390,7 @@ function startRiskRadarRefresh() {
 
 function startLiveStockRefresh() {
   if (!LIVE_QUOTES_ENDPOINT) {
-    setLiveStockStatus("实时接口未配置，当前显示每日快照");
+    setLiveStockStatus("", "unconfigured");
     return;
   }
   refreshLiveStocks();
@@ -1329,6 +1408,14 @@ function formatFlowMoney(value) {
   return "$" + number.toFixed(0);
 }
 
+function flowDirectionLabel(direction) {
+  if (!isEnLang()) return direction || "--";
+  if (direction === "Call偏强") return "Call Skew";
+  if (direction === "Put偏强") return "Put Skew";
+  if (direction === "相对均衡") return "Balanced";
+  return direction || "--";
+}
+
 function flowSignalDecision(signal) {
   const direction = signal.direction || "相对均衡";
   const unusual = Boolean(signal.unusual);
@@ -1336,51 +1423,64 @@ function flowSignalDecision(signal) {
   if (direction === "Call偏强" && unusual) {
     return {
       priority: 5,
-      label: "优先观察",
+      label: tr("优先观察", "Priority Watch"),
       tone: "candidate",
-      note: "Call 成交占优且活跃度异常，加入候选；仍需等待股价趋势确认。",
+      note: tr(
+        "Call 成交占优且活跃度异常，加入候选；仍需等待股价趋势确认。",
+        "Heavy Call volume with unusual activity — added to watchlist; wait for price trend confirmation.",
+      ),
     };
   }
   if (direction === "Call偏强") {
     return {
       priority: 4,
-      label: "Call 活跃",
+      label: tr("Call 活跃", "Active Calls"),
       tone: "watch",
-      note: "Call 成交占优，但尚未达到异常水平，先观察价格是否同步转强。",
+      note: tr(
+        "Call 成交占优，但尚未达到异常水平，先观察价格是否同步转强。",
+        "Call volume leads but stays below unusual thresholds — watch if price confirms.",
+      ),
     };
   }
   if (direction === "相对均衡" && unusual) {
     return {
       priority: 3,
-      label: "波动放大",
+      label: tr("波动放大", "Elevated Vol"),
       tone: "watch",
-      note: "成交活跃但方向不明确，适合等待突破，不适合仅凭期权数据追入。",
+      note: tr(
+        "成交活跃但方向不明确，适合等待突破，不适合仅凭期权数据追入。",
+        "Unusual activity without clear skew — wait for breakout rather than chasing options flow alone.",
+      ),
     };
   }
   if (direction === "Put偏强") {
     return {
       priority: unusual ? 2 : 1,
-      label: unusual ? "风险升高" : "Put 活跃",
+      label: unusual ? tr("风险升高", "Elevated Risk") : tr("Put 活跃", "Active Puts"),
       tone: "caution",
-      note: unusual ? "Put 成交占优且活跃度异常，优先检查下行风险。" : "Put 成交占优，暂不列为多头候选。",
+      note: unusual
+        ? tr("Put 成交占优且活跃度异常，优先检查下行风险。", "Heavy Put skew with unusual activity — review downside risk first.")
+        : tr("Put 成交占优，暂不列为多头候选。", "Put volume leads — not prioritized as a bullish setup."),
     };
   }
   return {
     priority: 0,
-    label: "等待确认",
+    label: tr("等待确认", "Wait"),
     tone: "watch",
-    note: "方向和活跃度都不突出，暂时不提高观察优先级。",
+    note: tr("方向和活跃度都不突出，暂时不提高观察优先级。", "Neither direction nor activity stands out — keeping on normal watch."),
   };
 }
 
 function flowActivityLabel(signal) {
-  if (signal.unusual) return "异常";
+  if (signal.unusual) return tr("异常", "Unusual");
   const score = Number(signal.riskScore);
-  if (Number.isFinite(score) && score >= 50) return "较高";
-  return "普通";
+  if (Number.isFinite(score) && score >= 50) return tr("较高", "Elevated");
+  return tr("普通", "Normal");
 }
 
 function renderOptionsFlow(data) {
+  lastFlowData = data;
+  lastFlowFailed = false;
   const status = document.getElementById("flow-status");
   const sourceNote = document.getElementById("flow-source-note");
   const kpis = document.getElementById("flow-kpis");
@@ -1404,23 +1504,37 @@ function renderOptionsFlow(data) {
   const ratio = putVolume > 0 ? (callVolume / putVolume).toFixed(2) : callVolume > 0 ? "∞" : "--";
   const isDelayedSnapshot = data.sourceType === "delayed-snapshot";
 
-  if (status) {
-    status.textContent = isDelayedSnapshot
-      ? "Cboe 延迟约 " + (data.delayMinutes || 15) + " 分钟 · 截至 " + formatStockDate(data.dataAsOf || data.updatedAt)
-      : "OCC 最新可用日终 · 数据日 " + (data.dataDate || "无数据");
-  }
-  if (sourceNote) {
-    sourceNote.textContent = isDelayedSnapshot
-      ? "Cboe 当日累计成交量与持仓快照；不识别主动买卖，网站约每小时更新。"
-      : "OCC 官方日终统计；不识别主动买卖，当前作为延迟数据失败时的备用来源。";
-  }
+  setDynamicText(
+    status,
+    isDelayedSnapshot
+      ? tr(
+          "Cboe 延迟约 " + (data.delayMinutes || 15) + " 分钟 · 截至 " + formatStockDate(data.dataAsOf || data.updatedAt),
+          "Cboe ~" + (data.delayMinutes || 15) + "m delayed · as of " + formatStockDate(data.dataAsOf || data.updatedAt),
+        )
+      : tr(
+          "OCC 最新可用日终 · 数据日 " + (data.dataDate || "无数据"),
+          "OCC latest EOD · date " + (data.dataDate || "N/A"),
+        ),
+  );
+  setDynamicText(
+    sourceNote,
+    isDelayedSnapshot
+      ? tr(
+          "Cboe 当日累计成交量与持仓快照；不识别主动买卖，网站约每小时更新。",
+          "Cboe intraday cumulative volume & open interest snapshot; aggressor side not identified; updated ~hourly.",
+        )
+      : tr(
+          "OCC 官方日终统计；不识别主动买卖，当前作为延迟数据失败时的备用来源。",
+          "Official OCC end-of-day totals; aggressor side not identified; used as fallback when delayed snapshots fail.",
+        ),
+  );
 
   if (kpis) {
     kpis.innerHTML = `
-                <div class="flow-kpi"><span>优先观察</span><strong>${candidateCount}</strong></div>
-                <div class="flow-kpi"><span>Call 偏强</span><strong>${callCount}</strong></div>
-                <div class="flow-kpi"><span>Put 偏强</span><strong>${putCount}</strong></div>
-                <div class="flow-kpi"><span>整体 Call / Put</span><strong>${escapeHtml(ratio)}</strong></div>
+                <div class="flow-kpi"><span>${tr("优先观察", "Priority Watch")}</span><strong>${candidateCount}</strong></div>
+                <div class="flow-kpi"><span>${tr("Call 偏强", "Call Skew")}</span><strong>${callCount}</strong></div>
+                <div class="flow-kpi"><span>${tr("Put 偏强", "Put Skew")}</span><strong>${putCount}</strong></div>
+                <div class="flow-kpi"><span>${tr("整体 Call / Put", "Total Call / Put")}</span><strong>${escapeHtml(ratio)}</strong></div>
               `;
   }
 
@@ -1431,7 +1545,7 @@ function renderOptionsFlow(data) {
 
   if (!watchlist) return;
   if (!signals.length) {
-    watchlist.innerHTML = '<div class="flow-empty">当前关注列表没有期权活动信号。</div>';
+    watchlist.innerHTML = `<div class="flow-empty">${tr("当前关注列表没有期权活动信号。", "No options activity signals for the current watchlist.")}</div>`;
     return;
   }
 
@@ -1465,18 +1579,27 @@ function renderOptionsFlow(data) {
             <p class="flow-signal-verdict">${escapeHtml(decision.note)}</p>
             <div class="flow-signal-metrics">
               <div class="flow-signal-metric"><span>Call / Put</span><strong>${escapeHtml(callPutRatio)}</strong></div>
-              <div class="flow-signal-metric"><span>成交 / 持仓</span><strong>${escapeHtml(volumeOi)}</strong></div>
-              <div class="flow-signal-metric"><span>加权期限</span><strong>${escapeHtml(signal.daysToExpiry ?? "--")} 天</strong></div>
+              <div class="flow-signal-metric"><span>${tr("成交 / 持仓", "Vol / OI")}</span><strong>${escapeHtml(volumeOi)}</strong></div>
+              <div class="flow-signal-metric"><span>${tr("加权期限", "Avg DTE")}</span><strong>${escapeHtml(signal.daysToExpiry ?? "--")}${isEnLang() ? "d" : " 天"}</strong></div>
             </div>
-            <span class="flow-signal-score">${escapeHtml(signal.direction || "--")} · 活跃度 ${escapeHtml(flowActivityLabel(signal))} · 活跃分 ${escapeHtml(signal.riskScore ?? "--")}/100</span>
+            <span class="flow-signal-score">${escapeHtml(flowDirectionLabel(signal.direction))} · ${tr("活跃度", "Activity")} ${escapeHtml(flowActivityLabel(signal))} · ${tr("活跃分", "Score")} ${escapeHtml(signal.riskScore ?? "--")}/100</span>
           </article>
         `;
     })
     .join("");
 }
 
-function refreshOptionsFlow() {
+function renderOptionsFlowError() {
+  lastFlowFailed = true;
   const status = document.getElementById("flow-status");
+  setDynamicText(status, tr("期权活动数据暂时不可用", "Options activity data temporarily unavailable"));
+  const watchlist = document.getElementById("flow-watchlist");
+  if (watchlist) {
+    watchlist.innerHTML = `<div class="flow-empty">${tr("等待自动任务生成最新期权活动数据。", "Waiting for scheduled job to generate the latest options data.")}</div>`;
+  }
+}
+
+function refreshOptionsFlow() {
   const url = new URL(OPTIONS_FLOW_DATA_URL, window.location.href);
   url.searchParams.set("_", Date.now().toString());
   fetch(url.toString(), { cache: "no-store" })
@@ -1492,13 +1615,7 @@ function refreshOptionsFlow() {
       return data;
     })
     .then(renderOptionsFlow)
-    .catch(function () {
-      if (status) status.textContent = "期权活动数据暂时不可用";
-      const watchlist = document.getElementById("flow-watchlist");
-      if (watchlist) {
-        watchlist.innerHTML = '<div class="flow-empty">等待自动任务生成最新期权活动数据。</div>';
-      }
-    });
+    .catch(renderOptionsFlowError);
 }
 
 function startOptionsFlowRefresh() {
@@ -1509,13 +1626,15 @@ function startOptionsFlowRefresh() {
 
 fetchStockSnapshot()
   .then(function (response) {
-    response.liveStatus = LIVE_QUOTES_ENDPOINT ? "准备实时刷新" : "实时接口未配置，当前显示每日快照";
+    lastLiveStatusKey = LIVE_QUOTES_ENDPOINT ? "ready" : "unconfigured";
+    response.liveStatus = liveStatusText(lastLiveStatusKey);
     renderStocks(response);
     startLiveStockRefresh();
   })
   .catch(function () {
-    fallbackStockData.liveStatus = "本地数据未加载";
-    renderStocks(fallbackStockData, "本地数据未加载，等待自动任务生成");
+    lastLiveStatusKey = "localMissing";
+    fallbackStockData.liveStatus = liveStatusText("localMissing");
+    renderStocks(fallbackStockData, "__local_missing__");
     startLiveStockRefresh();
   });
 // A failure in one dashboard section must not stop the weather/FX widgets below from initializing.
@@ -1611,12 +1730,67 @@ function writeWidgetCache(key, value) {
   } catch (error) {}
 }
 
+const weatherDescriptionsEn = {
+  0: "Clear",
+  1: "Mostly Clear",
+  2: "Partly Cloudy",
+  3: "Overcast",
+  45: "Fog",
+  48: "Rime Fog",
+  51: "Light Drizzle",
+  53: "Drizzle",
+  55: "Heavy Drizzle",
+  56: "Light Freezing Drizzle",
+  57: "Heavy Freezing Drizzle",
+  61: "Light Rain",
+  63: "Rain",
+  65: "Heavy Rain",
+  66: "Freezing Rain",
+  67: "Heavy Freezing Rain",
+  71: "Light Snow",
+  73: "Snow",
+  75: "Heavy Snow",
+  77: "Snow Grains",
+  80: "Light Showers",
+  81: "Showers",
+  82: "Heavy Showers",
+  85: "Light Snow Showers",
+  86: "Heavy Snow Showers",
+  95: "Thunderstorm",
+  96: "Thunderstorm & Hail",
+  99: "Severe Thunderstorm",
+};
+
+function weatherLabel(weather) {
+  if (isEnLang()) {
+    if (weather.code !== undefined && weatherDescriptionsEn[weather.code]) {
+      return weatherDescriptionsEn[weather.code];
+    }
+    return weather.descEn || weather.desc || "Weather";
+  }
+  if (weather.code !== undefined && weatherDescriptions[weather.code]) {
+    return weatherDescriptions[weather.code];
+  }
+  return weather.desc || "天气更新";
+}
+
 function renderWeather(weather, isCached) {
+  lastWeatherState = { weather, isCached, failed: false };
   const currentEl = document.getElementById("weather-current");
   const detailEl = document.getElementById("weather-detail");
   if (!currentEl || !detailEl) return;
-  currentEl.textContent = `${weather.temp}°C · ${weather.desc}`;
-  detailEl.textContent = `湿度 ${weather.humidity}% · 风速 ${weather.wind} km/h${isCached ? " · 缓存" : ""}`;
+  setDynamicText(currentEl, `${weather.temp}°C · ${weatherLabel(weather)}`);
+  detailEl.textContent = isEnLang()
+    ? `Humidity ${weather.humidity}% · Wind ${weather.wind} km/h${isCached ? " · Cached" : ""}`
+    : `湿度 ${weather.humidity}% · 风速 ${weather.wind} km/h${isCached ? " · 缓存" : ""}`;
+}
+
+function renderWeatherUnavailable() {
+  lastWeatherState = { failed: true };
+  const currentEl = document.getElementById("weather-current");
+  const detailEl = document.getElementById("weather-detail");
+  setDynamicText(currentEl, tr("天气不可用", "Weather unavailable"));
+  if (detailEl) detailEl.textContent = tr("稍后再试", "Try again later");
 }
 
 function loadWeatherFromOpenMeteo() {
@@ -1626,8 +1800,10 @@ function loadWeatherFromOpenMeteo() {
     const current = data && data.current;
     if (!current) throw new Error("Open-Meteo data unavailable");
     return {
+      code: current.weather_code,
       temp: Math.round(current.temperature_2m),
       desc: weatherDescriptions[current.weather_code] || "天气更新",
+      descEn: weatherDescriptionsEn[current.weather_code] || "Weather",
       humidity: Math.round(current.relative_humidity_2m),
       wind: Math.round(current.wind_speed_10m),
     };
@@ -1638,13 +1814,12 @@ function loadWeatherFromWttr() {
   return fetchJsonWithTimeout("https://wttr.in/Toronto?format=j1&lang=zh").then(function (data) {
     const current = data && data.current_condition && data.current_condition[0];
     if (!current) throw new Error("wttr.in data unavailable");
-    const desc =
-      (current.lang_zh && current.lang_zh[0] && current.lang_zh[0].value) ||
-      (current.weatherDesc && current.weatherDesc[0] && current.weatherDesc[0].value) ||
-      "天气更新";
+    const descEn = (current.weatherDesc && current.weatherDesc[0] && current.weatherDesc[0].value) || "Weather";
+    const desc = (current.lang_zh && current.lang_zh[0] && current.lang_zh[0].value) || descEn || "天气更新";
     return {
       temp: Math.round(Number(current.temp_C)),
       desc: desc.trim(),
+      descEn: descEn.trim(),
       humidity: Math.round(Number(current.humidity)),
       wind: Math.round(Number(current.windspeedKmph)),
     };
@@ -1661,38 +1836,53 @@ tryInOrder([loadWeatherFromOpenMeteo, loadWeatherFromWttr])
   })
   .catch(function () {
     if (cachedWeather) return;
-    const currentEl = document.getElementById("weather-current");
-    const detailEl = document.getElementById("weather-detail");
-    if (currentEl) currentEl.textContent = "天气不可用";
-    if (detailEl) detailEl.textContent = "稍后再试";
+    renderWeatherUnavailable();
   });
 
 function renderExchangeRates(fx, isCached) {
+  lastFxState = { fx, isCached, failed: false };
   const usdCadEl = document.getElementById("usd-cad-rate");
   const usdCadDetailEl = document.getElementById("usd-cad-detail");
   const cadCnyEl = document.getElementById("cad-cny-rate");
   const cnyCadDetailEl = document.getElementById("cny-cad-detail");
   const cadCny = fx.usdCny / fx.usdCad;
   const cnyCad = fx.usdCad / fx.usdCny;
+  const updatedLabel = fx.rawUpdated ? formatFxDate(fx.rawUpdated) : fx.updated === "实时汇率" ? tr("实时汇率", "Live rate") : fx.updated;
 
-  if (usdCadEl) usdCadEl.textContent = `1 USD = ${fx.usdCad.toFixed(4)} CAD`;
-  if (usdCadDetailEl) usdCadDetailEl.textContent = `更新 ${fx.updated}${isCached ? " · 缓存" : ""}`;
-  if (cadCnyEl) cadCnyEl.textContent = `1 CAD = ${cadCny.toFixed(4)} CNY`;
+  setDynamicText(usdCadEl, `1 USD = ${fx.usdCad.toFixed(4)} CAD`);
+  if (usdCadDetailEl) {
+    usdCadDetailEl.textContent = isEnLang()
+      ? `Updated ${updatedLabel}${isCached ? " · Cached" : ""}`
+      : `更新 ${updatedLabel}${isCached ? " · 缓存" : ""}`;
+  }
+  setDynamicText(cadCnyEl, `1 CAD = ${cadCny.toFixed(4)} CNY`);
   if (cnyCadDetailEl) cnyCadDetailEl.textContent = `1 CNY = ${cnyCad.toFixed(4)} CAD`;
+}
+
+function renderFxUnavailable() {
+  lastFxState = { failed: true };
+  const usdCadEl = document.getElementById("usd-cad-rate");
+  const usdCadDetailEl = document.getElementById("usd-cad-detail");
+  const cadCnyEl = document.getElementById("cad-cny-rate");
+  const cnyCadDetailEl = document.getElementById("cny-cad-detail");
+  setDynamicText(usdCadEl, tr("汇率不可用", "Rate unavailable"));
+  if (usdCadDetailEl) usdCadDetailEl.textContent = tr("稍后再试", "Try again later");
+  setDynamicText(cadCnyEl, tr("汇率不可用", "Rate unavailable"));
+  if (cnyCadDetailEl) cnyCadDetailEl.textContent = tr("稍后再试", "Try again later");
 }
 
 function formatFxDate(value) {
   const date = value ? new Date(value) : null;
   return date && !Number.isNaN(date.getTime())
-    ? date.toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" })
-    : "实时汇率";
+    ? date.toLocaleDateString(dateLocale(), { month: "2-digit", day: "2-digit" })
+    : tr("实时汇率", "Live rate");
 }
 
 function toFxRates(usdCad, usdCny, updated) {
   const cad = Number(usdCad);
   const cny = Number(usdCny);
   if (!(cad > 0) || !(cny > 0)) throw new Error("Exchange rates unavailable");
-  return { usdCad: cad, usdCny: cny, updated: formatFxDate(updated) };
+  return { usdCad: cad, usdCny: cny, updated: formatFxDate(updated), rawUpdated: updated || null };
 }
 
 function loadFxFromErApi() {
@@ -1725,14 +1915,7 @@ tryInOrder([
   })
   .catch(function () {
     if (cachedFx) return;
-    const usdCadEl = document.getElementById("usd-cad-rate");
-    const usdCadDetailEl = document.getElementById("usd-cad-detail");
-    const cadCnyEl = document.getElementById("cad-cny-rate");
-    const cnyCadDetailEl = document.getElementById("cny-cad-detail");
-    if (usdCadEl) usdCadEl.textContent = "汇率不可用";
-    if (usdCadDetailEl) usdCadDetailEl.textContent = "稍后再试";
-    if (cadCnyEl) cadCnyEl.textContent = "汇率不可用";
-    if (cnyCadDetailEl) cnyCadDetailEl.textContent = "稍后再试";
+    renderFxUnavailable();
   });
 
 function asPositiveNumber(value) {
@@ -1746,12 +1929,14 @@ function formatCadCryptoPrice(value) {
 }
 
 function renderCryptoPrices(bitcoinCad, ethereumCad, sourceLabel) {
+  lastCryptoState = { bitcoinCad, ethereumCad, sourceLabel, failed: false };
   const div = document.getElementById("crypto-prices");
   if (!div) return;
+  if (div.hasAttribute("data-i18n")) div.removeAttribute("data-i18n");
   const btcPrice = formatCadCryptoPrice(bitcoinCad);
   const ethPrice = formatCadCryptoPrice(ethereumCad);
   if (!btcPrice || !ethPrice) {
-    div.textContent = "Crypto prices unavailable.";
+    div.textContent = tr("加密货币价格暂不可用。", "Crypto prices unavailable.");
     return;
   }
   div.innerHTML = `
@@ -1759,7 +1944,7 @@ function renderCryptoPrices(bitcoinCad, ethereumCad, sourceLabel) {
         <b>BTC</b>: $${btcPrice} CAD<br>
         <img src="https://assets.coingecko.com/coins/images/279/large/ethereum.png" alt="ETH">
         <b>ETH</b>: $${ethPrice} CAD<br>
-        <small>Source: ${escapeHtml(sourceLabel)}</small>
+        <small>${tr("来源", "Source")}: ${escapeHtml(sourceLabel)}</small>
       `;
 }
 
@@ -1834,8 +2019,9 @@ loadCoinGeckoCrypto()
   .catch(loadCoinbaseCrypto)
   .catch(loadQuoteProxyCrypto)
   .catch(function () {
+    lastCryptoState = { failed: true };
     const div = document.getElementById("crypto-prices");
-    if (div) div.textContent = "Crypto prices unavailable.";
+    setDynamicText(div, tr("加密货币价格暂不可用。", "Crypto prices unavailable."));
   });
 
 function visitorCounterUrl(path) {
@@ -1865,18 +2051,27 @@ function setVisitorCounterStatus(message) {
   if (status) status.textContent = message;
 }
 
+function visitorStatusLabel(key) {
+  if (key === "new") return tr("新访客", "New visitor");
+  if (key === "counted") return tr("已统计", "Counted");
+  if (key === "unavailable") return tr("统计不可用", "Stats unavailable");
+  return tr("统计待配置", "Stats pending");
+}
+
 function renderVisitorStats(data) {
+  lastVisitorState = { key: data.countedVisitor ? "new" : "counted", data };
   const pageViews = document.getElementById("page-view-count");
   const visitors = document.getElementById("visitor-count");
   if (pageViews) pageViews.textContent = formatNumber(data.pageViews, { maximumFractionDigits: 0 });
   if (visitors) visitors.textContent = formatNumber(data.visitors, { maximumFractionDigits: 0 });
-  setVisitorCounterStatus(data.countedVisitor ? "新访客" : "已统计");
+  setVisitorCounterStatus(visitorStatusLabel(lastVisitorState.key));
 }
 
 function recordVisit() {
   const url = visitorCounterUrl("/hit");
   if (!url) {
-    setVisitorCounterStatus("统计待配置");
+    lastVisitorState = { key: "pending", data: null };
+    setVisitorCounterStatus(visitorStatusLabel("pending"));
     return;
   }
 
@@ -1894,11 +2089,53 @@ function recordVisit() {
     })
     .then(renderVisitorStats)
     .catch(function () {
-      setVisitorCounterStatus("统计不可用");
+      lastVisitorState = { key: "unavailable", data: null };
+      setVisitorCounterStatus(visitorStatusLabel("unavailable"));
     });
 }
 
 recordVisit();
+
+window.addEventListener("lemon:langchange", function () {
+  if (lastStocksState) renderStocks(lastStocksState.data, lastStocksState.note);
+  else if (lastLiveStatusKey) setLiveStockStatus("", lastLiveStatusKey);
+
+  if (lastRiskData) renderRiskRadar(lastRiskData);
+  else if (lastRiskSourceError) {
+    const source = document.getElementById("risk-source");
+    if (source) {
+      source.textContent =
+        lastRiskSourceError === "unconfigured"
+          ? tr("实时接口未配置", "Live endpoint not configured")
+          : tr("风险雷达刷新失败", "Risk radar refresh failed");
+    }
+  }
+
+  renderMarketCalendar();
+
+  if (lastFlowData) renderOptionsFlow(lastFlowData);
+  else if (lastFlowFailed) renderOptionsFlowError();
+
+  if (lastWeatherState) {
+    if (lastWeatherState.failed) renderWeatherUnavailable();
+    else renderWeather(lastWeatherState.weather, lastWeatherState.isCached);
+  }
+
+  if (lastFxState) {
+    if (lastFxState.failed) renderFxUnavailable();
+    else renderExchangeRates(lastFxState.fx, lastFxState.isCached);
+  }
+
+  if (lastCryptoState) {
+    if (lastCryptoState.failed) {
+      setDynamicText(document.getElementById("crypto-prices"), tr("加密货币价格暂不可用。", "Crypto prices unavailable."));
+    } else {
+      renderCryptoPrices(lastCryptoState.bitcoinCad, lastCryptoState.ethereumCad, lastCryptoState.sourceLabel);
+    }
+  }
+
+  setVisitorCounterStatus(visitorStatusLabel(lastVisitorState.key));
+});
 
 // ===== Background FX: glowing particle field with gentle mouse follow =====
 (function initBgFx() {

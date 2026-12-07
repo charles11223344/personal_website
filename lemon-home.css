@@ -36,7 +36,14 @@
 .home-page .nav-wrap {
   width: min(var(--home-width), calc(100% - 36px));
   min-height: 72px;
-  gap: 28px;
+  gap: 14px;
+}
+
+.home-page .header-controls {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
 }
 
 .home-page .brand {
@@ -67,6 +74,7 @@
 }
 
 .home-page .nav-links {
+  margin-left: auto;
   gap: 3px;
 }
 
@@ -156,6 +164,21 @@
 .home-page .hero {
   min-height: min(820px, calc(100svh - 72px));
   border-bottom: 1px solid var(--lm-line);
+}
+
+html[data-lang="en"] .home-page .hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+
+html[data-lang="en"] .home-page .hero .h1-line {
+  display: inline;
+}
+
+html[data-lang="en"] .home-page .hero .h1-line + .h1-line::before {
+  content: " ";
 }
 
 .home-page .hero-bg {
@@ -1144,10 +1167,32 @@ html.dashboard-enhanced .home-page .dashboard-tabs-wrap {
 @media (max-width: 680px) {
   .home-page .nav-wrap {
     width: min(100% - 28px, var(--home-width));
+    gap: 8px;
+  }
+
+  .home-page .header-controls {
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .home-page .header-controls .nav-toggle:not([hidden]) {
+    margin-left: 0;
   }
 
   .home-page .brand-text strong {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .home-page .lang-switch {
+    height: 34px;
+    font-size: 0.68rem;
+  }
+
+  .home-page .lang-switch .lang-opt {
+    min-width: 24px;
+    height: 26px;
+    padding: 0 6px;
   }
 
   .home-page html.nav-enhanced .nav-links,

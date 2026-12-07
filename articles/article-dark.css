@@ -156,6 +156,67 @@
   color: var(--lm-lemon-bright);
 }
 
+.article-page .article-header-actions {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.article-page .article-lang-banner {
+  margin: 0 0 20px;
+}
+
+@media (max-width: 620px) {
+  .article-page .nav-wrap {
+    width: calc(100% - 28px);
+    gap: 8px;
+  }
+
+  .article-page .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    gap: 8px;
+  }
+
+  .article-page .brand img {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .article-page .brand span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .article-page .brand small {
+    display: none;
+  }
+
+  .article-page .nav-link {
+    padding: 7px 10px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .article-page .lang-switch {
+    height: 32px;
+    font-size: 0.66rem;
+  }
+
+  .article-page .lang-switch .lang-opt {
+    min-width: 22px;
+    height: 24px;
+    padding: 0 6px;
+  }
+}
+
 /* Article hero */
 .article-page .article-hero {
   position: relative;
