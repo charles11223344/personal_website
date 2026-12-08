@@ -1118,6 +1118,16 @@ html.dashboard-enhanced .home-page .dashboard-tabs-wrap {
   background: var(--lm-surface-raised);
 }
 
+@media (max-width: 1040px) and (min-width: 681px) {
+  .home-page .nav-links a:not(.nav-cta):nth-child(4) {
+    display: inline-flex;
+  }
+
+  .home-page .nav-links a:not(.nav-cta):nth-child(n + 5) {
+    display: none;
+  }
+}
+
 @media (max-width: 1040px) {
   .home-page .hero-inner.hero-grid {
     grid-template-columns: 1fr;

@@ -225,6 +225,7 @@ const server = http.createServer((req, res) => {
     assert.equal(await p.locator("#hero-latest-link").getAttribute("href"), content.articles[0].url);
     assert.equal(await p.locator("#hero-feature-date").innerText(), latestDate);
     assert.equal(await p.locator('.nav-links a[href="archive.html"]').count(), 1);
+    assert.equal(await p.locator('.nav-links a[href="simulator.html"]').count(), 1);
     await p.locator(".wechat-qr-block").scrollIntoViewIfNeeded();
     await p.waitForFunction(() => {
       const image = document.querySelector(".wechat-qr-block img");
@@ -236,7 +237,7 @@ const server = http.createServer((req, res) => {
     await p.setViewportSize({ width: 375, height: 1000 });
     await p.locator('.nav-toggle').click();
     assert.equal(await p.locator('.nav-toggle').getAttribute('aria-expanded'), 'true');
-    assert.equal(await p.locator('.nav-links a:visible').count(), 6);
+    assert.equal(await p.locator('.nav-links a:visible').count(), 7);
     await p.keyboard.press('Escape');
     assert.equal(await p.locator('.nav-toggle').getAttribute('aria-expanded'), 'false');
     await p.setViewportSize({ width: 1440, height: 1000 });
