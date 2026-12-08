@@ -159,6 +159,7 @@ class ContentIndexTests(unittest.TestCase):
         for page, expected_canonical in [
             ("index.html", "https://lemonhouse.app/"),
             ("archive.html", "https://lemonhouse.app/archive.html"),
+            ("simulator.html", "https://lemonhouse.app/simulator.html"),
             ("about.html", "https://lemonhouse.app/about.html"),
         ]:
             html = (ROOT / page).read_text(encoding="utf-8")
@@ -174,6 +175,7 @@ class ContentIndexTests(unittest.TestCase):
         self.assertEqual(list(ROOT.glob(".tmp-*")), [])
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("https://lemonhouse.app/about.html", sitemap)
+        self.assertIn("https://lemonhouse.app/simulator.html", sitemap)
         self.assertNotIn("<loc>https://lemonhouse.app/stock.html</loc>", sitemap)
         self.assertIn("https://lemonhouse.app/stock.html?symbol=NVDA", sitemap)
         self.assertIn("https://lemonhouse.app/stock.html?symbol=MU", sitemap)

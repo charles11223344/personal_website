@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test:contact": "node --experimental-test-coverage --test-coverage-include=contact-form.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 --test tests/contact-form.unit.test.cjs",
+    "test:sim": "node --experimental-test-coverage --test-coverage-include=simulator-engine.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 --test tests/simulator-engine.unit.test.cjs",
     "setup:e2e": "playwright-core install chromium",
     "test:e2e": "node tests/research-browser.cjs"
   },

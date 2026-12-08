@@ -2,13 +2,14 @@
 
 # Lemon Market Notes | Lemon 美股手记
 
-Live site: [https://lemonhouse.app](https://lemonhouse.app/?lang=en) ([中文](https://lemonhouse.app)) · [Archive](https://lemonhouse.app/archive.html?lang=en) · [Stock Research](https://lemonhouse.app/stock.html?symbol=NVDA&lang=en) · [About & Disclaimer](https://lemonhouse.app/about.html?lang=en) · [RSS](https://lemonhouse.app/feed.xml)
+Live site: [https://lemonhouse.app](https://lemonhouse.app/?lang=en) ([中文](https://lemonhouse.app)) · [Archive](https://lemonhouse.app/archive.html?lang=en) · [Stock Research](https://lemonhouse.app/stock.html?symbol=NVDA&lang=en) · [Risk Simulator](https://lemonhouse.app/simulator.html?lang=en) · [About & Disclaimer](https://lemonhouse.app/about.html?lang=en) · [RSS](https://lemonhouse.app/feed.xml)
 
 A static personal website hosted on GitHub Pages archiving US equity research, weekly market playbooks, midweek recaps, and market dashboards for the WeChat Official Account 「东左耳清濛」 by **Lemon (清濛)**. Every page includes a `中 / EN` toggle button in the top-right corner for instant bilingual UI switching.
 
 ## Highlights & Structure
 
 - **Bilingual UI (`中 / EN`)**: Powered by `i18n.js` and `articles/article-ui.js`. Defaults to Simplified Chinese with a persistent top-right language switcher (`localStorage` + `?lang=en` / `?lang=zh` query parameter support without changing canonical URLs). Site chrome, dashboards, macro/earnings calendar, About page, and the latest seven homepage card summaries switch cleanly between Chinese and English; full historical WeChat post bodies remain archived in their original Chinese.
+- **Leveraged ETF & Terminal Wealth Risk Simulator**: `simulator.html` (powered by `simulator-engine.js`) compares 1x / 2x / 3x daily-rebalanced ETFs (`QQQ/TQQQ`, `SPY/UPRO`, `SOXX/SOXL`) via paired Monte Carlo simulations and analytical Ito drift decomposition — visualizing the Time Diversification Paradox, continuous-time Kelly leverage frontier, drag breakdown (volatility, borrowing cost, fees), and 4 deterministic path-dependence stress regimes, with shareable scenario URLs and CSV export.
 - **US Market Notes**: Twice-weekly earnings breakdowns, sector rotation notes, valuation gates, and post-event call reviews.
 - **Daily Market Data**: Reads `data/stocks.json` for a tracked watchlist including `SPX`, `SPY`, `QQQ`, `SPCX`, `MU`, `NVDA`, `AAPL`, `MSFT`, `GOOGL`, `AMZN`, `META`, `TSLA`, `AMD`, `AVGO`, `PLTR`, and `TSM`.
 - **Lemon Brand Identity**: Dark editorial + market-terminal design system built around `lemon.png` / `lemon-logo.webp`.

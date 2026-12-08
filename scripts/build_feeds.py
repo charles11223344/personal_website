@@ -24,6 +24,7 @@ OG_IMAGE = f"{SITE_URL}/market-vlog-hero.png"
 STATIC_PAGES = [
     ("", "daily", "1.0"),
     ("archive.html", "daily", "0.8"),
+    ("simulator.html", "monthly", "0.8"),
     ("about.html", "monthly", "0.6"),
 ]
 MIN_SITEMAP_SYMBOL_ARTICLES = 3

@@ -388,6 +388,51 @@ const server = http.createServer((req, res) => {
     await queryLangCtx.context.close();
     console.log("PASS bilingual toggle, persistence, ?lang=en parameter, article notice, and responsive widths");
 
+    const simCtx = await newPage({ viewport: { width: 1440, height: 1000 } });
+    const sp = simCtx.page;
+    await sp.goto(origin + "/simulator.html");
+    await sp.locator("#compare-tbody tr").first().waitFor();
+    assert.equal(await sp.locator('link[rel="canonical"]').getAttribute("href"), "https://lemonhouse.app/simulator.html");
+    assert.equal(await sp.locator("#compare-tbody tr").count(), 3);
+    assert.ok((await sp.locator("#svg-cagr-cone path").count()) >= 3);
+    assert.ok((await sp.locator("#svg-wealth-cone path").count()) >= 4);
+    assert.ok((await sp.locator("#svg-frontier path").count()) >= 1);
+    assert.ok((await sp.locator("#svg-stress path").count()) >= 3);
+    await sp.screenshot({ path: path.join(artifacts, "simulator-zh-1440.png"), fullPage: true });
+    // Preset switching, paradox leverage switch, scale switch, stress switch, re-roll
+    await sp.locator('[data-preset="soxl"]').click();
+    assert.match(await sp.locator("#compare-tbody").innerText(), /SOXL/);
+    assert.match(await sp.locator("#verdict-title").innerText(), /3x/);
+    await sp.locator('[data-paradox-lev="1"]').click();
+    assert.equal(await sp.locator('[data-paradox-lev="1"]').getAttribute("aria-pressed"), "true");
+    await sp.locator('[data-scale="linear"]').click();
+    assert.equal(await sp.locator('[data-scale="linear"]').getAttribute("aria-pressed"), "true");
+    await sp.locator('[data-stress="vcrash"]').click();
+    assert.match(await sp.locator("#stress-desc").innerText(), /深 V/);
+    // Bilingual switch on simulator
+    await sp.locator("[data-lang-toggle]").click();
+    assert.equal(await sp.evaluate(() => document.documentElement.lang), "en");
+    assert.match(await sp.locator("h1").innerText(), /Leveraged ETF/i);
+    assert.match(await sp.locator("#stress-desc").innerText(), /V-shaped crash/i);
+    assert.equal(await sp.locator("#compare-tbody tr").count(), 3);
+    await sp.evaluate(() => window.scrollTo(0, 0));
+    await sp.screenshot({ path: path.join(artifacts, "simulator-en-1440.png"), fullPage: true });
+    // Mobile responsive overflow check
+    for (const width of [1024, 768, 375]) {
+      await sp.setViewportSize({ width, height: 900 });
+      assert.ok(await sp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `simulator.html EN overflows at ${width}`);
+    }
+    await sp.evaluate(() => window.scrollTo(0, 0));
+    await sp.screenshot({ path: path.join(artifacts, "simulator-en-375.png"), fullPage: false });
+    // Deep link URL parameter hydration
+    await sp.setViewportSize({ width: 1440, height: 900 });
+    await sp.goto(origin + "/simulator.html?preset=spy&years=15&vol=20&rf=5&dca=200&lang=en");
+    await sp.locator("#compare-tbody tr").first().waitFor();
+    assert.equal(await sp.locator("#out-years").innerText(), "15 yrs");
+    assert.equal(await sp.locator("#out-dca").innerText(), "$200");
+    await simCtx.context.close();
+    console.log("PASS leveraged ETF simulator charts, presets, stress lab, URL hydration, bilingual toggle, responsive widths");
+
     assert.deepEqual(errors, []);
     console.log("PASS responsive layouts, brand assets, homepage featured list and stock links; no JS errors");
     console.log("Screenshots: " + artifacts);

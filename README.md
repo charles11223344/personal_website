@@ -2,13 +2,14 @@
 
 # Lemon 美股手记 | Lemon Market Notes
 
-在线站点：[https://lemonhouse.app](https://lemonhouse.app)（[English View](https://lemonhouse.app/?lang=en)） · [文章归档](https://lemonhouse.app/archive.html) · [股票专题](https://lemonhouse.app/stock.html?symbol=NVDA) · [关于与免责声明](https://lemonhouse.app/about.html) · [RSS](https://lemonhouse.app/feed.xml)
+在线站点：[https://lemonhouse.app](https://lemonhouse.app)（[English View](https://lemonhouse.app/?lang=en)） · [文章归档](https://lemonhouse.app/archive.html) · [股票专题](https://lemonhouse.app/stock.html?symbol=NVDA) · [风险模拟器](https://lemonhouse.app/simulator.html) · [关于与免责声明](https://lemonhouse.app/about.html) · [RSS](https://lemonhouse.app/feed.xml)
 
 这是一个静态个人网站，用来归档美股研究、微信公众号「东左耳清濛」文章、视频脚本和市场复盘。站点保留原来的 Lemon 品牌视觉，并把它延展成美股内容站的识别系统；全站页面右上角支持 `中 / EN` 即时双语切换。
 
 ## 内容结构
 
 - 中英文切换：由 `i18n.js` 与 `articles/article-ui.js` 驱动，默认中文，全站右上角提供 `中 / EN` 切换按钮（支持 `localStorage` 记忆与 `?lang=en` 参数，不改动现有 URL）；界面、数据看板、本周事件日历、关于页及首页近七篇摘要支持双语，历史公众号正文保留中文原貌。
+- 杠杆 ETF 与终值风险模拟器：`simulator.html`（核心引擎 `simulator-engine.js`），基于日内再平衡与同源蒙特卡洛路径，互动对比 1x / 2x / 3x ETF（QQQ/TQQQ、SPY/UPRO、SOXX/SOXL）的年化收益收敛 vs 终值财富离散、凯利最优杠杆前沿、波动/融资/费率损耗拆解与 4 种路径依赖压力测试，支持中英文、URL 分享与 CSV 导出。
 - 美股市场笔记：财报拆解、行业叙事、估值坐标和交易复盘。
 - 每日美股数据：页面读取 `data/stocks.json`，展示 SPX、SPY、QQQ、SPCX、MU、NVDA 等观察列表。
 - Lemon 品牌：继续使用 `lemon.png` / `lemon-logo.webp` 作为页眉、首屏和站点品牌图。

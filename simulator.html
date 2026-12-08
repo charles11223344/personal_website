@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="免费中英文交互式杠杆 ETF 波动耗损与终值财富风险模拟器（QQQ/QLD/TQQQ、SPY/SSO/UPRO、SOXX/SOXL）：用蒙特卡洛与日内再平衡模型对比年化收益收窄 vs 终值离散放大、凯利最优杠杆与路径依赖压力测试。" />
+  <meta name="keywords" content="杠杆ETF模拟器,波动耗损计算器,TQQQ风险,SOXL长期持有,时间分散谬误,终值财富,蒙特卡洛模拟,Leveraged ETF simulator,volatility drag calculator,TQQQ calculator,time diversification fallacy,terminal wealth" />
+  <meta name="author" content="Lemon 清濛 · 东左耳清濛" />
+  <title>杠杆 ETF 与终值风险模拟器 | Leveraged ETF Risk Simulator - Lemon 美股手记</title>
+  <link rel="canonical" href="https://lemonhouse.app/simulator.html" />
+  <link rel="icon" type="image/png" href="lemon-icon.png" />
+  <link rel="apple-touch-icon" href="lemon-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Lemon 美股手记 RSS" href="https://lemonhouse.app/feed.xml" />
+  <meta name="theme-color" content="#070b12" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lemon 美股手记" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://lemonhouse.app/simulator.html" />
+  <meta property="og:title" content="杠杆 ETF 与终值风险模拟器 | Leveraged ETF &amp; Volatility Drag Calculator" />
+  <meta property="og:description" content="互动拆解 1x / 2x / 3x 杠杆 ETF（TQQQ、SOXL、UPRO）波动耗损、融资成本、最优杠杆曲线与长期终值财富分布。" />
+  <meta property="og:image" content="https://lemonhouse.app/market-vlog-hero.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Leveraged ETF &amp; Terminal Wealth Risk Simulator | Lemon Market Notes" />
+  <meta name="twitter:description" content="Interactive Monte Carlo &amp; daily-rebalanced volatility drag calculator comparing 1x, 2x, and 3x ETFs (QQQ/TQQQ, SPY/UPRO, SOXX/SOXL)." />
+  <meta name="twitter:image" content="https://lemonhouse.app/market-vlog-hero.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Lemon Leveraged ETF & Terminal Wealth Risk Simulator",
+    "alternateName": ["杠杆 ETF 与终值风险模拟器", "TQQQ / SOXL Volatility Drag Calculator"],
+    "url": "https://lemonhouse.app/simulator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "inLanguage": ["zh-CN", "en"],
+    "description": "Interactive bilingual simulator demonstrating daily-rebalanced leveraged ETF volatility drag, financing cost, continuous-time Kelly leverage frontier, path dependence stress tests, and the Time Diversification Paradox across 1x, 2x, and 3x ETFs.",
+    "author": {
+      "@type": "Person",
+      "name": "Lemon 清濛",
+      "url": "https://lemonhouse.app/about.html"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why can a 3x leveraged ETF like TQQQ or SOXL lose money when the index finishes flat?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Daily-rebalanced leveraged ETFs compound variance quadratically: continuous-time log drift loses roughly 0.5 * L^2 * sigma^2 to volatility drag, plus (L - 1) times the short-term borrowing rate and the annual expense ratio. In a choppy flat market, repeated drawdowns shrink the base before rebounds compound."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么长期持有能让年化收益率看起来更稳，但最终资产差距却更大？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "这在金融学中被称为时间分散悖论（Time Diversification Paradox）。持有年限 t 拉长时，年化对数收益的标准差按 1/sqrt(t) 收窄，但累计收益的复利方差随 t 增长，并通过指数复利放大最终资产（Terminal Wealth）的绝对金额离散度。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do high interest rates affect 2x and 3x leveraged ETFs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To hold 2x or 3x daily exposure, funds finance the extra (L - 1) notional through total-return swaps tied to short-term rates. At a 5% financing rate, a 3x ETF carries roughly 10% per year in embedded borrowing drag before fees and volatility decay."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/lemon-core.css?v=20261207c" />
+  <link rel="stylesheet" href="research.css?v=20261207c" />
+  <link rel="stylesheet" href="simulator.css?v=20261207c" />
+  <script src="i18n.js?v=20261207c"></script>
+  <script src="simulator-engine.js?v=20261207c" defer></script>
+  <script src="simulator.js?v=20261207c" defer></script>
+</head>
+<body class="research-page sim-page" data-page="simulator" data-i18n-doc-title="Leveraged ETF &amp; Terminal Wealth Risk Simulator | Lemon Market Notes (lemonhouse.app)">
+  <a class="skip-link" href="#main" data-i18n="Skip to content">跳到正文</a>
+  <header class="research-header">
+    <div class="header-inner">
+      <a class="brand" href="/"><img src="lemon-logo.webp" alt="" width="38" height="38" /><span>Lemon <strong data-i18n="Market Notes">美股手记</strong></span></a>
+      <nav aria-label="主导航" data-i18n-aria="Primary navigation">
+        <a href="/" data-i18n="Dashboard">市场看板</a>
+        <a href="archive.html" data-i18n="Archive">文章归档</a>
+        <a href="stock.html?symbol=NVDA" data-i18n="Stocks">股票专题</a>
+        <a href="simulator.html" aria-current="page" data-i18n="Simulator">风险模拟器</a>
+        <a href="about.html" data-i18n="About">关于本站</a>
+      </nav>
+      <button class="lang-switch" type="button" data-lang-toggle aria-label="Switch language to English" title="Switch language to English" aria-pressed="false">
+        <span class="lang-opt is-active" data-lang-opt="zh">中</span>
+        <span class="lang-opt" data-lang-opt="en">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="research-main">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">LEMON / QUANT LAB · INTERACTIVE SIMULATOR</p>
+        <h1 data-i18n="Leveraged ETF &amp; Terminal Wealth Risk Simulator">杠杆 ETF 与终值风险模拟器</h1>
+        <p class="muted" data-i18n="Compare 1x, 2x, and 3x daily-rebalanced ETFs (QQQ/TQQQ, SPY/UPRO, SOXX/SOXL). Explore how annualized returns narrow over time while terminal dollar risk expands, plus volatility drag, borrowing cost, and path dependence.">对比 1x / 2x / 3x 日内再平衡 ETF（如 QQQ/TQQQ、SPY/UPRO、SOXX/SOXL）：直观查看“年化收益越拿越稳、终值财富差距越拉越大”的时间分散悖论，并量化波动耗损、高利率融资成本与路径依赖。</p>
+      </div>
+      <div class="sim-head-actions">
+        <button id="btn-reroll" class="sim-action-btn" type="button" data-i18n="Re-roll Paths">重新抽样</button>
+        <button id="btn-copy-link" class="sim-action-btn" type="button" data-i18n="Copy Link">复制场景链接</button>
+        <button id="btn-export-csv" class="sim-action-btn primary" type="button" data-i18n="Export CSV">导出 CSV</button>
+      </div>
+    </div>
+
+    <div class="sim-presets" role="group" aria-label="快速预设场景" data-i18n-aria="Scenario presets">
+      <span class="sim-presets-label" data-i18n="Presets">示例预设</span>
+      <button class="preset-pill" type="button" data-preset="qqq" aria-pressed="true" data-i18n="QQQ / TQQQ">QQQ 科技</button>
+      <button class="preset-pill" type="button" data-preset="spy" aria-pressed="false" data-i18n="SPY / UPRO">SPY 大盘</button>
+      <button class="preset-pill" type="button" data-preset="soxl" aria-pressed="false" data-i18n="SOXX / SOXL">SOXL 半导体</button>
+      <button class="preset-pill" type="button" data-preset="single" aria-pressed="false" data-i18n="High-Vol Tech">高波动个股</button>
+      <button class="preset-pill" type="button" data-preset="chop" aria-pressed="false" data-i18n="High-Rate Chop">高利率震荡</button>
+    </div>
+
+    <div class="sim-workspace">
+      <aside class="sim-controls" aria-label="模拟参数" data-i18n-aria="Simulation parameters">
+        <div class="sim-controls-head">
+          <h2 data-i18n="Parameters">参数设置</h2>
+          <button id="btn-reset" class="sim-reset-link" type="button" data-i18n="Reset">重置</button>
+        </div>
+
+        <div class="sim-field">
+          <div class="sim-field-row">
+            <label for="input-capital" data-i18n="Initial Capital ($)">初始本金（美元）</label>
+            <span class="sim-val" id="out-capital">$10,000</span>
+          </div>
+          <input id="input-capital" type="number" min="100" max="10000000" step="500" value="10000" />
+        </div>
+
+        <div class="sim-field">
+          <div class="sim-field-row">
+            <label for="input-years" data-i18n="Holding Horizon">持有年限</label>
+            <span class="sim-val" id="out-years">10 年</span>
+          </div>
+          <input id="input-years" type="range" min="1" max="30" step="1" value="10" />
+        </div>
+
+        <div class="sim-field">
+          <div class="sim-field-row">
+            <label for="input-return" data-i18n="Underlying Return (μ)">标的预期年化收益（算术 μ）</label>
+            <span class="sim-val" id="out-return">13.0%</span>
+          </div>
+          <input id="input-return" type="range" min="-15" max="35" step="0.5" value="13" />
+          <small data-i18n="Arithmetic annual drift before volatility compounding drag.">未扣波动复利耗损前的算术年化假设，仅用于情景推演。</small>
+        </div>
+
+        <div class="sim-field">
+          <div class="sim-field-row">
+            <label for="input-vol" data-i18n="Annual Volatility (σ)">标的年化波动率（σ）</label>
+            <span class="sim-val" id="out-vol">23.0%</span>
+          </div>
+          <input id="input-vol" type="range" min="0" max="80" step="1" value="23" />
+          <small data-i18n="Roughly: SPY ~16%, QQQ ~23%, SOXX ~36%, single AI tech 45%+">参考量级：SPY ~16%，QQQ ~23%，SOXX ~36%，高波动个股 45%+</small>
+        </div>
+
+        <div class="sim-field">
+          <div class="sim-field-row">
+            <label for="input-rf" data-i18n="Borrowing Rate (rf)">隐含融资利率（rf）</label>
+            <span class="sim-val" id="out-rf">4.5%</span>
+          </div>
+          <input id="input-rf" type="range" min="0" max="10" step="0.25" value="4.5" />
+          <small data-i18n="Extra (L − 1) leverage incurs swap financing cost near short-term rates.">超出 1x 的杠杆部分（L − 1）需承担接近短端利率的掉期融资成本。</small>
+        </div>
+
+        <details class="sim-advanced">
+          <summary data-i18n="DCA, Fees &amp; Paths">定投、费率与抽样数</summary>
+          <div class="sim-advanced-body">
+            <div class="sim-field">
+              <div class="sim-field-row">
+                <label for="input-dca" data-i18n="Monthly DCA ($)">每月追加定投（美元）</label>
+                <span class="sim-val" id="out-dca">$0</span>
+              </div>
+              <input id="input-dca" type="number" min="0" max="100000" step="100" value="0" />
+            </div>
+            <div class="sim-field">
+              <div class="sim-field-row">
+                <label for="input-fee-base" data-i18n="1x Expense Ratio">1x 基金年费率</label>
+                <span class="sim-val" id="out-fee-base">0.20%</span>
+              </div>
+              <input id="input-fee-base" type="range" min="0" max="1.5" step="0.01" value="0.20" />
+            </div>
+            <div class="sim-field">
+              <div class="sim-field-row">
+                <label for="input-fee-lev" data-i18n="2x / 3x Expense Ratio">2x / 3x 杠杆年费率</label>
+                <span class="sim-val" id="out-fee-lev">0.95%</span>
+              </div>
+              <input id="input-fee-lev" type="range" min="0" max="2.0" step="0.01" value="0.95" />
+            </div>
+            <div class="sim-field">
+              <div class="sim-field-row">
+                <label for="input-paths" data-i18n="Monte Carlo Paths">蒙特卡洛路径数</label>
+                <span class="sim-val" id="out-paths">500</span>
+              </div>
+              <input id="input-paths" type="range" min="200" max="1200" step="100" value="500" />
+            </div>
+          </div>
+        </details>
+
+        <div class="sim-seed-note" id="sim-seed-note">SEED 20261207 · 252 steps/yr · Paired paths</div>
+      </aside>
+
+      <div class="sim-stage">
+        <div class="sim-verdict" id="sim-verdict" role="status" aria-live="polite">
+          <div>
+            <strong id="verdict-title">正在计算风险模型...</strong>
+            <p id="verdict-body"></p>
+          </div>
+          <span class="sim-verdict-badge" id="verdict-badge">--</span>
+        </div>
+
+        <section class="sim-kpis" aria-label="核心风险指标" data-i18n-aria="Key risk metrics">
+          <article class="sim-kpi">
+            <span data-i18n="Optimal Leverage (L*)">最优中位数杠杆 L*</span>
+            <strong id="kpi-kelly" class="is-green">--</strong>
+            <em id="kpi-kelly-sub">--</em>
+          </article>
+          <article class="sim-kpi">
+            <span data-i18n="3x Annual Total Drag">3x 年化总损耗</span>
+            <strong id="kpi-drag" class="is-rose">--</strong>
+            <em id="kpi-drag-sub">--</em>
+          </article>
+          <article class="sim-kpi">
+            <span data-i18n="CAGR Spread (Y1 → End)">年化波动收窄（首年→末年）</span>
+            <strong id="kpi-cagr-shift" class="is-cyan">--</strong>
+            <em id="kpi-cagr-sub">--</em>
+          </article>
+          <article class="sim-kpi">
+            <span data-i18n="Wealth SD (Y1 → End)">终值离散放大（首年→末年）</span>
+            <strong id="kpi-wealth-shift" class="is-lemon">--</strong>
+            <em id="kpi-wealth-sub">--</em>
+          </article>
+        </section>
+
+        <!-- Chart 1: Time Diversification Paradox -->
+        <section class="sim-panel" aria-labelledby="panel-paradox-title">
+          <div class="sim-panel-head">
+            <div>
+              <h2 id="panel-paradox-title" data-i18n="1. The Time Diversification Paradox">1. 时间分散悖论：年化变窄 vs 终值变宽</h2>
+              <p data-i18n="Exact same simulated paths measured two ways. Hover or focus across years to compare P10 / Median / P90 annualized return against terminal dollar wealth.">同一组市场路径的两种度量方式：左侧年化收益率区间随时间迅速收窄，右侧最终资产金额区间却被复利大幅拉开。移动鼠标可查看各年分位。</p>
+            </div>
+            <div class="sim-seg" role="group" aria-label="选择观察杠杆倍数" data-i18n-aria="Select leverage for paradox charts">
+              <button type="button" data-paradox-lev="1" aria-pressed="false">1x</button>
+              <button type="button" data-paradox-lev="2" aria-pressed="false">2x</button>
+              <button type="button" data-paradox-lev="3" aria-pressed="true">3x</button>
+            </div>
+          </div>
+          <div class="sim-dual-grid">
+            <div class="sim-chart-box">
+              <div class="sim-chart-title">
+                <strong data-i18n="Annualized Return (CAGR) Cone">年化收益率（CAGR）收敛锥</strong>
+                <span class="sim-chart-pill shrink" id="pill-cagr-cone">--</span>
+              </div>
+              <svg id="svg-cagr-cone" class="sim-svg" viewBox="0 0 420 235" role="img" aria-label="年化收益率收敛图" data-i18n-aria="Annualized return convergence fan chart"></svg>
+              <div class="sim-readout" id="readout-cagr">&nbsp;</div>
+            </div>
+            <div class="sim-chart-box">
+              <div class="sim-chart-title">
+                <strong data-i18n="Terminal Wealth Dispersion ($)">终值财富金额（$）扩散扇形</strong>
+                <span class="sim-chart-pill expand" id="pill-wealth-cone">--</span>
+              </div>
+              <svg id="svg-wealth-cone" class="sim-svg" viewBox="0 0 420 235" role="img" aria-label="终值财富扩散图" data-i18n-aria="Terminal wealth dispersion fan chart"></svg>
+              <div class="sim-readout" id="readout-wealth">&nbsp;</div>
+            </div>
+          </div>
+          <div class="sim-legend">
+            <span class="sim-legend-item"><i class="sim-swatch" id="swatch-p90"></i><span data-i18n="P10 – P90 outer band (80% of outcomes)">P10 – P90 区间（80% 情景）</span></span>
+            <span class="sim-legend-item"><i class="sim-swatch" id="swatch-p75"></i><span data-i18n="P25 – P75 interquartile band">P25 – P75 四分位区间</span></span>
+            <span class="sim-legend-item"><i class="sim-swatch line" id="swatch-p50"></i><span data-i18n="Median (P50)">中位数（P50）</span></span>
+            <span class="sim-legend-item"><i class="sim-swatch line" style="background:rgba(255,255,255,0.45)"></i><span data-i18n="Total invested principal">累计投入本金</span></span>
+          </div>
+        </section>
+
+        <!-- Chart 2: 1x vs 2x vs 3x Terminal Wealth & Table -->
+        <section class="sim-panel" aria-labelledby="panel-compare-title">
+          <div class="sim-panel-head">
+            <div>
+              <h2 id="panel-compare-title" data-i18n="2. Terminal Wealth Range: 1x vs 2x vs 3x">2. 终值财富分布与风险对照（同源路径）</h2>
+              <p data-i18n="Paired simulation sharing identical daily market shocks across 1x, 2x, and 3x. Notice how high mean wealth can mask a lower median and brutal drawdowns.">1x、2x、3x 共享完全相同的每日随机涨跌序列。注意右偏分布下“均值很高”往往掩盖了“中位数更低 + 极端回撤”。</p>
+            </div>
+            <div class="sim-seg" role="group" aria-label="切换坐标尺度" data-i18n-aria="Toggle chart scale">
+              <button type="button" data-scale="log" aria-pressed="true" data-i18n="Log">对数</button>
+              <button type="button" data-scale="linear" aria-pressed="false" data-i18n="Linear">线性</button>
+            </div>
+          </div>
+          <div class="sim-chart-box">
+            <svg id="svg-compare" class="sim-svg" viewBox="0 0 840 190" role="img" aria-label="1x 2x 3x 终值分位对比图" data-i18n-aria="Terminal wealth percentile comparison for 1x, 2x, and 3x"></svg>
+            <div class="sim-legend">
+              <span class="sim-legend-item"><i class="sim-swatch line" style="background:#8d99a8"></i><span data-i18n="P5 – P95 whiskers">P5 – P95 须线</span></span>
+              <span class="sim-legend-item"><i class="sim-swatch" style="background:rgba(246,211,74,0.45)"></i><span data-i18n="P25 – P75 box">P25 – P75 箱体</span></span>
+              <span class="sim-legend-item"><i class="sim-swatch" style="background:#ffffff;border-radius:50%"></i><span data-i18n="Median (P50)">中位数（P50）</span></span>
+              <span class="sim-legend-item"><i class="sim-swatch" style="background:transparent;border:2px solid #58dfa4;border-radius:0;transform:rotate(45deg)"></i><span data-i18n="Mean">算术均值</span></span>
+            </div>
+          </div>
+          <div class="sim-table-wrap" role="region" aria-label="杠杆倍数统计对照表" data-i18n-aria="Leverage summary statistics table" tabindex="0">
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="Fund">杠杆 / 标的</th>
+                  <th scope="col" data-i18n="Median (P50)">中位数终值</th>
+                  <th scope="col" data-i18n="Mean">均值终值</th>
+                  <th scope="col" data-i18n="P10 (Bad)">P10 悲观</th>
+                  <th scope="col" data-i18n="P90 (Good)">P90 乐观</th>
+                  <th scope="col" data-i18n="Med Max DD">中位最大回撤</th>
+                  <th scope="col" data-i18n="P(Loss)">亏损概率</th>
+                  <th scope="col" data-i18n="P(&lt; 1x)">跑输 1x 概率</th>
+                  <th scope="col" data-i18n="Med CAGR">中位年化</th>
+                </tr>
+              </thead>
+              <tbody id="compare-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Chart 3: Kelly Optimal Leverage Frontier & Drag Breakdown -->
+        <section class="sim-panel" aria-labelledby="panel-kelly-title">
+          <div class="sim-panel-head">
+            <div>
+              <h2 id="panel-kelly-title" data-i18n="3. Optimal Leverage Frontier &amp; Drag Breakdown">3. 最优杠杆曲线（凯利前沿）与年化损耗拆解</h2>
+              <p data-i18n="Continuous-time median CAGR peaks at L* = (μ − rf) / σ². Past that peak, adding more leverage adds more variance drag and financing cost than expected return.">在连续时间模型下，中位数复合收益在 L* = (μ − rf) / σ² 达到峰值；超过峰值后，继续加杠杆带来的波动耗损与融资成本将大于新增收益。</p>
+            </div>
+          </div>
+          <div class="sim-dual-grid">
+            <div class="sim-chart-box">
+              <div class="sim-chart-title">
+                <strong data-i18n="Median CAGR vs Leverage (0x – 4x)">中位数年化收益 vs 杠杆倍数（0x–4x）</strong>
+                <span class="sim-chart-pill" id="pill-kelly-peak">L* = --</span>
+              </div>
+              <svg id="svg-frontier" class="sim-svg" viewBox="0 0 420 235" role="img" aria-label="凯利最优杠杆前沿图" data-i18n-aria="Kelly optimal leverage frontier curve"></svg>
+            </div>
+            <div class="sim-chart-box">
+              <div class="sim-chart-title">
+                <strong data-i18n="Annualized Drag Decomposition">年化隐性损耗拆解（%/年）</strong>
+                <span class="sim-chart-pill" data-i18n="Ito drift">连续复利</span>
+              </div>
+              <div class="drag-rows" id="drag-rows"></div>
+              <div class="sim-legend">
+                <span class="sim-legend-item"><i class="sim-swatch drag-seg-vol"></i><span data-i18n="Volatility drag (½L²σ²)">波动耗损（½L²σ²）</span></span>
+                <span class="sim-legend-item"><i class="sim-swatch drag-seg-rf"></i><span data-i18n="Financing ((L−1)·rf)">融资成本（(L−1)·rf）</span></span>
+                <span class="sim-legend-item"><i class="sim-swatch drag-seg-fee"></i><span data-i18n="Expense ratio">管理费率</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chart 4: Deterministic Path Dependence Stress Tester -->
+        <section class="sim-panel" aria-labelledby="panel-stress-title">
+          <div class="sim-panel-head">
+            <div>
+              <h2 id="panel-stress-title" data-i18n="4. Path Dependence Stress Lab (252 Trading Days)">4. 路径依赖压力实验室（1 年 / 252 个交易日）</h2>
+              <p id="stress-desc" data-i18n="See how identical or familiar 1x market paths translate into dramatically different 2x and 3x daily-rebalanced outcomes.">对比四种典型行情路径下 1x / 2x / 3x 的逐日再平衡净值变化——为什么指数回到原点，3x 仍可能深套；而低波动单边牛市又为何能超额复利。</p>
+            </div>
+          </div>
+          <div class="sim-stress-bar" role="group" aria-label="选择压力测试行情" data-i18n-aria="Select stress test regime">
+            <button class="preset-pill" type="button" data-stress="chop" aria-pressed="true" data-i18n="Sideways Chop (0%)">横盘高波震荡（0%）</button>
+            <button class="preset-pill" type="button" data-stress="vcrash" aria-pressed="false" data-i18n="V-Crash &amp; Recovery (0%)">深 V 暴跌回本（0%）</button>
+            <button class="preset-pill" type="button" data-stress="bear" aria-pressed="false" data-i18n="High-Rate Bear (-30%)">高利率熊市（-30%）</button>
+            <button class="preset-pill" type="button" data-stress="bull" aria-pressed="false" data-i18n="Smooth Bull (+25%)">低波单边牛市（+25%）</button>
+          </div>
+          <div class="sim-chart-box">
+            <svg id="svg-stress" class="sim-svg" viewBox="0 0 840 245" role="img" aria-label="路径依赖压力测试净值曲线" data-i18n-aria="Path dependence stress test equity curves"></svg>
+          </div>
+          <div class="sim-stress-cards" id="stress-cards"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Evergreen SEO Educational Guide -->
+    <section class="sim-guide" aria-label="量化原理说明" data-i18n-aria="Quantitative methodology guide">
+      <article class="sim-guide-card">
+        <h2 data-i18n="How Daily-Rebalanced Leverage Drag Works">为什么杠杆 ETF 会有“波动耗损”？</h2>
+        <p data-i18n="Unlike a fixed-debt margin loan, a 2x or 3x ETF resets its exposure to the target multiple every market close. In continuous-time geometric Brownian motion, the compounded median log-growth rate equals:">与固定借款金额的融资不同，2x / 3x 杠杆 ETF 每个交易日收盘都会把敞口重置为目标倍数。在几何布朗运动（GBM）近似下，其长期中位数对数复合增长率为：</p>
+        <div class="sim-formula">g(L) = L·μ − (L − 1)·rf − fee(L) − ½·L²·σ²</div>
+        <p data-i18n-html="Notice the &lt;strong&gt;L²&lt;/strong&gt; term: tripling leverage increases gross return by 3×, but multiplies variance drag by &lt;strong&gt;9× (3²)&lt;/strong&gt;. When underlying volatility σ doubles from 18% to 36%, 3× volatility drag jumps from 14.6% to 58.3% per year.">注意其中的 <strong>L²</strong> 项：杠杆从 1 倍提到 3 倍，预期毛收益放大 3 倍，但波动耗损放大 <strong>9 倍（3²）</strong>。当标的波动率 σ 从 18% 翻倍到 36% 时，3x 的年化波动耗损会从 14.6% 暴增至 58.3%。</p>
+      </article>
+
+      <article class="sim-guide-card">
+        <h2 data-i18n="Why Time Shrinks Annualized Volatility — Not Dollar Risk">时间分散悖论：年化变稳 ≠ 风险消失</h2>
+        <p data-i18n-html="Investors often assume longer holding periods eliminate equity or leveraged-ETF risk because rolling annualized returns converge toward the mean at rate &lt;code&gt;1/√t&lt;/code&gt;.">投资者常以为“只要拿得够久，高波动标的就安全了”，因为统计上的滚动年化收益率确实会按 <code>1/√t</code> 向均值收敛。</p>
+        <div class="sim-formula">SD[CAGR_log] = L·σ / √t &nbsp;&nbsp;|&nbsp;&nbsp; SD[ln(W_t)] = L·σ·√t</div>
+        <p data-i18n-html="However, you retire on &lt;strong&gt;terminal dollars&lt;/strong&gt; — not annualized percentages. Compounding turns a modest 3% CAGR gap over 20 years into a huge gap in final wealth, and leveraged ETFs amplify that right-skewed dispersion dramatically.">但最终影响生活的是<strong>终值资产金额</strong>而非年化百分比。经过 10–20 年复利，看似很小的年化收益率差值会滚成数倍的绝对财富差距；叠加杠杆后，这一分布呈现极强的右偏（少数暴富路径拉高均值，多数路径远低于均值）。</p>
+      </article>
+    </section>
+
+    <section class="sim-faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" style="font-size:1.15rem;margin-top:8px" data-i18n="Frequently Asked Questions">常见问题（FAQ）</h2>
+      <details>
+        <summary data-i18n="Can a 3x ETF like TQQQ or SOXL beat 1x over the long run?">TQQQ、SOXL 这类 3x ETF 长期有可能跑赢 1x 吗？</summary>
+        <p data-i18n="Yes — specifically during sustained low-to-moderate volatility bull trends with low borrowing rates where L* stays close to or above 2–3× (try the Smooth Bull stress test above). Conversely, during high-rate choppy markets or steep crashes, excess volatility drag and swap financing can leave 3× trailing 1× for years.">有可能——前提是出现持续的“高收益 + 中低波动 + 低利率”顺风趋势，让最优杠杆 L* 维持在较高位置（可点击上方「低波单边牛市」压力测试查看正复利效应）。相反，在高利率震荡市或连续深跌行情中，波动耗损与融资成本可能让 3x 多年大幅跑输 1x。</p>
+      </details>
+      <details>
+        <summary data-i18n="How do 4.5%–5% interest rates affect leveraged ETFs?">美债收益率 / 短端利率在 4.5%–5% 时，对杠杆 ETF 影响有多大？</summary>
+        <p data-i18n="Leveraged ETFs gain extra (L − 1) exposure via total-return swaps priced off short-term reference rates (plus dealer spread). At rf = 5%, a 2× fund bears ~5%/yr in embedded financing drag, while a 3× fund bears ~10%/yr — before counting expense ratios or volatility decay.">杠杆 ETF 通常通过总收益互换（Total Return Swap）借入超出本金的 (L − 1) 倍敞口，隐含利率锚定短端资金利率（再加券商利差）。当 rf = 5% 时，2x 每年隐含约 5% 融资成本，3x 每年约 10%——这还不包括管理费与波动耗损。</p>
+      </details>
+      <details>
+        <summary data-i18n="What are the limitations of this simulator compared with real markets?">这个模拟器和真实美股相比有哪些简化假设？</summary>
+        <p data-i18n="The Monte Carlo engine uses i.i.d. geometric Brownian motion with constant volatility and interest rates. Real markets exhibit volatility clustering, fat tails, crash correlation spikes, regime shifts, dividends, taxes, and swap spreads — meaning real-world tail drawdowns can be even sharper than lognormal simulations suggest.">本引擎采用独立同分布的几何布朗运动（恒定波动率与恒定利率）。真实市场存在波动率聚集、肥尾暴跌、宏观利率周期切换、分红、税负与掉期利差，因此现实中的极端回撤可能比对数正态假设更剧烈。</p>
+      </details>
+    </section>
+
+    <p class="sim-disclaimer" data-i18n-html="Model &amp; Risk Disclaimer: All presets, Monte Carlo paths, and stress scenarios on lemonhouse.app are hypothetical mathematical illustrations for educational and research purposes only. They do not predict future returns and &lt;strong&gt;do not constitute investment advice or a recommendation to buy or sell any ETF or security&lt;/strong&gt;.">模型与风险免责声明：本页面（lemonhouse.app）所有预设参数、蒙特卡洛路径与压力测试均为用于教学与研究演示的理论数学模型，不代表历史精确回测或未来收益预测，<strong>不构成任何投资建议或证券买卖推荐</strong>。杠杆 ETF 风险极高，请独立判断并严格控制仓位。</p>
+  </main>
+
+  <footer class="research-footer">
+    <span data-i18n="Lemon (清濛)">Lemon 清濛</span>
+    <a href="stock.html?symbol=SOXL" data-i18n="SOXL Research Notes">SOXL 历史复盘</a>
+    <a href="stock.html?symbol=QQQ" data-i18n="QQQ Research Notes">QQQ 历史复盘</a>
+    <a href="about.html" data-i18n="About &amp; Disclaimer">关于与免责声明</a>
+    <a href="/#wechat-sync" data-i18n="WeChat · 东左耳清濛">东左耳清濛 · 公众号</a>
+  </footer>
+
+  <div id="sim-toast" class="sim-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
