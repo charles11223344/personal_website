@@ -85,23 +85,177 @@
   color: var(--lm-lemon-ink);
 }
 
-/* Presets bar */
+/* Presets & custom ticker deck */
+.sim-preset-deck {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--lm-line);
+  border-radius: 16px;
+  background: rgba(15, 21, 30, 0.62);
+}
+
 .sim-presets {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 20px;
+}
+
+.sim-watchlist-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--lm-line);
+}
+
+.sim-watchlist-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
 }
 
 .sim-presets-label {
+  min-width: 64px;
   color: var(--lm-muted);
   font-family: var(--lm-font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-right: 4px;
+  margin-right: 2px;
+}
+
+.preset-pill.ticker-pill {
+  font-family: var(--lm-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0 11px;
+}
+
+.sim-custom-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 270px;
+  min-width: 0;
+}
+
+.sim-custom-form input {
+  height: 34px;
+  min-width: 0;
+  flex: 1 1 160px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(6, 10, 16, 0.78);
+  font-family: var(--lm-font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.sim-custom-form input::placeholder {
+  text-transform: none;
+  font-family: var(--lm-font-sans);
+  font-size: 0.74rem;
+}
+
+.sim-ticker-apply {
+  flex: 0 0 auto;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 211, 74, 0.48);
+  background: rgba(246, 211, 74, 0.12);
+  color: var(--lm-lemon-bright);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sim-ticker-apply:hover,
+.sim-ticker-apply:focus-visible {
+  background: var(--lm-lemon);
+  color: var(--lm-lemon-ink);
+}
+
+.sim-ticker-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 12px;
+  border: 1px solid rgba(107, 220, 255, 0.22);
+  border-radius: 11px;
+  background: rgba(107, 220, 255, 0.05);
+  font-size: 0.77rem;
+  min-width: 0;
+}
+
+.sim-ticker-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.sim-ticker-info strong {
+  font-family: var(--lm-font-mono);
+  color: var(--sim-1x);
+  font-size: 0.84rem;
+}
+
+.sim-ticker-metric {
+  font-family: var(--lm-font-mono);
+  color: var(--lm-text-soft);
+  font-size: 0.75rem;
+}
+
+.sim-ticker-note {
+  color: var(--lm-muted);
+  font-size: 0.74rem;
+}
+
+.sim-ticker-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.sim-mini-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 211, 74, 0.44);
+  background: rgba(246, 211, 74, 0.1);
+  color: var(--lm-lemon-bright);
+  font-family: var(--lm-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sim-mini-btn:hover,
+.sim-mini-btn:focus-visible {
+  background: var(--lm-lemon);
+  color: var(--lm-lemon-ink);
+}
+
+.sim-mini-link {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sim-1x);
+  white-space: nowrap;
 }
 
 .preset-pill {
@@ -877,6 +1031,21 @@
   .sim-page .research-main {
     width: calc(100% - 28px);
     padding-top: 24px;
+  }
+
+  .sim-preset-deck {
+    padding: 12px;
+  }
+
+  .sim-presets-label {
+    min-width: 0;
+    width: 100%;
+    margin-bottom: -2px;
+  }
+
+  .sim-custom-form {
+    flex: 1 1 100%;
+    width: 100%;
   }
 
   .sim-controls {

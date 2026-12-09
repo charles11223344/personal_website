@@ -84,10 +84,10 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="assets/lemon-core.css?v=20261207c" />
   <link rel="stylesheet" href="research.css?v=20261207c" />
-  <link rel="stylesheet" href="simulator.css?v=20261207c" />
+  <link rel="stylesheet" href="simulator.css?v=20261208a" />
   <script src="i18n.js?v=20261207c"></script>
-  <script src="simulator-engine.js?v=20261207c" defer></script>
-  <script src="simulator.js?v=20261207c" defer></script>
+  <script src="simulator-engine.js?v=20261208a" defer></script>
+  <script src="simulator.js?v=20261208a" defer></script>
 </head>
 <body class="research-page sim-page" data-page="simulator" data-i18n-doc-title="Leveraged ETF &amp; Terminal Wealth Risk Simulator | Lemon Market Notes (lemonhouse.app)">
   <a class="skip-link" href="#main" data-i18n="Skip to content">跳到正文</a>
@@ -122,14 +122,49 @@
       </div>
     </div>
 
-    <div class="sim-presets" role="group" aria-label="快速预设场景" data-i18n-aria="Scenario presets">
-      <span class="sim-presets-label" data-i18n="Presets">示例预设</span>
-      <button class="preset-pill" type="button" data-preset="qqq" aria-pressed="true" data-i18n="QQQ / TQQQ">QQQ 科技</button>
-      <button class="preset-pill" type="button" data-preset="spy" aria-pressed="false" data-i18n="SPY / UPRO">SPY 大盘</button>
-      <button class="preset-pill" type="button" data-preset="soxl" aria-pressed="false" data-i18n="SOXX / SOXL">SOXL 半导体</button>
-      <button class="preset-pill" type="button" data-preset="single" aria-pressed="false" data-i18n="High-Vol Tech">高波动个股</button>
-      <button class="preset-pill" type="button" data-preset="chop" aria-pressed="false" data-i18n="High-Rate Chop">高利率震荡</button>
-    </div>
+    <section class="sim-preset-deck" aria-label="标的预设与自定义股票" data-i18n-aria="Scenario presets and custom stock picker">
+      <div class="sim-presets" role="group" aria-label="快速预设场景" data-i18n-aria="Scenario presets">
+        <span class="sim-presets-label" data-i18n="Presets">示例预设</span>
+        <button class="preset-pill" type="button" data-preset="qqq" aria-pressed="true" data-i18n="QQQ / TQQQ">QQQ 科技</button>
+        <button class="preset-pill" type="button" data-preset="spy" aria-pressed="false" data-i18n="SPY / UPRO">SPY 大盘</button>
+        <button class="preset-pill" type="button" data-preset="soxl" aria-pressed="false" data-i18n="SOXX / SOXL">SOXL 半导体</button>
+        <button class="preset-pill" type="button" data-preset="single" aria-pressed="false" data-i18n="High-Vol Tech">高波动个股</button>
+        <button class="preset-pill" type="button" data-preset="chop" aria-pressed="false" data-i18n="High-Rate Chop">高利率震荡</button>
+      </div>
+
+      <div class="sim-watchlist-row">
+        <div class="sim-watchlist-pills" role="group" aria-label="常看个股快捷选择" data-i18n-aria="Watchlist stock quick picker">
+          <span class="sim-presets-label" data-i18n="Watchlist">常看个股</span>
+          <button class="preset-pill ticker-pill" type="button" data-symbol="NVDA" aria-pressed="false">NVDA</button>
+          <button class="preset-pill ticker-pill" type="button" data-symbol="MU" aria-pressed="false">MU</button>
+          <button class="preset-pill ticker-pill" type="button" data-symbol="AMD" aria-pressed="false">AMD</button>
+          <button class="preset-pill ticker-pill" type="button" data-symbol="AVGO" aria-pressed="false">AVGO</button>
+          <button class="preset-pill ticker-pill" type="button" data-symbol="TSLA" aria-pressed="false">TSLA</button>
+          <button class="preset-pill ticker-pill" type="button" data-symbol="SPCX" aria-pressed="false">SPCX</button>
+          <button class="preset-pill ticker-pill" type="button" data-symbol="TSM" aria-pressed="false">TSM</button>
+          <button class="preset-pill ticker-pill" type="button" data-symbol="PLTR" aria-pressed="false">PLTR</button>
+        </div>
+        <form id="custom-ticker-form" class="sim-custom-form" role="search" aria-label="输入自定义股票代码" data-i18n-aria="Custom stock ticker">
+          <label class="sr-only" for="custom-ticker-input" data-i18n="Custom ticker symbol">自定义股票代码</label>
+          <input id="custom-ticker-input" type="text" list="sim-ticker-list" maxlength="10" autocomplete="off" spellcheck="false" placeholder="自定义代码，如 ORCL / BE" data-i18n-placeholder="Custom ticker, e.g. ORCL / BE" />
+          <datalist id="sim-ticker-list"></datalist>
+          <button class="sim-ticker-apply" type="submit" data-i18n="Apply">应用</button>
+        </form>
+      </div>
+
+      <div id="ticker-context" class="sim-ticker-context" hidden>
+        <div class="sim-ticker-info">
+          <strong id="ticker-ctx-symbol">QQQ</strong>
+          <span id="ticker-ctx-name" class="muted"></span>
+          <span id="ticker-ctx-quote" class="sim-ticker-metric"></span>
+          <span id="ticker-ctx-note" class="sim-ticker-note"></span>
+        </div>
+        <div class="sim-ticker-actions">
+          <button id="btn-apply-rv20" class="sim-mini-btn" type="button" hidden></button>
+          <a id="ticker-research-link" class="sim-mini-link" href="stock.html?symbol=QQQ" hidden></a>
+        </div>
+      </div>
+    </section>
 
     <div class="sim-workspace">
       <aside class="sim-controls" aria-label="模拟参数" data-i18n-aria="Simulation parameters">
@@ -168,7 +203,7 @@
             <label for="input-vol" data-i18n="Annual Volatility (σ)">标的年化波动率（σ）</label>
             <span class="sim-val" id="out-vol">23.0%</span>
           </div>
-          <input id="input-vol" type="range" min="0" max="80" step="1" value="23" />
+          <input id="input-vol" type="range" min="0" max="120" step="1" value="23" />
           <small data-i18n="Roughly: SPY ~16%, QQQ ~23%, SOXX ~36%, single AI tech 45%+">参考量级：SPY ~16%，QQQ ~23%，SOXX ~36%，高波动个股 45%+</small>
         </div>
 

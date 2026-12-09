@@ -17,6 +17,9 @@
 
   const state = {
     preset: "qqq",
+    symbol: "QQQ",
+    customTickers: null,
+    isCuratedSymbol: true,
     initialCapital: 10000,
     monthlyContribution: 0,
     years: 10,
@@ -32,6 +35,8 @@
     stressId: "chop",
   };
 
+  const stockSnapshots = new Map();
+  const researchSymbols = new Map();
   let lastResult = null;
   let lastHoverYear = null;
   let toastTimer = 0;
@@ -70,16 +75,30 @@
     return `${sign}${pct.toFixed(decimals)}%`;
   }
 
+  const PRESET_TO_SYMBOL = { qqq: "QQQ", spy: "SPY", soxl: "SOXX", single: "", chop: "" };
+  const SYMBOL_TO_PRESET = { QQQ: "qqq", SPY: "spy", SOXL: "soxl", SOXX: "soxl" };
+
   function tickerLabel(lev) {
+    if (state.customTickers && state.customTickers[lev]) {
+      return `${lev}x · ${state.customTickers[lev]}`;
+    }
     const preset = engine.PRESETS[state.preset];
-    const code = preset && preset.tickers[lev] ? preset.tickers[lev] : `${lev}x`;
-    return `${lev}x · ${code}`;
+    if (preset && preset.tickers[lev]) {
+      return `${lev}x · ${preset.tickers[lev]}`;
+    }
+    if (state.symbol) {
+      return `${lev}x · ${state.symbol}`;
+    }
+    return `${lev}x`;
   }
 
   function applyPreset(id) {
     const preset = engine.PRESETS[id];
     if (!preset) return;
     state.preset = id;
+    state.symbol = PRESET_TO_SYMBOL[id] || "";
+    state.customTickers = null;
+    state.isCuratedSymbol = true;
     state.initialCapital = preset.initialCapital;
     state.monthlyContribution = preset.monthlyContribution;
     state.years = preset.years;
@@ -88,16 +107,164 @@
     state.riskFreeRate = preset.riskFreeRate;
     state.baseExpense = preset.baseExpense;
     state.leveragedExpense = preset.leveragedExpense;
+    const input = $("custom-ticker-input");
+    if (input) input.value = "";
     syncInputsFromState();
     runAndRender();
+  }
+
+  function applySymbol(rawSymbol, options) {
+    const settings = options || {};
+    const profile = engine.buildTickerProfile(rawSymbol);
+    if (!profile) {
+      if (!settings.silent) {
+        showToast(tr("请输入有效的美股代码（如 NVDA、ORCL、BE）", "Enter a valid ticker symbol (e.g. NVDA, ORCL, BE)"));
+      }
+      return false;
+    }
+    const matchedPreset = SYMBOL_TO_PRESET[profile.symbol];
+    state.preset = matchedPreset || "";
+    state.symbol = profile.symbol === "SOXL" ? "SOXX" : profile.symbol;
+    state.customTickers = profile.tickers;
+    state.isCuratedSymbol = profile.isCurated;
+    if (!settings.keepNumbers) {
+      state.years = profile.years;
+      state.annualReturn = profile.annualReturn;
+      state.annualVol = profile.annualVol;
+      state.riskFreeRate = profile.riskFreeRate;
+      state.baseExpense = profile.baseExpense;
+      state.leveragedExpense = profile.leveragedExpense;
+    }
+    const input = $("custom-ticker-input");
+    if (input) {
+      const hasQuickPill = Boolean(document.querySelector(`[data-symbol="${profile.symbol}"]`)) || Boolean(matchedPreset);
+      input.value = hasQuickPill ? "" : profile.symbol;
+    }
+    syncInputsFromState();
+    if (!settings.skipRender) runAndRender();
+    return true;
+  }
+
+  function renderTickerContext() {
+    const box = $("ticker-context");
+    if (!box) return;
+    const sym = state.symbol;
+    if (!sym) {
+      box.hidden = true;
+      return;
+    }
+    const snap = stockSnapshots.get(sym);
+    const resMeta = researchSymbols.get(sym);
+    const profile = engine.STOCK_PROFILES[sym];
+    const displayName = (snap && snap.name) || (resMeta && resMeta.name) || (profile && profile.name) || "";
+
+    $("ticker-ctx-symbol").textContent = sym;
+    $("ticker-ctx-name").textContent = displayName && displayName !== sym ? displayName : "";
+
+    const quoteEl = $("ticker-ctx-quote");
+    const rvBtn = $("btn-apply-rv20");
+    let rv20 = null;
+    if (snap && Number.isFinite(Number(snap.close))) {
+      const chg = Number(snap.changePercent);
+      const chgText = Number.isFinite(chg) ? ` (${chg > 0 ? "+" : ""}${chg.toFixed(2)}%)` : "";
+      rv20 = engine.computeRealizedVol(snap.history);
+      const rvText = rv20 !== null ? ` · RV20 ${(rv20 * 100).toFixed(1)}%` : "";
+      quoteEl.textContent = `$${Number(snap.close).toFixed(2)}${chgText}${rvText}`;
+      quoteEl.hidden = false;
+    } else {
+      quoteEl.textContent = "";
+      quoteEl.hidden = true;
+    }
+
+    if (rv20 !== null && rv20 > 0) {
+      const clampedPct = Math.min(120, Math.max(1, Math.round(rv20 * 100)));
+      rvBtn.dataset.rvPct = String(clampedPct);
+      rvBtn.textContent = isEn()
+        ? `Use 20D Vol (${clampedPct}%${rv20 * 100 > 120 ? " cap" : ""})`
+        : `套用 20D 波动 (${clampedPct}%${rv20 * 100 > 120 ? " 上限" : ""})`;
+      rvBtn.hidden = false;
+    } else {
+      rvBtn.hidden = true;
+    }
+
+    $("ticker-ctx-note").textContent = state.isCuratedSymbol
+      ? tr("默认使用长期参考假设，可随时拖动滑块自定义", "Loaded long-run illustrative assumptions — adjust sliders anytime")
+      : tr("自定义标的（默认 μ 12% / σ 38%，请按个股特性微调滑块）", "Custom ticker (default μ 12% / σ 38% — tune sliders as needed)");
+
+    const link = $("ticker-research-link");
+    if (resMeta && sym !== "SPX") {
+      link.href = "stock.html?symbol=" + encodeURIComponent(sym);
+      link.textContent = isEn()
+        ? `${sym} Notes (${resMeta.articleCount}) →`
+        : `${sym} 历史复盘（${resMeta.articleCount}篇）→`;
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+    }
+
+    box.hidden = false;
+  }
+
+  function populateTickerDatalist() {
+    const list = $("sim-ticker-list");
+    if (!list) return;
+    const seen = new Map();
+    for (const [sym, snap] of stockSnapshots.entries()) {
+      if (sym !== "SPX") seen.set(sym, snap.name || sym);
+    }
+    for (const [sym, item] of Object.entries(engine.STOCK_PROFILES)) {
+      if (!seen.has(sym)) seen.set(sym, item.name || sym);
+    }
+    for (const [sym, item] of researchSymbols.entries()) {
+      if (sym !== "SPX" && !seen.has(sym)) seen.set(sym, item.name || sym);
+    }
+    list.replaceChildren(
+      ...[...seen.entries()].map(([sym, name]) => {
+        const opt = document.createElement("option");
+        opt.value = sym;
+        if (name && name !== sym) opt.label = `${sym} · ${name}`;
+        return opt;
+      }),
+    );
+  }
+
+  function loadTickerMetadata() {
+    populateTickerDatalist();
+    fetch("data/stocks.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((payload) => {
+        if (!payload || !Array.isArray(payload.symbols)) return;
+        for (const item of payload.symbols) {
+          if (item && item.symbol) stockSnapshots.set(item.symbol.toUpperCase(), item);
+        }
+        populateTickerDatalist();
+        renderTickerContext();
+      })
+      .catch(() => {});
+
+    fetch("data/research.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((payload) => {
+        if (!payload || !Array.isArray(payload.symbols)) return;
+        for (const item of payload.symbols) {
+          if (item && item.symbol) researchSymbols.set(item.symbol.toUpperCase(), item);
+        }
+        populateTickerDatalist();
+        renderTickerContext();
+      })
+      .catch(() => {});
   }
 
   function hydrateFromUrl() {
     const params = new URLSearchParams(location.search);
     const presetId = params.get("preset");
+    const urlSymbol = params.get("symbol");
     if (presetId && engine.PRESETS[presetId]) {
       const p = engine.PRESETS[presetId];
       state.preset = presetId;
+      state.symbol = PRESET_TO_SYMBOL[presetId] || "";
+      state.customTickers = null;
+      state.isCuratedSymbol = true;
       state.initialCapital = p.initialCapital;
       state.monthlyContribution = p.monthlyContribution;
       state.years = p.years;
@@ -106,6 +273,8 @@
       state.riskFreeRate = p.riskFreeRate;
       state.baseExpense = p.baseExpense;
       state.leveragedExpense = p.leveragedExpense;
+    } else if (urlSymbol) {
+      applySymbol(urlSymbol, { silent: true, skipRender: true });
     }
     const readNum = (key, scale, assign) => {
       const raw = params.get(key);
@@ -142,6 +311,7 @@
   function buildShareUrl() {
     const url = new URL(location.origin + location.pathname);
     if (state.preset) url.searchParams.set("preset", state.preset);
+    else if (state.symbol) url.searchParams.set("symbol", state.symbol);
     url.searchParams.set("cap", String(Math.round(state.initialCapital)));
     if (state.monthlyContribution > 0) url.searchParams.set("dca", String(Math.round(state.monthlyContribution)));
     url.searchParams.set("years", String(state.years));
@@ -167,6 +337,9 @@
 
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.preset === state.preset));
+    });
+    document.querySelectorAll("[data-symbol]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.symbol === state.symbol && !state.preset));
     });
     document.querySelectorAll("[data-paradox-lev]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(Number(btn.dataset.paradoxLev) === state.paradoxLev));
@@ -718,7 +891,8 @@
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `lemon-etf-risk-${state.preset || "custom"}-${state.years}y.csv`;
+    const slug = (state.symbol || state.preset || "custom").toLowerCase().replace(/[^a-z0-9.-]/g, "");
+    link.download = `lemon-etf-risk-${slug}-${state.years}y.csv`;
     document.body.append(link);
     link.click();
     link.remove();
@@ -728,6 +902,7 @@
 
   function renderAll(res) {
     syncOutputs();
+    renderTickerContext();
     renderVerdictAndKpis(res);
     renderParadoxCharts(res);
     renderComparison(res);
@@ -797,6 +972,43 @@
       btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
     });
 
+    document.querySelectorAll("[data-symbol]").forEach((btn) => {
+      btn.addEventListener("click", () => applySymbol(btn.dataset.symbol));
+    });
+
+    const customForm = $("custom-ticker-form");
+    const customInput = $("custom-ticker-input");
+    if (customForm && customInput) {
+      customForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const ok = applySymbol(customInput.value);
+        if (ok) {
+          showToast(
+            isEn()
+              ? `Switched ticker to ${state.symbol}`
+              : `已切换模拟标的为 ${state.symbol}`,
+          );
+        }
+      });
+    }
+
+    const rvBtn = $("btn-apply-rv20");
+    if (rvBtn) {
+      rvBtn.addEventListener("click", () => {
+        const pct = Number(rvBtn.dataset.rvPct);
+        if (!Number.isFinite(pct) || pct <= 0) return;
+        state.preset = "";
+        state.annualVol = Math.min(1.2, Math.max(0.01, pct / 100));
+        syncInputsFromState();
+        runAndRender();
+        showToast(
+          isEn()
+            ? `Applied ${state.symbol} 20D realized volatility (${pct}%)`
+            : `已套用 ${state.symbol} 近 20 日实际波动率（${pct}%）`,
+        );
+      });
+    }
+
     document.querySelectorAll("[data-paradox-lev]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.paradoxLev = Number(btn.dataset.paradoxLev);
@@ -858,4 +1070,5 @@
   syncInputsFromState();
   bindControls();
   runAndRender();
+  loadTickerMetadata();
 })();

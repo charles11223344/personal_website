@@ -92,6 +92,104 @@
     }),
   });
 
+  const STOCK_PROFILES = Object.freeze({
+    SPY: Object.freeze({ name: "SPDR S&P 500 ETF", tickers: Object.freeze({ 1: "SPY", 2: "SSO", 3: "UPRO" }), years: 20, annualReturn: 0.1, annualVol: 0.16, baseExpense: 0.0009, leveragedExpense: 0.0091 }),
+    QQQ: Object.freeze({ name: "Invesco QQQ Trust", tickers: Object.freeze({ 1: "QQQ", 2: "QLD", 3: "TQQQ" }), years: 10, annualReturn: 0.13, annualVol: 0.23, baseExpense: 0.002, leveragedExpense: 0.0095 }),
+    SOXX: Object.freeze({ name: "iShares Semiconductor ETF", tickers: Object.freeze({ 1: "SOXX", 2: "Semi", 3: "SOXL" }), years: 5, annualReturn: 0.15, annualVol: 0.36, baseExpense: 0.0035, leveragedExpense: 0.0096 }),
+    SOXL: Object.freeze({ name: "Semiconductor (SOXX / SOXL)", tickers: Object.freeze({ 1: "SOXX", 2: "Semi", 3: "SOXL" }), years: 5, annualReturn: 0.15, annualVol: 0.36, baseExpense: 0.0035, leveragedExpense: 0.0096 }),
+    SMH: Object.freeze({ name: "VanEck Semiconductor ETF", tickers: Object.freeze({ 1: "SMH", 2: "SMH", 3: "SMH" }), years: 5, annualReturn: 0.15, annualVol: 0.34, baseExpense: 0.0035, leveragedExpense: 0.0095 }),
+    NVDA: Object.freeze({ name: "NVIDIA", tickers: Object.freeze({ 1: "NVDA", 2: "NVDL", 3: "NVDA" }), years: 5, annualReturn: 0.18, annualVol: 0.48, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    MU: Object.freeze({ name: "Micron Technology", tickers: Object.freeze({ 1: "MU", 2: "MU", 3: "MU" }), years: 5, annualReturn: 0.14, annualVol: 0.48, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    AMD: Object.freeze({ name: "Advanced Micro Devices", tickers: Object.freeze({ 1: "AMD", 2: "AMD", 3: "AMD" }), years: 5, annualReturn: 0.15, annualVol: 0.48, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    AVGO: Object.freeze({ name: "Broadcom", tickers: Object.freeze({ 1: "AVGO", 2: "AVGO", 3: "AVGO" }), years: 5, annualReturn: 0.15, annualVol: 0.38, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    TSLA: Object.freeze({ name: "Tesla", tickers: Object.freeze({ 1: "TSLA", 2: "TSLL", 3: "TSLA" }), years: 5, annualReturn: 0.15, annualVol: 0.58, baseExpense: 0.0, leveragedExpense: 0.0108 }),
+    SPCX: Object.freeze({ name: "SPCX", tickers: Object.freeze({ 1: "SPCX", 2: "SPCX", 3: "SPCX" }), years: 5, annualReturn: 0.15, annualVol: 0.52, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    TSM: Object.freeze({ name: "Taiwan Semiconductor", tickers: Object.freeze({ 1: "TSM", 2: "TSM", 3: "TSM" }), years: 5, annualReturn: 0.14, annualVol: 0.36, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    PLTR: Object.freeze({ name: "Palantir Technologies", tickers: Object.freeze({ 1: "PLTR", 2: "PLTR", 3: "PLTR" }), years: 5, annualReturn: 0.16, annualVol: 0.6, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    AAPL: Object.freeze({ name: "Apple", tickers: Object.freeze({ 1: "AAPL", 2: "AAPL", 3: "AAPL" }), years: 10, annualReturn: 0.12, annualVol: 0.27, baseExpense: 0.0, leveragedExpense: 0.0105 }),
+    MSFT: Object.freeze({ name: "Microsoft", tickers: Object.freeze({ 1: "MSFT", 2: "MSFT", 3: "MSFT" }), years: 10, annualReturn: 0.12, annualVol: 0.26, baseExpense: 0.0, leveragedExpense: 0.0105 }),
+    GOOGL: Object.freeze({ name: "Alphabet", tickers: Object.freeze({ 1: "GOOGL", 2: "GOOGL", 3: "GOOGL" }), years: 10, annualReturn: 0.12, annualVol: 0.29, baseExpense: 0.0, leveragedExpense: 0.0105 }),
+    AMZN: Object.freeze({ name: "Amazon", tickers: Object.freeze({ 1: "AMZN", 2: "AMZN", 3: "AMZN" }), years: 10, annualReturn: 0.13, annualVol: 0.32, baseExpense: 0.0, leveragedExpense: 0.0105 }),
+    META: Object.freeze({ name: "Meta Platforms", tickers: Object.freeze({ 1: "META", 2: "META", 3: "META" }), years: 5, annualReturn: 0.14, annualVol: 0.37, baseExpense: 0.0, leveragedExpense: 0.0105 }),
+    MRVL: Object.freeze({ name: "Marvell Technology", tickers: Object.freeze({ 1: "MRVL", 2: "MRVL", 3: "MRVL" }), years: 5, annualReturn: 0.13, annualVol: 0.48, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    COHR: Object.freeze({ name: "Coherent", tickers: Object.freeze({ 1: "COHR", 2: "COHR", 3: "COHR" }), years: 5, annualReturn: 0.13, annualVol: 0.5, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    BE: Object.freeze({ name: "Bloom Energy", tickers: Object.freeze({ 1: "BE", 2: "BE", 3: "BE" }), years: 5, annualReturn: 0.14, annualVol: 0.65, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    ORCL: Object.freeze({ name: "Oracle", tickers: Object.freeze({ 1: "ORCL", 2: "ORCL", 3: "ORCL" }), years: 5, annualReturn: 0.12, annualVol: 0.34, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    SNDK: Object.freeze({ name: "SanDisk", tickers: Object.freeze({ 1: "SNDK", 2: "SNDK", 3: "SNDK" }), years: 5, annualReturn: 0.13, annualVol: 0.5, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    CRWV: Object.freeze({ name: "CoreWeave", tickers: Object.freeze({ 1: "CRWV", 2: "CRWV", 3: "CRWV" }), years: 5, annualReturn: 0.14, annualVol: 0.65, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    SNOW: Object.freeze({ name: "Snowflake", tickers: Object.freeze({ 1: "SNOW", 2: "SNOW", 3: "SNOW" }), years: 5, annualReturn: 0.13, annualVol: 0.48, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    INTC: Object.freeze({ name: "Intel", tickers: Object.freeze({ 1: "INTC", 2: "INTC", 3: "INTC" }), years: 5, annualReturn: 0.1, annualVol: 0.44, baseExpense: 0.0, leveragedExpense: 0.0115 }),
+    MSTR: Object.freeze({ name: "MicroStrategy", tickers: Object.freeze({ 1: "MSTR", 2: "MSTR", 3: "MSTR" }), years: 5, annualReturn: 0.16, annualVol: 0.78, baseExpense: 0.0, leveragedExpense: 0.0125 }),
+  });
+
+  function sanitizeTicker(raw) {
+    const cleaned = String(raw || "")
+      .trim()
+      .toUpperCase()
+      .replace(/^\$+/, "")
+      .replace(/[^A-Z0-9.-]/g, "")
+      .slice(0, 10);
+    return /^[A-Z][A-Z0-9.-]*$/.test(cleaned) ? cleaned : "";
+  }
+
+  function buildTickerProfile(rawSymbol) {
+    const symbol = sanitizeTicker(rawSymbol);
+    if (!symbol) return null;
+    const known = STOCK_PROFILES[symbol];
+    if (known) {
+      return {
+        symbol,
+        isCurated: true,
+        name: known.name,
+        tickers: known.tickers,
+        years: known.years,
+        annualReturn: known.annualReturn,
+        annualVol: known.annualVol,
+        riskFreeRate: 0.045,
+        baseExpense: known.baseExpense,
+        leveragedExpense: known.leveragedExpense,
+      };
+    }
+    return {
+      symbol,
+      isCurated: false,
+      name: symbol,
+      tickers: { 1: symbol, 2: symbol, 3: symbol },
+      years: 5,
+      annualReturn: 0.12,
+      annualVol: 0.38,
+      riskFreeRate: 0.045,
+      baseExpense: 0.0,
+      leveragedExpense: 0.0115,
+    };
+  }
+
+  /**
+   * Sample annualized realized volatility from daily close prices (log returns).
+   */
+  function computeRealizedVol(prices) {
+    if (!Array.isArray(prices) || prices.length < 3) return null;
+    const rets = [];
+    for (let i = 1; i < prices.length; i += 1) {
+      const prev = Number(prices[i - 1]);
+      const curr = Number(prices[i]);
+      if (Number.isFinite(prev) && Number.isFinite(curr) && prev > 0 && curr > 0) {
+        rets.push(Math.log(curr / prev));
+      }
+    }
+    if (rets.length < 2) return null;
+    let sum = 0;
+    for (let i = 0; i < rets.length; i += 1) sum += rets[i];
+    const mean = sum / rets.length;
+    let sq = 0;
+    for (let i = 0; i < rets.length; i += 1) {
+      const diff = rets[i] - mean;
+      sq += diff * diff;
+    }
+    const sampleVar = sq / (rets.length - 1);
+    return Math.sqrt(sampleVar * TRADING_DAYS_PER_YEAR);
+  }
+
   function clamp(value, min, max, fallback) {
     const num = Number(value);
     if (!Number.isFinite(num)) return fallback;
@@ -627,6 +725,10 @@
   return Object.freeze({
     TRADING_DAYS_PER_YEAR,
     PRESETS,
+    STOCK_PROFILES,
+    sanitizeTicker,
+    buildTickerProfile,
+    computeRealizedVol,
     normalizeParams,
     normalCdf,
     analyzeLeverageDrift,
