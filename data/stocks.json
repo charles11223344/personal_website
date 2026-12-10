@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T04:54:45+00:00",
+  "updatedAt": "2026-12-10T05:41:26+00:00",
   "source": "Yahoo Finance chart endpoint",
   "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart",
   "symbols": [
@@ -14,7 +14,7 @@
       "high": 7287.51,
       "low": 7157.31,
       "close": 7258.07,
-      "volume": 3087131000,
+      "volume": 5412050000,
       "change": 0.99,
       "changePercent": 0.01,
       "history": [
